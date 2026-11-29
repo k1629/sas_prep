@@ -162,14 +162,80 @@
           </button>
         </div>
 
-        <div class="sidebar-syllabus-label">📑 SYLLABUS (PAPER &amp; TOPIC)</div>
+        <div id="sidebarSyllabusLabel" class="sidebar-syllabus-label">📑 SYLLABUS (PAPER &amp; TOPIC)</div>
       </div>
 
-      <!-- Paper & Section Navigation -->
-
-
-
+      <!-- Paper & Section Navigation (Material Mode) -->
       <nav id="papersList" class="papers-nav"></nav>
+
+      <!-- Quizzer Mode: Performance, Efficiency, Accuracy & Profile Dashboard -->
+      <div id="quizzerSidebarDashboard" class="quizzer-sidebar-dashboard" style="display: none;">
+        <!-- Candidate Profile Snapshot Card -->
+        <div class="qside-card qside-profile-card">
+          <div class="qside-profile-row">
+            <div class="qside-avatar">👤</div>
+            <div class="qside-user-info">
+              <h4 id="qsideCandidateName">Audit Candidate</h4>
+              <span id="qsideCandidateEmail">candidate@iaad.gov.in</span>
+            </div>
+          </div>
+          <div class="qside-tier-badge">
+            <span id="qsideTierStatus">⏳ 7-Day Free Trial</span>
+            <button class="btn-small qside-btn-up" onclick="openProfileModal()">View Profile</button>
+          </div>
+        </div>
+
+        <!-- Overall Accuracy & Efficiency Matrix -->
+        <div class="qside-card">
+          <div class="qside-card-title">🎯 ACCURACY &amp; EFFICIENCY</div>
+          <div class="qside-metrics-grid">
+            <div class="qside-metric">
+              <span id="qsideAccuracyVal" class="qside-metric-num" style="color:#10b981;">0%</span>
+              <span class="qside-metric-lbl">Accuracy</span>
+            </div>
+            <div class="qside-metric">
+              <span id="qsideNetMarksVal" class="qside-metric-num" style="color:#38bdf8;">0.0</span>
+              <span class="qside-metric-lbl">Net Score</span>
+            </div>
+            <div class="qside-metric">
+              <span id="qsideSpeedVal" class="qside-metric-num" style="color:#f59e0b;">0s</span>
+              <span class="qside-metric-lbl">Avg Speed</span>
+            </div>
+          </div>
+          <div class="qside-progress-bar-bg" style="margin-top:10px;">
+            <div id="qsideAccuracyBar" class="qside-progress-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <!-- Question Bank Coverage & Solved Stats -->
+        <div class="qside-card">
+          <div class="qside-card-title">📊 SOLVED QUESTIONS BREAKDOWN</div>
+          <div class="qside-stat-row">
+            <span>Questions Attempted:</span>
+            <strong id="qsideAttemptedCount">0</strong>
+          </div>
+          <div class="qside-stat-row">
+            <span>Correct Answers (+1.0):</span>
+            <strong id="qsideCorrectCount" style="color:#10b981;">0</strong>
+          </div>
+          <div class="qside-stat-row">
+            <span>Wrong Answers (-0.25):</span>
+            <strong id="qsideWrongCount" style="color:#ef4444;">0</strong>
+          </div>
+          <div class="qside-stat-row">
+            <span>Total Unique Bank:</span>
+            <strong id="qsideBankTotalCount">2,752 Qs</strong>
+          </div>
+        </div>
+
+        <!-- Quick Paper Accuracy Breakdown -->
+        <div class="qside-card">
+          <div class="qside-card-title">📚 PAPER ACCURACY RADAR</div>
+          <div id="qsidePaperAccList" class="qside-paper-list">
+            <!-- Populated dynamically -->
+          </div>
+        </div>
+      </div>
 
 
 
@@ -281,42 +347,6 @@
       <!-- Content Scrollable Body -->
       <div class="content-body full-page-body" id="mainContentBody">
 
-        <!-- Today's Smart Study Plan Strip -->
-        <div id="dailyStudyPlanCard" class="daily-plan-card">
-          <div class="daily-plan-header">
-            <div style="display:flex; align-items:center; gap:8px;">
-              <span class="daily-plan-icon">🎯</span>
-              <div>
-                <h4 style="margin:0; font-size:0.95rem; font-weight:700;">Today's Recommended Study Target</h4>
-                <span class="daily-plan-sub">Based on your 6-month Civil Accounts preparation roadmap</span>
-              </div>
-            </div>
-            <button class="btn-small" onclick="document.getElementById('dailyStudyPlanCard').classList.toggle('collapsed')">Toggle</button>
-          </div>
-          <div class="daily-plan-steps">
-            <div class="plan-step-pill" onclick="switchTab('content')">
-              <span class="pstep-num">1</span>
-              <div>
-                <strong>Core Reading</strong>
-                <span class="pstep-desc">Master current chapter statutory rules</span>
-              </div>
-            </div>
-            <div class="plan-step-pill" onclick="setAppMode('quizzer'); switchTab('sas_quizzer')">
-              <span class="pstep-num">2</span>
-              <div>
-                <strong>Daily Practice Quiz</strong>
-                <span class="pstep-desc">Solve 25 MCQs in SAS Quizzer</span>
-              </div>
-            </div>
-            <div class="plan-step-pill" onclick="setAppMode('quizzer'); switchTab('sas_oneliner')">
-              <span class="pstep-num">3</span>
-              <div>
-                <strong>Rapid Revision</strong>
-                <span class="pstep-desc">Review 20 high-yield codal one-liners</span>
-              </div>
-            </div>
-          </div>
-        </div>
 
         <!-- Chapter Pills Strip (Material Mode only) -->
         <div id="materialChaptersStrip" class="chapter-pills-strip">
@@ -1275,38 +1305,60 @@
               </div>
             </div>
 
-            <!-- Quiz Questions Container -->
-            <div id="quizzerActiveArea" class="quizzer-active-area">
-              <div id="quizzerHeaderRow" class="quizzer-header-row">
-                <span id="quizzerProgressText" style="font-weight:700; color:var(--primary); font-size:0.9rem;">Question 1 of 25</span>
-                <div style="display:flex; align-items:center; gap:8px;">
-                  <span id="quizzerTimer" class="quizzer-timer-badge" style="display:none;">⏳ 20:00</span>
-                  <span id="quizzerScoreLive" class="quizzer-score-pill">Score: 0 / 0</span>
+            <!-- Quizzer Main Body: Left Question Card + Right Topics Explorer Panel -->
+            <div class="quizzer-layout-container">
+              <!-- Left Question Area -->
+              <div id="quizzerActiveArea" class="quizzer-active-area">
+                <div id="quizzerHeaderRow" class="quizzer-header-row">
+                  <span id="quizzerProgressText" style="font-weight:700; color:var(--primary); font-size:0.9rem;">Question 1 of 25</span>
+                  <div style="display:flex; align-items:center; gap:8px;">
+                    <span id="quizzerTimer" class="quizzer-timer-badge" style="display:none;">⏳ 20:00</span>
+                    <span id="quizzerScoreLive" class="quizzer-score-pill">Score: 0 / 0</span>
+                  </div>
+                </div>
+
+                <!-- Question Palette Grid (Collapsed by Default) -->
+                <div id="quizzerPalette" class="quizzer-palette collapsed"></div>
+
+                <!-- Question Display Card -->
+                <div id="quizzerCard" class="quizzer-card">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
+                    <div id="quizzerMetaBadge" class="quizzer-meta-tag" style="margin-bottom:0;">PC-1 • Chapter 1</div>
+                    <button id="btnFavQuestion" class="btn-fav-toggle" onclick="toggleCurrentQuizzerFavorite()" title="Save to Favorites">☆ Like / Favorite</button>
+                  </div>
+                  <div id="quizzerQuestionText" class="quizzer-question-text">Loading question...</div>
+                  <div id="quizzerOptionsList" class="quizzer-options-list"></div>
+                  <div id="quizzerHintBox" class="quizzer-hint-box" style="display:none;"></div>
+                </div>
+
+                <!-- Bottom Nav Buttons -->
+                <div class="quizzer-footer-nav">
+                  <button id="btnQuizzerPrev" class="btn-secondary" onclick="navigateQuizzerQ(-1)">◀ Previous</button>
+                  <div style="display:flex; gap:8px;">
+                    <button id="btnQuizzerSubmit" class="btn-primary" onclick="submitQuizzerExam()" style="background:#059669; border-color:#059669;">🏁 Submit Mock Test</button>
+                  </div>
+                  <button id="btnQuizzerNext" class="btn-primary" onclick="navigateQuizzerQ(1)">Next ▶</button>
                 </div>
               </div>
 
-              <!-- Question Palette Grid (Collapsed by Default) -->
-              <div id="quizzerPalette" class="quizzer-palette collapsed"></div>
-
-              <!-- Question Display Card -->
-              <div id="quizzerCard" class="quizzer-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:8px;">
-                  <div id="quizzerMetaBadge" class="quizzer-meta-tag" style="margin-bottom:0;">PC-1 • Chapter 1</div>
-                  <button id="btnFavQuestion" class="btn-fav-toggle" onclick="toggleCurrentQuizzerFavorite()" title="Save to Favorites">☆ Like / Favorite</button>
+              <!-- Right Panel: All Syllabus Topics with Extracted Question Counts -->
+              <aside class="quizzer-topics-sidebar">
+                <div class="topics-sidebar-header">
+                  <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h4 style="margin:0; font-size:0.88rem; font-weight:700; display:flex; align-items:center; gap:6px;">
+                      <span>📑 Syllabus Topics</span>
+                    </h4>
+                    <span id="topicsTotalCountBadge" class="badge" style="background:#2563eb; color:#fff; font-size:0.7rem;">0 Topics</span>
+                  </div>
+                  <p style="font-size:0.74rem; color:var(--text-muted); margin:4px 0 8px;">
+                    Select any syllabus topic to practice its extracted question set:
+                  </p>
+                  <input type="text" id="topicSearchInput" class="search-input" placeholder="🔍 Filter topics..." oninput="filterTopicsList(this.value)" style="padding:6px 10px; font-size:0.78rem;">
                 </div>
-                <div id="quizzerQuestionText" class="quizzer-question-text">Loading question...</div>
-                <div id="quizzerOptionsList" class="quizzer-options-list"></div>
-                <div id="quizzerHintBox" class="quizzer-hint-box" style="display:none;"></div>
-              </div>
-
-              <!-- Bottom Nav Buttons -->
-              <div class="quizzer-footer-nav">
-                <button id="btnQuizzerPrev" class="btn-secondary" onclick="navigateQuizzerQ(-1)">◀ Previous</button>
-                <div style="display:flex; gap:8px;">
-                  <button id="btnQuizzerSubmit" class="btn-primary" onclick="submitQuizzerExam()" style="background:#059669; border-color:#059669;">🏁 Submit Mock Test</button>
+                <div id="quizzerTopicsListContainer" class="topics-list-scroll">
+                  <!-- Populated dynamically with all chapters & question counts -->
                 </div>
-                <button id="btnQuizzerNext" class="btn-primary" onclick="navigateQuizzerQ(1)">Next ▶</button>
-              </div>
+              </aside>
             </div>
 
             <!-- Quiz Results / Review Card -->
@@ -1418,7 +1470,7 @@
 
 
 
-  <script src="curriculum_data.js?v=1.0.1"></script>
+  <script src="curriculum_data.js?v=1.0.4"></script>
 
 
 
@@ -1427,7 +1479,7 @@
 
 
 
-  <script src="app.js?v=1.0.1"></script>
+  <script src="app.js?v=1.0.4"></script>
   <script src="quizzer_oneliner_controller.js"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
