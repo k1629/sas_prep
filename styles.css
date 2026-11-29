@@ -3760,22 +3760,45 @@ body {
 
 
 
-.formatted-study-content h2, .formatted-study-content h3, .formatted-study-content h4 {
+hr.story-divider {
+  border: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--border), transparent);
+  margin: 24px 0;
+}
 
-
-
-  margin-top: 20px;
-
-
-
-  margin-bottom: 10px;
-
-
-
+.formatted-study-content h2 {
+  margin-top: 32px;
+  margin-bottom: 16px;
+  padding: 12px 18px;
+  background: linear-gradient(135deg, rgba(37, 99, 235, 0.08), rgba(99, 102, 241, 0.04));
+  border-left: 5px solid #2563eb;
+  border-radius: 4px var(--radius-sm) var(--radius-sm) 4px;
   color: var(--text-main);
+  font-size: 1.22rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.03);
+}
 
+.formatted-study-content h3 {
+  margin-top: 22px;
+  margin-bottom: 10px;
+  padding-bottom: 6px;
+  border-bottom: 1px dashed var(--border);
+  color: var(--primary);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
 
-
+.formatted-study-content h4 {
+  margin-top: 18px;
+  margin-bottom: 8px;
+  color: var(--text-main);
+  font-size: 0.96rem;
+  font-weight: 600;
 }
 
 
@@ -12902,5 +12925,311 @@ h2[id^="sec_hd_"], h3[id^="sec_hd_"], h4[id^="sec_hd_"], #chapterSourceMaterial,
   color: #fca5a5 !important;
   border-color: #dc2626 !important;
 }
+
+/* =====================================================================
+   Quizzer Mode Left Sidebar: Profile & Efficiency Dashboard
+   ===================================================================== */
+.quizzer-sidebar-dashboard {
+  flex: 1;
+  overflow-y: auto;
+  padding: 10px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.qside-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+}
+
+.qside-card-title {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+}
+
+.qside-profile-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.qside-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(59, 130, 246, 0.15);
+  border: 1px solid var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.qside-user-info h4 {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.qside-user-info span {
+  display: block;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 170px;
+}
+
+.qside-tier-badge {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: #f59e0b;
+}
+
+.qside-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 6px;
+  text-align: center;
+}
+
+.qside-metric {
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 4px;
+}
+
+.qside-metric-num {
+  display: block;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.qside-metric-lbl {
+  font-size: 0.65rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+
+.qside-progress-bar-bg {
+  width: 100%;
+  height: 5px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.qside-progress-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #3b82f6, #10b981);
+  transition: width 0.3s ease;
+}
+
+.qside-stat-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  padding: 3px 0;
+  color: var(--text-muted);
+}
+
+.qside-stat-row strong {
+  color: var(--text-main);
+}
+
+.qside-paper-list {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.qside-paper-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.72rem;
+  padding: 4px 6px;
+  border-radius: 4px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border);
+}
+
+/* =====================================================================
+   SAS Quizzer Layout: Two Column Question + Right Topics Panel
+   ===================================================================== */
+.quizzer-layout-container {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  width: 100%;
+}
+
+.quizzer-layout-container .quizzer-active-area {
+  flex: 1;
+  min-width: 0;
+}
+
+.quizzer-topics-sidebar {
+  width: 320px;
+  min-width: 280px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  max-height: 700px;
+}
+
+.topics-sidebar-header {
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 8px;
+}
+
+.topics-list-scroll {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  max-height: 580px;
+  padding-right: 4px;
+}
+
+.topic-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-card-subtle);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.15s ease;
+  text-align: left;
+}
+
+.topic-list-item:hover {
+  border-color: var(--primary);
+  background: rgba(37, 99, 235, 0.08);
+  transform: translateX(2px);
+}
+
+.topic-list-item.active {
+  border-color: var(--primary);
+  background: rgba(37, 99, 235, 0.15);
+  box-shadow: 0 0 0 1px var(--primary);
+}
+
+.titem-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.titem-paper {
+  font-size: 0.65rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--primary);
+}
+
+.titem-title {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-main);
+  line-height: 1.25;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.titem-count-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: rgba(16, 185, 129, 0.15);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  padding: 2px 7px;
+  border-radius: 12px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Topic Search Input in Right Panel */
+#topicSearchInput {
+  background: var(--bg-card-subtle) !important;
+  color: var(--text-main) !important;
+  border: 1px solid var(--border) !important;
+}
+
+#topicSearchInput::placeholder {
+  color: var(--text-muted) !important;
+}
+
+/* Auth Gate Heading contrast */
+.auth-gate-card {
+  color: var(--text-main) !important;
+}
+
+.auth-gate-title {
+  color: var(--text-main) !important;
+}
+
+/* Sidebar Footer & Paper Accuracy Radar Contrast */
+.qside-paper-item {
+  color: var(--text-main) !important;
+}
+
+.qside-paper-item span:first-child {
+  color: var(--text-main) !important;
+  font-weight: 700 !important;
+}
+
+.sidebar-baseline-row {
+  color: var(--sidebar-muted) !important;
+}
+
+@media (max-width: 1024px) {
+  .quizzer-layout-container {
+    flex-direction: column;
+  }
+  .quizzer-topics-sidebar {
+    width: 100%;
+    max-height: 380px;
+  }
+}
+
 
 
