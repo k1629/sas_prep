@@ -18,7 +18,9 @@
 
 
 
-  <title>SAS Exam Master Hub & AI Study Platform (Civil Accounts)</title>
+  <title>SAS Exam Master Hub & AI Study Platform (Civil Accounts) - v1.0 Stable</title>
+  <meta name="application-version" content="1.0.0-stable">
+  <meta name="baseline-release" content="2026-11-29">
 
 
 
@@ -76,7 +78,7 @@
     <div class="auth-gate-card">
       <div class="auth-gate-brand">
         <img src="icon-192.png" alt="SAS Logo" class="auth-gate-logo">
-        <span class="auth-gate-badge">IA&amp;AD • Civil Accounts</span>
+        <span class="auth-gate-badge">IA&amp;AD • Civil Accounts • v1.0 Stable</span>
       </div>
       <h2 class="auth-gate-title">SAS Exam Master Hub</h2>
       <p class="auth-gate-subtitle">
@@ -122,7 +124,7 @@
 
       <div class="sidebar-header" style="padding: 12px 14px 10px;">
         <div class="sidebar-brand-row" style="margin-bottom: 8px;">
-          <span class="brand-badge">IA&amp;AD • Civil Accounts</span>
+          <span class="brand-badge">IA&amp;AD • Civil Accounts <span class="version-tag" style="background:#059669; color:#fff; font-size:0.65rem; padding:1px 5px; border-radius:4px; font-weight:700; margin-left:4px;">v1.0 Stable</span></span>
           <!-- Interactive Trial / Subscription Status Badge -->
           <span id="trialStatusBadge" class="exam-target-badge trial-badge" onclick="openProfileModal()" title="Click to view Candidate Profile & Subscription">
             ⏳ Trial: 7 Days
@@ -188,6 +190,10 @@
             <input type="file" id="importFileInput" accept=".json" onchange="importBackup(event)" style="display: none;">
           </label>
         </div>
+        <div class="sidebar-baseline-row" style="display:flex; justify-content:space-between; align-items:center; width:100%; padding-top:6px; margin-top:4px; border-top:1px solid rgba(255,255,255,0.08); font-size:0.68rem; color:var(--text-muted);">
+          <span>Release Baseline</span>
+          <span style="background:rgba(16,185,129,0.18); color:#10b981; font-weight:700; padding:1px 6px; border-radius:4px; border:1px solid rgba(16,185,129,0.3);">v1.0 Stable</span>
+        </div>
       </div>
 
 
@@ -216,7 +222,7 @@
 
 
 
-      <!-- Top Study Utility & Progress Bar (Streamlined) -->
+      <!-- Top Study Utility & Progress Bar -->
       <header class="audio-toolbar study-utility-bar">
         <button id="btnMobileMenu" class="btn-mobile-menu mobile-only-menu-btn" onclick="toggleMobileSidebar()" title="Open Syllabus">☰</button>
 
@@ -243,31 +249,20 @@
           </div>
         </div>
 
-        <div class="utility-right-group" style="position:relative;">
-          <button id="btnStudyTools" class="btn-small" onclick="toggleStudyToolsPopover(event)" title="Study Timer, Font Size & Theme">⚙️ Tools ▾</button>
-          <div id="studyToolsPopover" class="study-tools-popover" style="display:none;" onclick="event.stopPropagation()">
-            <div class="tools-pop-row">
-              <span class="tools-pop-label">Focus Timer</span>
-              <div class="focus-timer-pill">
-                <span id="focusTimerDisplay">⏱️ 25:00</span>
-                <button id="btnFocusTimerToggle" class="timer-mini-btn" onclick="toggleFocusTimer()">▶</button>
-                <button class="timer-mini-btn" onclick="resetFocusTimer()">↺</button>
-              </div>
-            </div>
-            <div class="tools-pop-row">
-              <span class="tools-pop-label">Font Size</span>
-              <div class="font-size-pill">
-                <button class="timer-mini-btn" onclick="adjustStudyFontSize(-1)">A-</button>
-                <button class="timer-mini-btn" onclick="adjustStudyFontSize(1)">A+</button>
-              </div>
-            </div>
-            <div class="tools-pop-row">
-              <button class="btn-small utility-quiz-btn" style="width:100%;" onclick="launchChapterQuizFromBar(); toggleStudyToolsPopover();">🎯 Quiz This Chapter</button>
-            </div>
-            <div class="tools-pop-row">
-              <button class="btn-small" style="width:100%;" onclick="toggleTheme()">🌓 Toggle Light/Dark Theme</button>
-            </div>
+        <div class="utility-right-group">
+          <div class="focus-timer-pill" title="25-min Study Focus Timer">
+            <span id="focusTimerDisplay">⏱️ 25:00</span>
+            <button id="btnFocusTimerToggle" class="timer-mini-btn" onclick="toggleFocusTimer()" title="Start/Pause Timer">▶</button>
+            <button class="timer-mini-btn" onclick="resetFocusTimer()" title="Reset Timer">↺</button>
           </div>
+
+          <div class="font-size-pill" title="Adjust Reading Font Size">
+            <button class="timer-mini-btn" onclick="adjustStudyFontSize(-1)" title="Smaller Font">A-</button>
+            <button class="timer-mini-btn" onclick="adjustStudyFontSize(1)" title="Larger Font">A+</button>
+          </div>
+
+          <button class="btn-small utility-quiz-btn" onclick="launchChapterQuizFromBar()" title="Take MCQ Quiz for this Chapter">🎯 Quiz Chapter</button>
+          <button class="btn-small" onclick="toggleTheme()" title="Toggle Light/Dark Theme">🌓</button>
         </div>
       </header>
 
@@ -286,8 +281,8 @@
       <!-- Content Scrollable Body -->
       <div class="content-body full-page-body" id="mainContentBody">
 
-        <!-- Today's Smart Study Plan Strip (Collapsed by Default) -->
-        <div id="dailyStudyPlanCard" class="daily-plan-card collapsed">
+        <!-- Today's Smart Study Plan Strip -->
+        <div id="dailyStudyPlanCard" class="daily-plan-card">
           <div class="daily-plan-header">
             <div style="display:flex; align-items:center; gap:8px;">
               <span class="daily-plan-icon">🎯</span>
@@ -1228,49 +1223,54 @@
               </div>
             </div>
 
-            <!-- Compact 1-Row Quizzer Filter Bar -->
-            <div class="quizzer-filter-box quizzer-compact-bar">
-              <div class="quizzer-subfilter-row" style="margin-top:0; gap:8px;">
-                <div style="min-width:170px;">
-                  <label class="filter-label" for="quizzerPaperSelect">📚 Paper:</label>
-                  <select id="quizzerPaperSelect" class="select-control" onchange="selectQuizzerPaper(this.value)" style="width:100%;">
-                    <option value="ALL">All Papers (Mock)</option>
-                    <option value="PC-1">PC-1: Language</option>
-                    <option value="PC-2">PC-2: Audit</option>
-                    <option value="PC-3">PC-3: IT</option>
-                    <option value="PC-4">PC-4: GFR &amp; CPWA</option>
-                    <option value="PC-9">PC-9: Accounting</option>
-                    <option value="PC-11">PC-11: Govt Accts</option>
-                    <option value="PC-13">PC-13: Budget</option>
-                    <option value="PC-15">PC-15: Pension</option>
-                    <option value="APK_CPWA">🏗️ CPWA Mock (APK)</option>
-                  </select>
+            <!-- Quizzer Paper Selector Strip -->
+            <div class="quizzer-filter-box">
+              <div class="quizzer-filter-row">
+                <span class="filter-label">📚 Select Paper:</span>
+                <div id="quizzerPaperPills" class="pill-group">
+                  <button class="pill-btn active" data-paper="ALL" onclick="selectQuizzerPaper('ALL')">All Papers (Mock)</button>
+                  <button class="pill-btn" data-paper="PC-1" onclick="selectQuizzerPaper('PC-1')">PC-1: Language</button>
+                  <button class="pill-btn" data-paper="PC-2" onclick="selectQuizzerPaper('PC-2')">PC-2: Audit</button>
+                  <button class="pill-btn" data-paper="PC-3" onclick="selectQuizzerPaper('PC-3')">PC-3: IT</button>
+                  <button class="pill-btn" data-paper="PC-4" onclick="selectQuizzerPaper('PC-4')">PC-4: GFR &amp; CPWA</button>
+                  <button class="pill-btn" data-paper="PC-9" onclick="selectQuizzerPaper('PC-9')">PC-9: Accounting</button>
+                  <button class="pill-btn" data-paper="PC-11" onclick="selectQuizzerPaper('PC-11')">PC-11: Govt Accts</button>
+                  <button class="pill-btn" data-paper="PC-13" onclick="selectQuizzerPaper('PC-13')">PC-13: Budget</button>
+                  <button class="pill-btn" data-paper="PC-15" onclick="selectQuizzerPaper('PC-15')">PC-15: Pension</button>
+                  <button class="pill-btn" data-paper="APK_CPWA" onclick="selectQuizzerPaper('APK_CPWA')">🏗️ CPWA Mock (APK)</button>
                 </div>
-                <div style="flex:1; min-width:200px;">
-                  <label class="filter-label" for="quizzerTopicSelect">📖 Topic / Chapter:</label>
+              </div>
+
+              <!-- Topic / Chapter Selector & Mode & Questions Count -->
+              <div class="quizzer-subfilter-row">
+                <div style="flex:1; min-width:220px;">
+                  <span class="filter-label">📖 Topic / Chapter:</span>
                   <select id="quizzerTopicSelect" class="select-control" onchange="onQuizzerTopicChange()" style="width:100%;">
                     <option value="ALL">All Available Topics in Selected Paper</option>
                   </select>
                 </div>
+
                 <div>
-                  <label class="filter-label">⚙️ Mode:</label>
+                  <span class="filter-label">⚙️ Practice Mode:</span>
                   <div class="pill-group">
-                    <button id="btnModePractice" class="pill-btn active" onclick="setQuizzerMode('practice')">⚡ Practice</button>
-                    <button id="btnModeExam" class="pill-btn" onclick="setQuizzerMode('exam')">⏱️ Exam</button>
+                    <button id="btnModePractice" class="pill-btn active" onclick="setQuizzerMode('practice')">⚡ Practice (Instant)</button>
+                    <button id="btnModeExam" class="pill-btn" onclick="setQuizzerMode('exam')">⏱️ Exam Mock</button>
                   </div>
                 </div>
+
                 <div>
-                  <label class="filter-label" for="quizzerCountSelect">🔢 Count:</label>
+                  <span class="filter-label">🔢 Questions Count:</span>
                   <select id="quizzerCountSelect" class="select-control" onchange="onQuizzerCountChange()">
-                    <option value="10">10 Qs</option>
-                    <option value="25" selected>25 Qs</option>
-                    <option value="50">50 Qs</option>
-                    <option value="ALL">All Qs</option>
+                    <option value="10">10 Questions</option>
+                    <option value="25" selected>25 Questions</option>
+                    <option value="50">50 Questions</option>
+                    <option value="ALL">All Questions</option>
                   </select>
                 </div>
+
                 <div style="display:flex; align-items:flex-end; gap:6px;">
-                  <button class="btn-primary" onclick="restartQuizzerQuiz()" style="padding:7px 12px; font-size:0.84rem;">🔄 Start</button>
-                  <button id="btnTogglePalette" class="btn-small" onclick="toggleQuizzerPalette()" style="padding:7px 10px;">🗺️ Palette</button>
+                  <button class="btn-primary" onclick="restartQuizzerQuiz()" style="padding:7px 14px;">🔄 Start / Restart</button>
+                  <button id="btnTogglePalette" class="btn-small" onclick="toggleQuizzerPalette()" style="padding:7px 10px;">🗺️ Question Palette</button>
                 </div>
               </div>
             </div>
@@ -1333,32 +1333,36 @@
               </div>
             </div>
 
-            <!-- Compact One Liner Filter Box -->
+            <!-- One Liner Filter Box -->
             <div class="oneliner-filter-box">
-              <div class="oneliner-search-row" style="margin-top:0; gap:8px; flex-wrap:wrap;">
-                <select id="onelinerPaperSelect" class="select-control" onchange="selectOneLinerPaper(this.value)" style="min-width:170px;">
-                  <option value="ALL">All Papers</option>
-                  <option value="PC-1">PC-1: Language</option>
-                  <option value="PC-2">PC-2: Audit</option>
-                  <option value="PC-3">PC-3: IT</option>
-                  <option value="PC-4">PC-4: GFR &amp; CPWA</option>
-                  <option value="PC-9">PC-9: Accounting</option>
-                  <option value="PC-11">PC-11: Govt Accts</option>
-                  <option value="PC-13">PC-13: Budget</option>
-                  <option value="PC-15">PC-15: Pension</option>
-                  <option value="CPWA_APK">🏗️ CPWA / APK Facts</option>
-                </select>
-                <div style="flex:1; min-width:220px; position:relative;">
+              <div class="oneliner-filter-row">
+                <span class="filter-label">📚 Filter Paper:</span>
+                <div id="onelinerPaperPills" class="pill-group">
+                  <button class="pill-btn active" data-paper="ALL" onclick="selectOneLinerPaper('ALL')">All Papers</button>
+                  <button class="pill-btn" data-paper="PC-1" onclick="selectOneLinerPaper('PC-1')">PC-1: Language</button>
+                  <button class="pill-btn" data-paper="PC-2" onclick="selectOneLinerPaper('PC-2')">PC-2: Audit</button>
+                  <button class="pill-btn" data-paper="PC-3" onclick="selectOneLinerPaper('PC-3')">PC-3: IT</button>
+                  <button class="pill-btn" data-paper="PC-4" onclick="selectOneLinerPaper('PC-4')">PC-4: GFR &amp; CPWA</button>
+                  <button class="pill-btn" data-paper="PC-9" onclick="selectOneLinerPaper('PC-9')">PC-9: Accounting</button>
+                  <button class="pill-btn" data-paper="PC-11" onclick="selectOneLinerPaper('PC-11')">PC-11: Govt Accts</button>
+                  <button class="pill-btn" data-paper="PC-13" onclick="selectOneLinerPaper('PC-13')">PC-13: Budget</button>
+                  <button class="pill-btn" data-paper="PC-15" onclick="selectOneLinerPaper('PC-15')">PC-15: Pension</button>
+                  <button class="pill-btn" data-paper="CPWA_APK" onclick="selectOneLinerPaper('CPWA_APK')">🏗️ CPWA / APK Facts</button>
+                </div>
+              </div>
+
+              <div class="oneliner-search-row">
+                <div style="flex:1; min-width:240px; position:relative;">
                   <input type="text" id="onelinerSearchInput" class="search-input" placeholder="🔍 Search one-liners (e.g. 75%, Form 23, Article 112, GeM...)" oninput="filterOneLiners()">
                 </div>
-                <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
                   <button id="btnStarredOnly" class="pill-btn" onclick="toggleStarredOneLiners()">⭐ Starred (<span id="starredCount">0</span>)</button>
                   <button id="btnHardOnly" class="pill-btn srs-hard-pill" onclick="toggleSRSFilter('hard')">🔴 Hard (<span id="srsHardCount">0</span>)</button>
                   <button id="btnGoodOnly" class="pill-btn srs-good-pill" onclick="toggleSRSFilter('good')">🟡 Good (<span id="srsGoodCount">0</span>)</button>
                   <select id="onelinerPageSize" class="select-control" onchange="onOneLinerPageSizeChange()">
-                    <option value="50">50 / page</option>
-                    <option value="100">100 / page</option>
-                    <option value="250">250 / page</option>
+                    <option value="50">50 per page</option>
+                    <option value="100">100 per page</option>
+                    <option value="250">250 per page</option>
                     <option value="ALL">Show All</option>
                   </select>
                 </div>
@@ -1414,7 +1418,7 @@
 
 
 
-  <script src="curriculum_data.js"></script>
+  <script src="curriculum_data.js?v=1.0.1"></script>
 
 
 
@@ -1423,7 +1427,7 @@
 
 
 
-  <script src="app.js"></script>
+  <script src="app.js?v=1.0.1"></script>
   <script src="quizzer_oneliner_controller.js"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
@@ -1567,7 +1571,8 @@
       <div class="search-modal-input-row">
         <span class="search-icon">🔍</span>
         <input type="text" id="globalSearchInput" placeholder="Search rules, acts, forms, chapters (e.g. Rule 14, ISSAI 300, AS-3, Form 24)..." oninput="onGlobalSearchInput(this.value)">
-        <button class="search-clear-btn" onclick="clearGlobalSearch()">✕</button>
+        <button class="search-clear-btn" onclick="clearGlobalSearch()" title="Clear input">✕</button>
+        <button class="btn-sidebar-close" style="width:32px; height:32px; border-radius:8px; margin-left:4px;" onclick="closeSearchModal()" title="Close search (Esc)">✕</button>
       </div>
       <div class="search-modal-filters">
         <button class="search-filter-pill active" data-filter="all" onclick="setSearchFilter('all')">All</button>
@@ -1657,6 +1662,11 @@
           <button id="btnSignOutAuth" class="btn-secondary" style="width:100%; justify-content:center; display:none;" onclick="handleSignOut()">
             🚪 Sign Out
           </button>
+        </div>
+
+        <div style="margin-top:14px; padding-top:10px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:0.75rem; color:var(--text-muted);">
+          <span>Platform Baseline</span>
+          <span style="background:#059669; color:#fff; font-weight:700; font-size:0.7rem; padding:2px 8px; border-radius:12px;">v1.0 Stable Release</span>
         </div>
       </div>
     </div>
