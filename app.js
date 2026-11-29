@@ -359,6 +359,9 @@ function formatMarkdown(text) {
 
 
   md = md.replace(/^# (.*$)/gim, '<h1>$1</h1>');
+  
+  // Horizontal Dividers
+  md = md.replace(/^---+$/gm, '<hr class="story-divider">');
 
 
 
@@ -446,7 +449,7 @@ function formatMarkdown(text) {
 
 
 
-    md = md.replace(/(<tr>.+<\/tr>\s*)+/g, '<table class="study-table" border="1" cellpadding="6" style="border-collapse: collapse; margin: 14px 0; width: 100%; border-color: var(--border);">$0</table>');
+    md = md.replace(/((?:<tr>.+?<\/tr>\s*)+)/g, '<table class="study-table" border="1" cellpadding="6" style="border-collapse: collapse; margin: 14px 0; width: 100%; border-color: var(--border);">$1</table>');
 
 
 
@@ -502,7 +505,7 @@ function formatMarkdown(text) {
 
 
 
-    if (p.startsWith("<h") || p.startsWith("<ul") || p.startsWith("<ol") || p.startsWith("<pre") || p.startsWith("<blockquote") || p.startsWith("<table")) {
+    if (p.startsWith("<h") || p.startsWith("<hr") || p.startsWith("<ul") || p.startsWith("<ol") || p.startsWith("<pre") || p.startsWith("<blockquote") || p.startsWith("<table")) {
 
 
 
@@ -1804,9 +1807,12 @@ function loadCurrentChapter() {
         ${headingMatches.length > 0 ? `
           <div class="toc-jump-bar">
             <span class="toc-label">🧭 Jump to:</span>
-            ${headingMatches.slice(0, 6).map(h => `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')">${h.title.slice(0, 28)}</button>`).join("")}
-            <button class="toc-jump-pill" onclick="toggleChapterOutline()">📑 All Sections (${headingMatches.length}) →</button>
-            <button class="toc-jump-pill toc-pdf-pill" onclick="scrollToStudyAnchor('chapterSourceMaterial')">📚 Official PDFs ↓</button>
+            ${(headingMatches.filter(h => h.level === 2).length > 0
+                ? headingMatches.filter(h => h.level === 2)
+                : headingMatches.slice(0, 7)
+              ).map(h => `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')">${h.title.replace(/^[^\w\s]+/, '').trim().slice(0, 24)}</button>`).join("")}
+            <button class="toc-jump-pill" onclick="toggleChapterOutline()">📑 Outline (${headingMatches.length}) →</button>
+            <button class="toc-jump-pill toc-pdf-pill" onclick="scrollToStudyAnchor('chapterSourceMaterial')">📚 Part 2 Sources ↓</button>
           </div>
         ` : ""}
       </div>
@@ -1935,12 +1941,14 @@ function populateChapterOutline(headingMatches) {
       item.dataset.targetId = h.slug;
       
       let icon = "🔹";
-      if (h.title.includes("Tier 1")) icon = "⚖️";
-      else if (h.title.includes("Tier 2")) icon = "📊";
-      else if (h.title.includes("Tier 3")) icon = "📝";
-      else if (h.title.includes("Tier 4")) icon = "⚠️";
-      else if (h.title.includes("Tier 5")) icon = "🎯";
-      else if (h.title.includes("Codal Study Notes")) icon = "📖";
+      if (h.title.includes("Stage 1") || h.title.includes("Tier 1")) icon = "🏛️";
+      else if (h.title.includes("Stage 2") || h.title.includes("Tier 2")) icon = "📋";
+      else if (h.title.includes("Stage 3") || h.title.includes("Tier 3")) icon = "⚖️";
+      else if (h.title.includes("Stage 4") || h.title.includes("Tier 4")) icon = "📝";
+      else if (h.title.includes("Stage 5") || h.title.includes("Tier 5")) icon = "📬";
+      else if (h.title.includes("Stage 6")) icon = "🏗️";
+      else if (h.title.includes("Stage 7")) icon = "🏛️";
+      else if (h.title.includes("Codal Study Notes") || h.title.includes("Scenario")) icon = "📖";
       
       item.innerHTML = `<span class="outline-bullet">${icon}</span> <span>${h.title}</span>`;
       item.onclick = () => scrollToStudyAnchor(h.slug);
@@ -1963,26 +1971,49 @@ function populateStickyJumpChips(headingMatches) {
   if (!container) return;
   container.innerHTML = "";
   
-  const tierChips = [
-    { title: "Tier 1: Authority", icon: "⚖️" },
-    { title: "Tier 2: Thresholds", icon: "📊" },
-    { title: "Tier 3: Procedures", icon: "📝" },
-    { title: "Tier 4: Exceptions", icon: "⚠️" },
-    { title: "Tier 5: Scenarios", icon: "🎯" }
-  ];
-  
-  // Map standard tiers to heading anchors
-  tierChips.forEach((tc, idx) => {
-    const match = (headingMatches || []).find(h => h.title.toLowerCase().includes(`tier ${idx+1}`));
-    if (match) {
+  // Look for Stage headings first, then Tier headings, then level 2 headings
+  const stageMatches = (headingMatches || []).filter(h => /stage\s*\d+/i.test(h.title));
+  if (stageMatches.length > 0) {
+    stageMatches.forEach(match => {
+      const stageNumMatch = match.title.match(/stage\s*(\d+)/i);
+      const stageNum = stageNumMatch ? stageNumMatch[1] : "";
       const chip = document.createElement("button");
       chip.className = "sticky-chip";
-      chip.innerHTML = `${tc.icon} Tier ${idx+1}`;
+      let icon = "🔹";
+      if (stageNum === "1") icon = "🏛️";
+      else if (stageNum === "2") icon = "📋";
+      else if (stageNum === "3") icon = "⚖️";
+      else if (stageNum === "4") icon = "📝";
+      else if (stageNum === "5") icon = "📬";
+      else if (stageNum === "6") icon = "🏗️";
+      else if (stageNum === "7") icon = "🏛️";
+      chip.innerHTML = `${icon} Stage ${stageNum}`;
       chip.title = match.title;
       chip.onclick = () => scrollToStudyAnchor(match.slug);
       container.appendChild(chip);
+    });
+  } else {
+    const tierMatches = (headingMatches || []).filter(h => /tier\s*\d+/i.test(h.title));
+    if (tierMatches.length > 0) {
+      tierMatches.forEach((match, idx) => {
+        const chip = document.createElement("button");
+        chip.className = "sticky-chip";
+        chip.innerHTML = `🎯 Tier ${idx + 1}`;
+        chip.title = match.title;
+        chip.onclick = () => scrollToStudyAnchor(match.slug);
+        container.appendChild(chip);
+      });
+    } else {
+      (headingMatches || []).filter(h => h.level === 2).slice(0, 6).forEach((match) => {
+        const chip = document.createElement("button");
+        chip.className = "sticky-chip";
+        chip.innerHTML = `📌 ${match.title.slice(0, 16)}`;
+        chip.title = match.title;
+        chip.onclick = () => scrollToStudyAnchor(match.slug);
+        container.appendChild(chip);
+      });
     }
-  });
+  }
   
   // Official PDFs chip
   const pdfChip = document.createElement("button");
@@ -2077,7 +2108,7 @@ async function fetchPaperSources(paperCode) {
   if (window.__SAS_SOURCE_CACHE[paperCode]) {
     return window.__SAS_SOURCE_CACHE[paperCode];
   }
-  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.0.1`);
+  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.0.3`);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   window.__SAS_SOURCE_CACHE[paperCode] = data;
@@ -4196,6 +4227,20 @@ window.setAppMode = function(mode) {
   if (navMat) navMat.style.display = isQuizzer ? "none" : "flex";
   if (navQuiz) navQuiz.style.display = isQuizzer ? "flex" : "none";
 
+  // Toggle Left Sidebar content: In Quizzer mode, replace Syllabus tree with Profile & Efficiency Tracker
+  const papersListEl = document.getElementById("papersList");
+  const quizzerDashboardEl = document.getElementById("quizzerSidebarDashboard");
+  const syllabusLabelEl = document.getElementById("sidebarSyllabusLabel");
+
+  if (papersListEl) papersListEl.style.display = isQuizzer ? "none" : "block";
+  if (quizzerDashboardEl) quizzerDashboardEl.style.display = isQuizzer ? "flex" : "none";
+  if (syllabusLabelEl) syllabusLabelEl.style.display = isQuizzer ? "none" : "block";
+
+  // Update Quizzer sidebar metrics if entering quizzer mode
+  if (isQuizzer && typeof window.updateQuizzerSidebarStats === "function") {
+    window.updateQuizzerSidebarStats();
+  }
+
   const strip = document.getElementById("materialChaptersStrip");
   const navBtns = document.getElementById("materialChapterNavBtns");
   if (strip) strip.style.display = isQuizzer ? "none" : "";
@@ -4224,6 +4269,17 @@ function switchTab(tabId) {
       const navQuiz = document.getElementById("sidebarQuizzerNav");
       if (navMat) navMat.style.display = "none";
       if (navQuiz) navQuiz.style.display = "flex";
+
+      const papersListEl = document.getElementById("papersList");
+      const quizzerDashboardEl = document.getElementById("quizzerSidebarDashboard");
+      const syllabusLabelEl = document.getElementById("sidebarSyllabusLabel");
+      if (papersListEl) papersListEl.style.display = "none";
+      if (quizzerDashboardEl) quizzerDashboardEl.style.display = "flex";
+      if (syllabusLabelEl) syllabusLabelEl.style.display = "none";
+
+      if (typeof window.updateQuizzerSidebarStats === "function") {
+        window.updateQuizzerSidebarStats();
+      }
       const strip = document.getElementById("materialChaptersStrip");
       const navBtns = document.getElementById("materialChapterNavBtns");
       if (strip) strip.style.display = "none";
@@ -4241,6 +4297,13 @@ function switchTab(tabId) {
       const navQuiz = document.getElementById("sidebarQuizzerNav");
       if (navMat) navMat.style.display = "flex";
       if (navQuiz) navQuiz.style.display = "none";
+
+      const papersListEl = document.getElementById("papersList");
+      const quizzerDashboardEl = document.getElementById("quizzerSidebarDashboard");
+      const syllabusLabelEl = document.getElementById("sidebarSyllabusLabel");
+      if (papersListEl) papersListEl.style.display = "block";
+      if (quizzerDashboardEl) quizzerDashboardEl.style.display = "none";
+      if (syllabusLabelEl) syllabusLabelEl.style.display = "block";
       const strip = document.getElementById("materialChaptersStrip");
       const navBtns = document.getElementById("materialChapterNavBtns");
       if (strip) strip.style.display = "";
