@@ -1,4 +1,6 @@
 // SAS Civil Accounts Preparation Master Database & Application Logic
+// Platform Release: v1.0.0 (Stable Baseline)
+window.APP_VERSION = "1.0.0 (Stable Baseline)";
 
 
 
@@ -1793,6 +1795,9 @@ function loadCurrentChapter() {
         <h3 class="chapter-hero-title">${currentChapter.title}</h3>
         ${currentChapter.sourceDoc ? `<div class="chapter-hero-src">📘 <strong>Source Manuals:</strong> ${currentChapter.sourceDoc}</div>` : ""}
         <div class="chapter-hero-actions">
+          <button class="btn-ai-pill" onclick="triggerAISummary()">✨ Summary</button>
+          <button class="btn-ai-pill" style="background: linear-gradient(135deg, #2563eb, #38bdf8);" onclick="triggerAICrux()">💎 Crux</button>
+          <button class="btn-save-pill" onclick="openTextEdition()">✍️ Text Edition</button>
           <button class="btn-small" onclick="playSpeech()">🔊 Listen</button>
           <button class="btn-small" style="background:var(--primary); color:#fff; border-color:var(--primary);" onclick="toggleChapterOutline()">📑 Table of Contents</button>
         </div>
@@ -2072,7 +2077,7 @@ async function fetchPaperSources(paperCode) {
   if (window.__SAS_SOURCE_CACHE[paperCode]) {
     return window.__SAS_SOURCE_CACHE[paperCode];
   }
-  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json`);
+  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.0.1`);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   window.__SAS_SOURCE_CACHE[paperCode] = data;
@@ -2319,7 +2324,7 @@ function renderFilteredSourceSections() {
           <button class="btn-small" onclick="scrollToStudyAnchor('wholeContentTop')" style="margin-left:8px;">↑ Top</button>
         </div>
         ${secs.map((sec, idx) => `
-          <details class="source-sec-card" ${(idx < 2 || qLower.length >= 2) ? "open" : ""}>
+          <details class="source-sec-card" open>
             <summary class="source-sec-summary">
               <span class="source-sec-title">${escapeHtmlSource(sec.title)}</span>
               <span class="source-sec-chars">${Math.round((sec.text || "").length / 100) / 10}k chars</span>
