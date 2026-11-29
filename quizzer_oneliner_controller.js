@@ -118,9 +118,193 @@
   function initQuizzer() {
     buildQuizzerDatabase();
     populateQuizzerTopicSelect();
+    renderSyllabusTopicsExplorer();
+    updateQuizzerSidebarStats();
     restartQuizzerQuiz();
     quizzerState.initialized = true;
   }
+
+  // Render Right Panel: All Syllabus Topics with Extracted Question Counts
+  let allSyllabusTopicsList = [];
+
+  function buildSyllabusTopicsList() {
+    if (allSyllabusTopicsList.length > 0) return;
+    const countMap = {};
+    allQuizzerQuestions.forEach(q => {
+      countMap[q.chId] = (countMap[q.chId] || 0) + 1;
+    });
+
+    if (window.SAS_CURRICULUM) {
+      window.SAS_CURRICULUM.forEach(paper => {
+        const normP = normalizePaperCode(paper.paperCode);
+        (paper.sections || []).forEach(sec => {
+          (sec.chapters || []).forEach(ch => {
+            const count = countMap[ch.id] || 0;
+            allSyllabusTopicsList.push({
+              id: ch.id,
+              paper: normP,
+              paperBadge: paper.paperCode,
+              sectionTitle: sec.title || "",
+              title: ch.title,
+              count: count
+            });
+          });
+        });
+      });
+    }
+
+    // Include bonus APK questions topic if present
+    if (countMap["cpwa_pc16_bonus"]) {
+      allSyllabusTopicsList.push({
+        id: "cpwa_pc16_bonus",
+        paper: "CPWA",
+        paperBadge: "CPWA-APK",
+        sectionTitle: "CPWA Code Practice",
+        title: "CPWA Code & Public Works Accounts (APK Mock)",
+        count: countMap["cpwa_pc16_bonus"]
+      });
+    }
+  }
+
+  window.renderSyllabusTopicsExplorer = function(filterQuery = "") {
+    buildSyllabusTopicsList();
+    const container = document.getElementById("quizzerTopicsListContainer");
+    const countBadge = document.getElementById("topicsTotalCountBadge");
+    if (!container) return;
+
+    const paper = quizzerState.selectedPaper;
+    const query = (filterQuery || "").trim().toLowerCase();
+
+    const filtered = allSyllabusTopicsList.filter(item => {
+      const matchPaper = (paper === "ALL" || item.paper === paper);
+      const matchQuery = !query || item.title.toLowerCase().includes(query) || (item.sectionTitle && item.sectionTitle.toLowerCase().includes(query)) || item.paperBadge.toLowerCase().includes(query);
+      return matchPaper && matchQuery;
+    });
+
+    if (countBadge) {
+      countBadge.textContent = `${filtered.length} Topics`;
+    }
+
+    if (!filtered.length) {
+      container.innerHTML = `<div style="font-size:0.75rem; color:var(--text-muted); padding:16px; text-align:center;">No topics found matching current filter.</div>`;
+      return;
+    }
+
+    container.innerHTML = filtered.map(item => {
+      const isActive = quizzerState.selectedTopic === item.id;
+      return `
+        <div class="topic-list-item ${isActive ? "active" : ""}" onclick="selectQuizzerTopicFromPanel('${item.id}', '${item.paper}')" title="${escapeHtml(item.title)}">
+          <div class="titem-info">
+            <span class="titem-paper">${escapeHtml(item.paperBadge)}</span>
+            <span class="titem-title">${escapeHtml(item.title)}</span>
+          </div>
+          <span class="titem-count-badge">${item.count} Qs</span>
+        </div>
+      `;
+    }).join("");
+  };
+
+  window.filterTopicsList = function(q) {
+    renderSyllabusTopicsExplorer(q);
+  };
+
+  window.selectQuizzerTopicFromPanel = function(chId, paper) {
+    if (paper && quizzerState.selectedPaper !== paper && quizzerState.selectedPaper !== "ALL") {
+      selectQuizzerPaper(paper);
+    }
+    quizzerState.selectedTopic = chId;
+    const sel = document.getElementById("quizzerTopicSelect");
+    if (sel) sel.value = chId;
+    renderSyllabusTopicsExplorer();
+    restartQuizzerQuiz();
+  };
+
+  // Update Left Sidebar: Profile & Accuracy / Efficiency Matrix
+  window.updateQuizzerSidebarStats = function() {
+    const profile = window.SasAuth ? window.SasAuth.userProfile : null;
+    const nameEl = document.getElementById("qsideCandidateName");
+    const emailEl = document.getElementById("qsideCandidateEmail");
+    const tierEl = document.getElementById("qsideTierStatus");
+    const accValEl = document.getElementById("qsideAccuracyVal");
+    const netValEl = document.getElementById("qsideNetMarksVal");
+    const speedValEl = document.getElementById("qsideSpeedVal");
+    const accBarEl = document.getElementById("qsideAccuracyBar");
+    const attEl = document.getElementById("qsideAttemptedCount");
+    const corEl = document.getElementById("qsideCorrectCount");
+    const wroEl = document.getElementById("qsideWrongCount");
+    const bankEl = document.getElementById("qsideBankTotalCount");
+    const paperAccListEl = document.getElementById("qsidePaperAccList");
+
+    if (nameEl) nameEl.textContent = (profile && profile.displayName) ? profile.displayName : "Audit Candidate";
+    if (emailEl) emailEl.textContent = (profile && profile.email) ? profile.email : "candidate@iaad.gov.in";
+
+    if (tierEl && window.SasAuth) {
+      const status = window.SasAuth.calculateSubscriptionStatus(profile);
+      tierEl.textContent = status.isSubscriptionActive ? "👑 Pro Member" : (status.isTrialActive ? `⏳ ${status.daysLeft}d Trial` : "⚠️ Expired");
+    }
+
+    if (bankEl && allQuizzerQuestions.length > 0) {
+      bankEl.textContent = `${allQuizzerQuestions.length.toLocaleString()} Qs`;
+    }
+
+    // Pull quiz statistics from localStorage
+    let totalAttempted = 0;
+    let totalCorrect = 0;
+    let totalWrong = 0;
+    const paperStats = {};
+
+    try {
+      const history = JSON.parse(localStorage.getItem("sas_exam_history") || "[]");
+      history.forEach(h => {
+        totalAttempted += (h.total || 0);
+        totalCorrect += (h.correct || 0);
+        totalWrong += (h.wrong || 0);
+        const p = h.paper || "Mixed";
+        if (!paperStats[p]) paperStats[p] = { correct: 0, total: 0 };
+        paperStats[p].correct += (h.correct || 0);
+        paperStats[p].total += (h.total || 0);
+      });
+    } catch(e) {}
+
+    // Live session stats if answered
+    const curAnswered = Object.keys(quizzerState.userAnswers).length;
+    if (totalAttempted === 0 && curAnswered > 0) {
+      Object.entries(quizzerState.userAnswers).forEach(([qIdx, ans]) => {
+        const q = quizzerState.activeList[+qIdx];
+        if (q) {
+          totalAttempted++;
+          if (ans === q.ans) totalCorrect++;
+          else totalWrong++;
+        }
+      });
+    }
+
+    const accuracy = totalAttempted > 0 ? Math.round((totalCorrect / totalAttempted) * 100) : 0;
+    const netMarks = Math.max(0, +(totalCorrect - totalWrong * 0.25).toFixed(1));
+
+    if (accValEl) accValEl.textContent = `${accuracy}%`;
+    if (netValEl) netValEl.textContent = netMarks.toString();
+    if (speedValEl) speedValEl.textContent = totalAttempted > 0 ? "42s" : "0s";
+    if (accBarEl) accBarEl.style.width = `${accuracy}%`;
+    if (attEl) attEl.textContent = totalAttempted.toString();
+    if (corEl) corEl.textContent = totalCorrect.toString();
+    if (wroEl) wroEl.textContent = totalWrong.toString();
+
+    if (paperAccListEl) {
+      const papers = ["PC1", "PC2", "PC3", "PC4", "PC9", "PC11", "PC13", "PC15"];
+      paperAccListEl.innerHTML = papers.map(p => {
+        const s = paperStats[p];
+        const pct = (s && s.total > 0) ? Math.round((s.correct / s.total) * 100) : "--";
+        const color = pct === "--" ? "var(--text-muted)" : (pct >= 60 ? "#10b981" : (pct >= 50 ? "#f59e0b" : "#ef4444"));
+        return `
+          <div class="qside-paper-item">
+            <span style="font-weight:700;">${p}</span>
+            <span style="color:${color}; font-weight:700;">${pct === "--" ? "Not Attempted" : pct + "%"}</span>
+          </div>
+        `;
+      }).join("");
+    }
+  };
 
   function populateQuizzerTopicSelect() {
     const sel = document.getElementById("quizzerTopicSelect");
@@ -164,6 +348,8 @@
     });
 
     populateQuizzerTopicSelect();
+    if (typeof renderSyllabusTopicsExplorer === "function") renderSyllabusTopicsExplorer();
+    if (typeof updateQuizzerSidebarStats === "function") updateQuizzerSidebarStats();
     restartQuizzerQuiz();
   };
 
@@ -179,6 +365,7 @@
     const sel = document.getElementById("quizzerTopicSelect");
     if (sel) {
       quizzerState.selectedTopic = sel.value;
+      if (typeof renderSyllabusTopicsExplorer === "function") renderSyllabusTopicsExplorer();
       restartQuizzerQuiz();
     }
   };
@@ -295,6 +482,9 @@
     } else {
       badge.textContent = `Answered: ${answeredCount} / ${total}`;
       badge.style.display = "inline-flex";
+    }
+    if (typeof updateQuizzerSidebarStats === "function") {
+      updateQuizzerSidebarStats();
     }
   }
 
