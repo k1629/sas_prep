@@ -53,16 +53,17 @@
 
   function normalizePaperCode(chId) {
     if (!chId) return "PC1";
-    const lower = chId.toLowerCase();
-    if (lower.startsWith("pc11")) return "PC11";
-    if (lower.startsWith("pc13")) return "PC13";
-    if (lower.startsWith("pc15")) return "PC15";
-    if (lower.startsWith("pc1_") || lower === "pc1") return "PC1";
-    if (lower.startsWith("pc2")) return "PC2";
-    if (lower.startsWith("pc3")) return "PC3";
-    if (lower.startsWith("pc4")) return "PC4";
-    if (lower.startsWith("pc9")) return "PC9";
-    if (lower.includes("cpwa") || lower.includes("pc16")) return "CPWA";
+    // Strip hyphens, underscores and whitespace: "PC-2" -> "pc2", "pc2_s1_c1" -> "pc2s1c1"
+    const cleaned = String(chId).toLowerCase().replace(/[-_\s]/g, "");
+    if (cleaned.startsWith("pc11")) return "PC11";
+    if (cleaned.startsWith("pc13")) return "PC13";
+    if (cleaned.startsWith("pc15")) return "PC15";
+    if (cleaned.startsWith("pc1")) return "PC1";
+    if (cleaned.startsWith("pc2")) return "PC2";
+    if (cleaned.startsWith("pc3")) return "PC3";
+    if (cleaned.startsWith("pc4")) return "PC4";
+    if (cleaned.startsWith("pc9")) return "PC9";
+    if (cleaned.includes("cpwa") || cleaned.includes("pc16")) return "CPWA";
     return "PC1";
   }
 
@@ -225,13 +226,18 @@
     // Reset results view
     const resultsArea = document.getElementById("quizzerResultsArea");
     const activeArea = document.getElementById("quizzerActiveArea");
+    const btnTogglePal = document.getElementById("btnTogglePalette");
     if (resultsArea) resultsArea.style.display = "none";
     if (activeArea) activeArea.style.display = "block";
+    if (btnTogglePal) btnTogglePal.style.display = "inline-flex";
 
-    // Setup timer
+    // Setup timer & submit button
     if (quizzerState.timerTimer) clearInterval(quizzerState.timerTimer);
     const timerBadge = document.getElementById("quizzerTimer");
+    const btnSubmit = document.getElementById("btnQuizzerSubmit");
+
     if (quizzerState.mode === "exam") {
+      if (btnSubmit) btnSubmit.style.display = "inline-flex";
       quizzerState.timerSeconds = limit * 60; // 1 minute per question
       if (timerBadge) {
         timerBadge.style.display = "inline-flex";
@@ -248,6 +254,7 @@
       }, 1000);
     } else {
       if (timerBadge) timerBadge.style.display = "none";
+      if (btnSubmit) btnSubmit.style.display = "none"; // In practice mode, each question has instant feedback so exam submission is hidden
     }
 
     renderQuizzerQuestion();
@@ -394,20 +401,51 @@
     const total = quizzerState.activeList.length;
     let html = "";
 
-    for (let i = 0; i < total; i++) {
-      let cls = "pal-btn";
-      if (i === quizzerState.currentIndex) cls += " current";
+    // If total exceeds 250 (e.g. All 3,347 questions selected), window around current index to prevent browser freezing
+    if (total > 250) {
+      const cur = quizzerState.currentIndex;
+      const start = Math.max(0, cur - 60);
+      const end = Math.min(total, cur + 60);
 
-      if (quizzerState.userAnswers.hasOwnProperty(i)) {
-        if (quizzerState.mode === "practice") {
-          const isCorrect = quizzerState.userAnswers[i] === quizzerState.activeList[i].ans;
-          cls += isCorrect ? " pal-correct" : " pal-wrong";
-        } else {
-          cls += " pal-answered";
-        }
+      if (start > 0) {
+        html += `<button class="pal-btn" onclick="jumpToQuizzerQ(0)" title="First Question">1</button>`;
+        if (start > 1) html += `<span style="align-self:center; font-size:0.75rem; color:var(--text-muted); padding:0 2px;">…</span>`;
       }
 
-      html += `<button class="${cls}" onclick="jumpToQuizzerQ(${i})" title="Go to Question ${i + 1}">${i + 1}</button>`;
+      for (let i = start; i < end; i++) {
+        let cls = "pal-btn";
+        if (i === cur) cls += " current";
+        if (quizzerState.userAnswers.hasOwnProperty(i)) {
+          if (quizzerState.mode === "practice") {
+            const isCorrect = quizzerState.userAnswers[i] === quizzerState.activeList[i].ans;
+            cls += isCorrect ? " pal-correct" : " pal-wrong";
+          } else {
+            cls += " pal-answered";
+          }
+        }
+        html += `<button class="${cls}" onclick="jumpToQuizzerQ(${i})" title="Go to Question ${i + 1}">${i + 1}</button>`;
+      }
+
+      if (end < total) {
+        if (end < total - 1) html += `<span style="align-self:center; font-size:0.75rem; color:var(--text-muted); padding:0 2px;">…</span>`;
+        html += `<button class="pal-btn" onclick="jumpToQuizzerQ(${total - 1})" title="Last Question">${total}</button>`;
+      }
+    } else {
+      for (let i = 0; i < total; i++) {
+        let cls = "pal-btn";
+        if (i === quizzerState.currentIndex) cls += " current";
+
+        if (quizzerState.userAnswers.hasOwnProperty(i)) {
+          if (quizzerState.mode === "practice") {
+            const isCorrect = quizzerState.userAnswers[i] === quizzerState.activeList[i].ans;
+            cls += isCorrect ? " pal-correct" : " pal-wrong";
+          } else {
+            cls += " pal-answered";
+          }
+        }
+
+        html += `<button class="${cls}" onclick="jumpToQuizzerQ(${i})" title="Go to Question ${i + 1}">${i + 1}</button>`;
+      }
     }
     pal.innerHTML = html;
   }
@@ -534,7 +572,9 @@
     // Show Results Card
     const resultsArea = document.getElementById("quizzerResultsArea");
     const activeArea = document.getElementById("quizzerActiveArea");
+    const btnTogglePal = document.getElementById("btnTogglePalette");
     if (activeArea) activeArea.style.display = "none";
+    if (btnTogglePal) btnTogglePal.style.display = "none";
 
     if (resultsArea) {
       resultsArea.style.display = "block";
@@ -1332,10 +1372,28 @@
     }
     if (typeof window.switchTab === "function") window.switchTab("sas_quizzer");
     if (!quizzerState.initialized) buildQuizzerDatabase();
+    
+    // Switch to practice mode for favorites so instant hints are shown and timer is cleared
+    quizzerState.mode = "practice";
+    const btnP = document.getElementById("btnModePractice");
+    const btnE = document.getElementById("btnModeExam");
+    if (btnP) btnP.classList.add("active");
+    if (btnE) btnE.classList.remove("active");
+    stopQuizzerTimer();
+
     quizzerState.activeList = list.slice().sort(() => Math.random() - 0.5);
     quizzerState.currentIndex = 0;
     quizzerState.userAnswers = {};
     quizzerState.isSubmitted = false;
+
+    // Update Topic dropdown to indicate Favorites Practice
+    const selTopic = document.getElementById("quizzerTopicSelect");
+    if (selTopic) {
+      selTopic.innerHTML = `<option value="FAVORITES" selected>⭐ Saved Favorites (${list.length} Questions)</option>`;
+    }
+    // Deselect specific paper pills to avoid confusion
+    document.querySelectorAll("#quizzerPaperPills .pill-btn").forEach(btn => btn.classList.remove("active"));
+
     const resultsArea = document.getElementById("quizzerResultsArea");
     const activeArea = document.getElementById("quizzerActiveArea");
     if (resultsArea) resultsArea.style.display = "none";
