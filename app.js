@@ -1793,44 +1793,23 @@ function loadCurrentChapter() {
         <div class="chapter-hero-meta">
           <span class="chapter-stepper-tag">${paper.paperCode} • ${section.topicCode || "Topic"}: ${section.title}</span>
           <span class="chapter-num-pill">Chapter ${currentChapterIndex + 1} of ${chapters.length}</span>
-          <span class="read-time-pill">⏱️ ~${readMins} min notes + Full PDFs</span>
+          <span class="read-time-pill">⏱️ ~${readMins} min comprehensive study</span>
         </div>
         <h3 class="chapter-hero-title">${currentChapter.title}</h3>
-        ${currentChapter.sourceDoc ? `<div class="chapter-hero-src">📘 <strong>Source Manuals:</strong> ${currentChapter.sourceDoc}</div>` : ""}
-        <div class="chapter-hero-actions">
-          <button class="btn-ai-pill" onclick="triggerAISummary()">✨ Summary</button>
-          <button class="btn-ai-pill" style="background: linear-gradient(135deg, #2563eb, #38bdf8);" onclick="triggerAICrux()">💎 Crux</button>
-          <button class="btn-save-pill" onclick="openTextEdition()">✍️ Text Edition</button>
-          <button class="btn-small" onclick="playSpeech()">🔊 Listen</button>
-          <button class="btn-small" style="background:var(--primary); color:#fff; border-color:var(--primary);" onclick="toggleChapterOutline()">📑 Table of Contents</button>
-        </div>
+        ${currentChapter.sourceDoc ? `<div class="chapter-hero-src">📘 <strong>Official Syllabus Authority:</strong> ${currentChapter.sourceDoc}</div>` : ""}
         ${headingMatches.length > 0 ? `
           <div class="toc-jump-bar">
-            <span class="toc-label">🧭 Jump to:</span>
+            <span class="toc-label">🧭 Sub-topics:</span>
             ${(headingMatches.filter(h => h.level === 2).length > 0
                 ? headingMatches.filter(h => h.level === 2)
-                : headingMatches.slice(0, 7)
-              ).map(h => `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')">${h.title.replace(/^[^\w\s]+/, '').trim().slice(0, 24)}</button>`).join("")}
-            <button class="toc-jump-pill" onclick="toggleChapterOutline()">📑 Outline (${headingMatches.length}) →</button>
-            <button class="toc-jump-pill toc-pdf-pill" onclick="scrollToStudyAnchor('chapterSourceMaterial')">📚 Part 2 Sources ↓</button>
+                : headingMatches.slice(0, 8)
+              ).map(h => `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')">${h.title.replace(/^[^\w\s]+/, '').trim().slice(0, 26)}</button>`).join("")}
           </div>
         ` : ""}
       </div>
 
-      <div class="study-section-divider">
-        <span>📝 PART 1 — STRUCTURED EXAM NOTES</span>
-      </div>
-
       <div class="formatted-study-content">
         ${formattedNotes}
-      </div>
-
-      <div class="study-section-divider" style="margin-top:26px;">
-        <span>📚 PART 2 — COMPLETE OFFICIAL SOURCE MATERIAL (CHAPTER & TOPIC WISE)</span>
-      </div>
-
-      <div id="chapterSourceMaterial" class="chapter-source-material">
-        <div class="source-loading">📚 Loading full official source material from PDFs...</div>
       </div>
 
       <div class="chapter-bottom-nav">
@@ -1852,7 +1831,7 @@ function loadCurrentChapter() {
     </div>
   `;
 
-  loadChapterSourceMaterial(paper.paperCode, currentChapter.id);
+  // Content view is now unified and self-contained; no secondary PDF injection needed.
 
   if (window.currentAppMode === "quizzer") {
     if (typeof window.syncQuizzerWithSyllabus === "function") {
@@ -1928,11 +1907,11 @@ function populateChapterOutline(headingMatches) {
   
   listEl.innerHTML = "";
   
-  const totalItems = (headingMatches ? headingMatches.length : 0) + 1; // +1 for Official PDFs
+  const totalItems = headingMatches ? headingMatches.length : 0;
   if (badgeEl) badgeEl.textContent = totalItems;
   if (stickyBadgeEl) stickyBadgeEl.textContent = totalItems;
   
-  // 1. Tiers and Sub-headings
+  // 1. Sub-topics and Modules
   if (headingMatches && headingMatches.length > 0) {
     headingMatches.forEach((h, idx) => {
       const item = document.createElement("div");
@@ -1941,13 +1920,13 @@ function populateChapterOutline(headingMatches) {
       item.dataset.targetId = h.slug;
       
       let icon = "🔹";
-      if (h.title.includes("Stage 1") || h.title.includes("Tier 1")) icon = "🏛️";
-      else if (h.title.includes("Stage 2") || h.title.includes("Tier 2")) icon = "📋";
-      else if (h.title.includes("Stage 3") || h.title.includes("Tier 3")) icon = "⚖️";
-      else if (h.title.includes("Stage 4") || h.title.includes("Tier 4")) icon = "📝";
-      else if (h.title.includes("Stage 5") || h.title.includes("Tier 5")) icon = "📬";
-      else if (h.title.includes("Stage 6")) icon = "🏗️";
-      else if (h.title.includes("Stage 7")) icon = "🏛️";
+      if (h.title.includes("Sub-topic 1") || h.title.includes("Stage 1") || h.title.includes("Tier 1")) icon = "🏛️";
+      else if (h.title.includes("Sub-topic 2") || h.title.includes("Stage 2") || h.title.includes("Tier 2")) icon = "📋";
+      else if (h.title.includes("Sub-topic 3") || h.title.includes("Stage 3") || h.title.includes("Tier 3")) icon = "⚖️";
+      else if (h.title.includes("Sub-topic 4") || h.title.includes("Stage 4") || h.title.includes("Tier 4")) icon = "📝";
+      else if (h.title.includes("Sub-topic 5") || h.title.includes("Stage 5") || h.title.includes("Tier 5")) icon = "📬";
+      else if (h.title.includes("Sub-topic 6") || h.title.includes("Stage 6")) icon = "🏗️";
+      else if (h.title.includes("Sub-topic 7") || h.title.includes("Stage 7")) icon = "🏛️";
       else if (h.title.includes("Codal Study Notes") || h.title.includes("Scenario")) icon = "📖";
       
       item.innerHTML = `<span class="outline-bullet">${icon}</span> <span>${h.title}</span>`;
@@ -1955,14 +1934,6 @@ function populateChapterOutline(headingMatches) {
       listEl.appendChild(item);
     });
   }
-  
-  // 2. Official PDF Source Material link at bottom of outline
-  const pdfItem = document.createElement("div");
-  pdfItem.className = "outline-item outline-h2";
-  pdfItem.dataset.targetId = "chapterSourceMaterial";
-  pdfItem.innerHTML = `<span class="outline-bullet">📚</span> <strong>Official Manual PDFs (Part 2)</strong>`;
-  pdfItem.onclick = () => scrollToStudyAnchor("chapterSourceMaterial");
-  listEl.appendChild(pdfItem);
 }
 
 // Populate Sticky Quick Jump Chips
@@ -1971,23 +1942,23 @@ function populateStickyJumpChips(headingMatches) {
   if (!container) return;
   container.innerHTML = "";
   
-  // Look for Stage headings first, then Tier headings, then level 2 headings
-  const stageMatches = (headingMatches || []).filter(h => /stage\s*\d+/i.test(h.title));
-  if (stageMatches.length > 0) {
-    stageMatches.forEach(match => {
-      const stageNumMatch = match.title.match(/stage\s*(\d+)/i);
-      const stageNum = stageNumMatch ? stageNumMatch[1] : "";
+  // Look for Sub-topic / Stage headings first, then Tier headings, then level 2 headings
+  const subtopicMatches = (headingMatches || []).filter(h => /(?:sub-topic|stage)\s*\d+/i.test(h.title));
+  if (subtopicMatches.length > 0) {
+    subtopicMatches.forEach(match => {
+      const numMatch = match.title.match(/(?:sub-topic|stage)\s*(\d+)/i);
+      const num = numMatch ? numMatch[1] : "";
       const chip = document.createElement("button");
       chip.className = "sticky-chip";
       let icon = "🔹";
-      if (stageNum === "1") icon = "🏛️";
-      else if (stageNum === "2") icon = "📋";
-      else if (stageNum === "3") icon = "⚖️";
-      else if (stageNum === "4") icon = "📝";
-      else if (stageNum === "5") icon = "📬";
-      else if (stageNum === "6") icon = "🏗️";
-      else if (stageNum === "7") icon = "🏛️";
-      chip.innerHTML = `${icon} Stage ${stageNum}`;
+      if (num === "1") icon = "🏛️";
+      else if (num === "2") icon = "📋";
+      else if (num === "3") icon = "⚖️";
+      else if (num === "4") icon = "📝";
+      else if (num === "5") icon = "📬";
+      else if (num === "6") icon = "🏗️";
+      else if (num === "7") icon = "🏛️";
+      chip.innerHTML = `${icon} Sub-topic ${num}`;
       chip.title = match.title;
       chip.onclick = () => scrollToStudyAnchor(match.slug);
       container.appendChild(chip);
@@ -2015,12 +1986,6 @@ function populateStickyJumpChips(headingMatches) {
     }
   }
   
-  // Official PDFs chip
-  const pdfChip = document.createElement("button");
-  pdfChip.className = "sticky-chip";
-  pdfChip.innerHTML = "📚 Official PDFs";
-  pdfChip.onclick = () => scrollToStudyAnchor("chapterSourceMaterial");
-  container.appendChild(pdfChip);
 }
 
 function formatSourceText(rawText, query) {
@@ -2108,7 +2073,7 @@ async function fetchPaperSources(paperCode) {
   if (window.__SAS_SOURCE_CACHE[paperCode]) {
     return window.__SAS_SOURCE_CACHE[paperCode];
   }
-  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.0.3`);
+  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.0.6`);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   window.__SAS_SOURCE_CACHE[paperCode] = data;
