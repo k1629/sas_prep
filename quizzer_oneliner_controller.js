@@ -8,16 +8,16 @@
   // 1. PAPER METADATA & CONSTANTS
   // ==========================================
   const PAPERS_INFO = {
-    "ALL": { name: "All Papers", count: 1118, badge: "All" },
-    "PC1": { name: "PC-1: Language, Noting & Drafting", count: 45, badge: "PC-1" },
-    "PC2": { name: "PC-2: Constitution, CAG Act & MSO", count: 150, badge: "PC-2" },
-    "PC3": { name: "PC-3: Information Technology", count: 174, badge: "PC-3" },
-    "PC4": { name: "PC-4: GFR, R&P, GAR & CPWA", count: 249, badge: "PC-4" },
-    "PC9": { name: "PC-9: Financial Accounting & AS", count: 47, badge: "PC-9" },
-    "PC11": { name: "PC-11: Civil Accounts & Treasury", count: 168, badge: "PC-11" },
-    "PC13": { name: "PC-13: Parliamentary & State Financial Control", count: 114, badge: "PC-13" },
-    "PC15": { name: "PC-15: Pension, GPF & Service Rules", count: 72, badge: "PC-15" },
-    "CPWA": { name: "CPWA & Forest Accounts (SASQuizzer APK)", count: 99, badge: "CPWA-APK" }
+    "ALL": { name: "All Papers", count: 0, badge: "All" },
+    "PC1": { name: "PC-1: Language, Noting & Drafting", count: 0, badge: "PC-1" },
+    "PC2": { name: "PC-2: Govt Audit, Constitution & Stats", count: 0, badge: "PC-2" },
+    "PC3": { name: "PC-3: Information Technology & AI", count: 0, badge: "PC-3" },
+    "PC4": { name: "PC-4: Service Rules, GFR, GAR & CPWA", count: 0, badge: "PC-4" },
+    "PC9": { name: "PC-9: Financial Accounting & AS", count: 0, badge: "PC-9" },
+    "PC11": { name: "PC-11: Govt Accounts, IFMS, PFMS & IGAS", count: 0, badge: "PC-11" },
+    "PC13": { name: "PC-13: Budgeting, FRBM & Finance Comm.", count: 0, badge: "PC-13" },
+    "PC15": { name: "PC-15: Entitlements & Treasury Inspection", count: 0, badge: "PC-15" },
+    "CPWA": { name: "CPWA, Forest & Book of Forms (Chapter Mocks)", count: 0, badge: "CPWA" }
   };
 
   const ONELINER_PAPERS = {
@@ -84,6 +84,19 @@
     return chId.toUpperCase().replace(/_/g, " ");
   }
 
+  let subTopicTitleMap = {};
+  let expandedTopicGroups = new Set(["pc4_s3_c1"]); // GAR 1990 expanded by default for immediate chapter-wise access
+
+  function isCpwaChapter(chId) {
+    return chId === "pc4_s3_c7" || chId === "pc4_s3_c8" || chId === "pc4_s3_c9" || chId.startsWith("pc4_s3_c7__") || chId.startsWith("pc4_s3_c8__");
+  }
+
+  function questionMatchesPaper(q, paper) {
+    if (paper === "ALL") return true;
+    if (paper === "CPWA") return isCpwaChapter(q.chId);
+    return q.paper === paper;
+  }
+
   function buildQuizzerDatabase() {
     if (allQuizzerQuestions.length > 0) return;
     if (!window.SAS_QUIZ_BANK) {
@@ -91,15 +104,28 @@
       return;
     }
 
+    subTopicTitleMap = {};
+    if (window.SAS_QUIZ_SUBTOPICS) {
+      for (const pairs of Object.values(window.SAS_QUIZ_SUBTOPICS)) {
+        pairs.forEach(([sid, stitle]) => {
+          subTopicTitleMap[sid] = stitle;
+        });
+      }
+    }
+
+    Object.keys(PAPERS_INFO).forEach(k => { PAPERS_INFO[k].count = 0; });
+
     let globalId = 1;
     for (const [chId, qArray] of Object.entries(window.SAS_QUIZ_BANK)) {
       const paperCode = normalizePaperCode(chId);
       const chTitle = getChapterTitle(chId);
 
-      qArray.forEach((item, localIdx) => {
-        allQuizzerQuestions.push({
+      qArray.forEach((item) => {
+        const qObj = {
           id: "q_" + (globalId++),
           chId: chId,
+          subId: item.subId || "",
+          subTitle: item.subId ? (subTopicTitleMap[item.subId] || item.subId) : "",
           paper: paperCode,
           paperBadge: PAPERS_INFO[paperCode]?.badge || paperCode,
           chapterTitle: chTitle,
@@ -107,10 +133,14 @@
           opts: item.opts,
           ans: item.ans,
           hint: item.hint || "Review codal provisions for this topic."
-        });
+        };
+        allQuizzerQuestions.push(qObj);
+        PAPERS_INFO.ALL.count++;
+        if (PAPERS_INFO[paperCode]) PAPERS_INFO[paperCode].count++;
+        if (isCpwaChapter(chId)) PAPERS_INFO.CPWA.count++;
       });
     }
-    console.log(`[SAS Quizzer] Built database with ${allQuizzerQuestions.length} questions across 8 papers + APK.`);
+    console.log(`[SAS Quizzer] Built verified database with ${allQuizzerQuestions.length} questions across 8 papers + APK + Drive.`);
     const totalBadge = document.getElementById("quizzerTotalBadge");
     if (totalBadge) totalBadge.textContent = `${allQuizzerQuestions.length.toLocaleString()} Questions`;
   }
@@ -124,14 +154,18 @@
     quizzerState.initialized = true;
   }
 
-  // Render Right Panel: All Syllabus Topics with Extracted Question Counts
+  // Render Right Panel: All Syllabus Topics & Chapter-Wise Mocks with Exact Question Counts
   let allSyllabusTopicsList = [];
 
   function buildSyllabusTopicsList() {
     if (allSyllabusTopicsList.length > 0) return;
     const countMap = {};
+    const subCountMap = {};
     allQuizzerQuestions.forEach(q => {
       countMap[q.chId] = (countMap[q.chId] || 0) + 1;
+      if (q.subId) {
+        subCountMap[q.subId] = (subCountMap[q.subId] || 0) + 1;
+      }
     });
 
     if (window.SAS_CURRICULUM) {
@@ -140,31 +174,42 @@
         (paper.sections || []).forEach(sec => {
           (sec.chapters || []).forEach(ch => {
             const count = countMap[ch.id] || 0;
+            const rawSubs = (window.SAS_QUIZ_SUBTOPICS && window.SAS_QUIZ_SUBTOPICS[ch.id]) || [];
+            const subItems = rawSubs.map(([sid, stitle]) => ({
+              id: sid,
+              parentId: ch.id,
+              paper: normP,
+              paperBadge: paper.paperCode,
+              sectionTitle: sec.title || "",
+              title: stitle,
+              count: subCountMap[sid] || 0
+            })).filter(sub => sub.count > 0);
+
             allSyllabusTopicsList.push({
               id: ch.id,
               paper: normP,
               paperBadge: paper.paperCode,
               sectionTitle: sec.title || "",
               title: ch.title,
-              count: count
+              count: count,
+              subItems: subItems
             });
           });
         });
       });
     }
-
-    // Include bonus APK questions topic if present
-    if (countMap["cpwa_pc16_bonus"]) {
-      allSyllabusTopicsList.push({
-        id: "cpwa_pc16_bonus",
-        paper: "CPWA",
-        paperBadge: "CPWA-APK",
-        sectionTitle: "CPWA Code Practice",
-        title: "CPWA Code & Public Works Accounts (APK Mock)",
-        count: countMap["cpwa_pc16_bonus"]
-      });
-    }
   }
+
+  window.toggleTopicSubgroup = function(chId, ev) {
+    if (ev) ev.stopPropagation();
+    if (expandedTopicGroups.has(chId)) {
+      expandedTopicGroups.delete(chId);
+    } else {
+      expandedTopicGroups.add(chId);
+    }
+    const sInput = document.getElementById("topicSearchInput");
+    renderSyllabusTopicsExplorer(sInput ? sInput.value : "");
+  };
 
   window.renderSyllabusTopicsExplorer = function(filterQuery = "") {
     buildSyllabusTopicsList();
@@ -176,13 +221,17 @@
     const query = (filterQuery || "").trim().toLowerCase();
 
     const filtered = allSyllabusTopicsList.filter(item => {
-      const matchPaper = (paper === "ALL" || item.paper === paper);
-      const matchQuery = !query || item.title.toLowerCase().includes(query) || (item.sectionTitle && item.sectionTitle.toLowerCase().includes(query)) || item.paperBadge.toLowerCase().includes(query);
-      return matchPaper && matchQuery;
+      const matchPaper = (paper === "ALL") || (paper === "CPWA" ? isCpwaChapter(item.id) : item.paper === paper);
+      if (!matchPaper) return false;
+      if (!query) return true;
+      const parentMatch = item.title.toLowerCase().includes(query) || (item.sectionTitle && item.sectionTitle.toLowerCase().includes(query)) || item.paperBadge.toLowerCase().includes(query);
+      const subMatch = item.subItems && item.subItems.some(s => s.title.toLowerCase().includes(query));
+      return parentMatch || subMatch;
     });
 
     if (countBadge) {
-      countBadge.textContent = `${filtered.length} Topics`;
+      const subTotal = filtered.reduce((acc, it) => acc + (it.subItems ? it.subItems.length : 0), 0);
+      countBadge.textContent = subTotal > 0 ? `${filtered.length} Topics • ${subTotal} Ch Mocks` : `${filtered.length} Topics`;
     }
 
     if (!filtered.length) {
@@ -192,15 +241,39 @@
 
     container.innerHTML = filtered.map(item => {
       const isActive = quizzerState.selectedTopic === item.id;
-      return `
+      const hasSubs = item.subItems && item.subItems.length > 0;
+      const isChildActive = hasSubs && item.subItems.some(s => s.id === quizzerState.selectedTopic);
+      const isExpanded = hasSubs && (expandedTopicGroups.has(item.id) || isChildActive || !!query || paper === "CPWA");
+
+      let html = `
         <div class="topic-list-item ${isActive ? "active" : ""}" onclick="selectQuizzerTopicFromPanel('${item.id}', '${item.paper}')" title="${escapeHtml(item.title)}">
           <div class="titem-info">
-            <span class="titem-paper">${escapeHtml(item.paperBadge)}</span>
+            <div style="display:flex; align-items:center; gap:6px;">
+              <span class="titem-paper">${escapeHtml(item.paperBadge)}</span>
+              ${hasSubs ? `<button type="button" class="titem-expand-btn" onclick="toggleTopicSubgroup('${item.id}', event)" title="Toggle Chapter-Wise Mocks">${isExpanded ? "▾" : "▸"} ${item.subItems.length} Ch Mocks</button>` : ""}
+            </div>
             <span class="titem-title">${escapeHtml(item.title)}</span>
           </div>
           <span class="titem-count-badge">${item.count} Qs</span>
         </div>
       `;
+
+      if (hasSubs && isExpanded) {
+        const subsToShow = query ? item.subItems.filter(s => s.title.toLowerCase().includes(query) || item.title.toLowerCase().includes(query)) : item.subItems;
+        html += subsToShow.map(sub => {
+          const subActive = quizzerState.selectedTopic === sub.id;
+          return `
+            <div class="topic-list-item topic-subitem ${subActive ? "active" : ""}" onclick="selectQuizzerTopicFromPanel('${sub.id}', '${sub.paper}')" title="${escapeHtml(sub.title)}">
+              <div class="titem-info">
+                <span class="titem-title" style="font-size:0.73rem;">↳ ${escapeHtml(sub.title)}</span>
+              </div>
+              <span class="titem-count-badge" style="font-size:0.66rem; padding:1px 6px;">${sub.count} Qs</span>
+            </div>
+          `;
+        }).join("");
+      }
+
+      return html;
     }).join("");
   };
 
@@ -208,14 +281,19 @@
     renderSyllabusTopicsExplorer(q);
   };
 
-  window.selectQuizzerTopicFromPanel = function(chId, paper) {
-    if (paper && quizzerState.selectedPaper !== paper && quizzerState.selectedPaper !== "ALL") {
+  window.selectQuizzerTopicFromPanel = function(topicOrSubId, paper) {
+    if (paper && quizzerState.selectedPaper !== paper && quizzerState.selectedPaper !== "ALL" && quizzerState.selectedPaper !== "CPWA") {
       selectQuizzerPaper(paper);
     }
-    quizzerState.selectedTopic = chId;
+    const parentId = topicOrSubId.includes("__") ? topicOrSubId.split("__")[0] : topicOrSubId;
+    if (window.SAS_QUIZ_SUBTOPICS && window.SAS_QUIZ_SUBTOPICS[parentId]) {
+      expandedTopicGroups.add(parentId);
+    }
+    quizzerState.selectedTopic = topicOrSubId;
     const sel = document.getElementById("quizzerTopicSelect");
-    if (sel) sel.value = chId;
-    renderSyllabusTopicsExplorer();
+    if (sel) sel.value = topicOrSubId;
+    const sInput = document.getElementById("topicSearchInput");
+    renderSyllabusTopicsExplorer(sInput ? sInput.value : "");
     restartQuizzerQuiz();
   };
 
@@ -310,12 +388,12 @@
     const sel = document.getElementById("quizzerTopicSelect");
     if (!sel) return;
 
-    // Filter topics by selected paper
     const paper = quizzerState.selectedPaper;
     const chaptersMap = new Map();
+    const subCountMap = {};
 
     allQuizzerQuestions.forEach(q => {
-      if (paper === "ALL" || q.paper === paper) {
+      if (questionMatchesPaper(q, paper)) {
         if (!chaptersMap.has(q.chId)) {
           chaptersMap.set(q.chId, {
             id: q.chId,
@@ -324,15 +402,56 @@
           });
         }
         chaptersMap.get(q.chId).count++;
+        if (q.subId) subCountMap[q.subId] = (subCountMap[q.subId] || 0) + 1;
       }
     });
 
-    let html = `<option value="ALL">All Topics in ${paper === "ALL" ? "All Papers" : paper} (${chaptersMap.size} Topics)</option>`;
+    const pLabel = paper === "ALL" ? "All Papers" : (paper === "CPWA" ? "CPWA & Forest Mock" : paper);
+    let html = `<option value="ALL">All Topics in ${pLabel} (${chaptersMap.size} Topics)</option>`;
     for (const ch of chaptersMap.values()) {
-      html += `<option value="${ch.id}">${ch.title} (${ch.count} Qs)</option>`;
+      html += `<option value="${ch.id}">${escapeHtml(ch.title)} (${ch.count} Qs)</option>`;
+      const subs = (window.SAS_QUIZ_SUBTOPICS && window.SAS_QUIZ_SUBTOPICS[ch.id]) || [];
+      subs.forEach(([sid, stitle]) => {
+        const sc = subCountMap[sid] || 0;
+        if (sc > 0) {
+          html += `<option value="${sid}">   ↳ ${escapeHtml(stitle)} (${sc} Qs)</option>`;
+        }
+      });
     }
     sel.innerHTML = html;
     quizzerState.selectedTopic = "ALL";
+  }
+
+  function renderQuizzerSubMockStrip() {
+    const strip = document.getElementById("quizzerSubMockStrip");
+    if (!strip) return;
+    const sel = quizzerState.selectedTopic || "ALL";
+    const parentId = sel.includes("__") ? sel.split("__")[0] : sel;
+    const subs = (parentId !== "ALL" && window.SAS_QUIZ_SUBTOPICS && window.SAS_QUIZ_SUBTOPICS[parentId]) || [];
+    if (!subs.length) {
+      strip.style.display = "none";
+      strip.innerHTML = "";
+      return;
+    }
+
+    const parentQs = allQuizzerQuestions.filter(q => q.chId === parentId);
+    const subCounts = {};
+    parentQs.forEach(q => { if (q.subId) subCounts[q.subId] = (subCounts[q.subId] || 0) + 1; });
+
+    let pillsHtml = `<button class="submock-pill ${sel === parentId ? "active" : ""}" onclick="selectQuizzerTopicFromPanel('${parentId}', '${normalizePaperCode(parentId)}')">All Chapters (${parentQs.length})</button>`;
+    subs.forEach(([sid, stitle]) => {
+      const cnt = subCounts[sid] || 0;
+      if (cnt > 0) {
+        const shortLabel = stitle.includes(":") ? stitle.split(":")[0].trim() : stitle;
+        pillsHtml += `<button class="submock-pill ${sel === sid ? "active" : ""}" onclick="selectQuizzerTopicFromPanel('${sid}', '${normalizePaperCode(parentId)}')" title="${escapeHtml(stitle)}">${escapeHtml(shortLabel)} (${cnt})</button>`;
+      }
+    });
+
+    strip.innerHTML = `
+      <span class="submock-label">📑 Chapter-Wise Mocks:</span>
+      <div class="submock-pills-wrap">${pillsHtml}</div>
+    `;
+    strip.style.display = "flex";
   }
 
   window.selectQuizzerPaper = function(paperCode) {
@@ -365,7 +484,14 @@
     const sel = document.getElementById("quizzerTopicSelect");
     if (sel) {
       quizzerState.selectedTopic = sel.value;
-      if (typeof renderSyllabusTopicsExplorer === "function") renderSyllabusTopicsExplorer();
+      const parentId = sel.value.includes("__") ? sel.value.split("__")[0] : sel.value;
+      if (window.SAS_QUIZ_SUBTOPICS && window.SAS_QUIZ_SUBTOPICS[parentId]) {
+        expandedTopicGroups.add(parentId);
+      }
+      if (typeof renderSyllabusTopicsExplorer === "function") {
+        const sInput = document.getElementById("topicSearchInput");
+        renderSyllabusTopicsExplorer(sInput ? sInput.value : "");
+      }
       restartQuizzerQuiz();
     }
   };
@@ -383,23 +509,34 @@
     const sel = document.getElementById("quizzerCountSelect");
     if (sel) {
       const val = sel.value;
-      quizzerState.limit = val === "ALL" ? 9999 : parseInt(val, 10);
+      quizzerState.limit = val === "ALL" ? 99999 : parseInt(val, 10);
       restartQuizzerQuiz();
     }
   };
 
   window.restartQuizzerQuiz = function() {
     if (allQuizzerQuestions.length === 0) buildQuizzerDatabase();
+    renderQuizzerSubMockStrip();
 
-    // Filter questions
+    const selTopic = quizzerState.selectedTopic || "ALL";
+    const isSubTopic = selTopic.includes("__");
+
     let filtered = allQuizzerQuestions.filter(q => {
-      const matchPaper = quizzerState.selectedPaper === "ALL" || q.paper === quizzerState.selectedPaper;
-      const matchTopic = quizzerState.selectedTopic === "ALL" || q.chId === quizzerState.selectedTopic;
+      const matchPaper = questionMatchesPaper(q, quizzerState.selectedPaper);
+      let matchTopic = true;
+      if (selTopic !== "ALL") {
+        matchTopic = isSubTopic ? (q.subId === selTopic) : (q.chId === selTopic);
+      }
       return matchPaper && matchTopic;
     });
 
     if (filtered.length === 0) {
-      filtered = allQuizzerQuestions.slice();
+      const qText = document.getElementById("quizzerQuestionText");
+      const optsC = document.getElementById("quizzerOptionsList");
+      if (qText) qText.textContent = "No questions found in this specific filter. Try selecting a parent topic or 'All Topics'.";
+      if (optsC) optsC.innerHTML = "";
+      quizzerState.activeList = [];
+      return;
     }
 
     // Shuffle copy
@@ -503,7 +640,7 @@
     // Meta Badge
     const metaBadge = document.getElementById("quizzerMetaBadge");
     if (metaBadge) {
-      metaBadge.textContent = `${q.paperBadge} • ${q.chapterTitle}`;
+      metaBadge.textContent = `${q.paperBadge} • ${q.subTitle || q.chapterTitle}`;
     }
 
     // Question Text
@@ -1597,6 +1734,9 @@
     if (!allQuizzerQuestions.length) buildQuizzerDatabase();
     const normP = normalizePaperCode(paperCode);
     quizzerState.selectedPaper = normP;
+    if (window.SAS_QUIZ_SUBTOPICS && window.SAS_QUIZ_SUBTOPICS[chId]) {
+      expandedTopicGroups.add(chId);
+    }
     populateQuizzerTopicSelect();
     const sel = document.getElementById("quizzerTopicSelect");
     const hasChapterQs = allQuizzerQuestions.some(q => q.chId === chId);
@@ -1609,6 +1749,7 @@
       const attr = btn.getAttribute("onclick") || "";
       btn.classList.toggle("active", attr.includes(`'${paperCode}'`));
     });
+    if (typeof renderSyllabusTopicsExplorer === "function") renderSyllabusTopicsExplorer();
     restartQuizzerQuiz();
     quizzerState.initialized = true;
   };
@@ -1676,6 +1817,7 @@
 
   // Keyboard navigation for Quizzer (1-4 for options, arrows for prev/next)
   document.addEventListener("keydown", function(e) {
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
     const activePanel = document.getElementById("panel_sas_quizzer");
     if (!activePanel || !activePanel.classList.contains("active")) return;
     if (quizzerState.isSubmitted) return;
