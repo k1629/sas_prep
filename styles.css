@@ -13231,5 +13231,75 @@ h2[id^="sec_hd_"], h3[id^="sec_hd_"], h4[id^="sec_hd_"], #chapterSourceMaterial,
   }
 }
 
+/* Chapter-Wise Sub-Mock Strip & Nested Sub-Items */
+.quizzer-submock-strip {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 10px 12px;
+  margin-bottom: 12px;
+  border-radius: 10px;
+  background: rgba(37, 99, 235, 0.06);
+  border: 1px solid rgba(37, 99, 235, 0.25);
+}
+
+.submock-label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.submock-pills-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.submock-pill {
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  border-radius: 16px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.submock-pill:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.submock-pill.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.titem-expand-btn {
+  font-size: 0.64rem;
+  font-weight: 700;
+  padding: 1px 6px;
+  border-radius: 10px;
+  border: 1px solid rgba(37, 99, 235, 0.35);
+  background: rgba(37, 99, 235, 0.1);
+  color: var(--primary);
+  cursor: pointer;
+}
+
+.titem-expand-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+.topic-list-item.topic-subitem {
+  margin-left: 14px;
+  padding: 6px 8px;
+  border-left: 3px solid var(--primary);
+  background: var(--bg-main);
+}
+
 
 
