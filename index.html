@@ -48,7 +48,7 @@
 
 
 
-  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="styles.css?v=1.0.6">
 
   <!-- Firebase Web SDK (v10 compat CDN - zero build step required) -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -369,7 +369,6 @@
               </div>
               <div class="sticky-jump-chips" id="stickyJumpChips"></div>
               <div class="sticky-actions">
-                <button class="btn-outline-pill" onclick="toggleChapterOutline()" title="Open Table of Contents">📑 Outline <span id="stickyOutlineBadge" class="outline-badge">0</span></button>
                 <button class="btn-back-to-top" onclick="scrollToReadingTop()" title="Scroll Back to Top">▲ Top</button>
               </div>
             </div>
@@ -380,16 +379,7 @@
             ▲ Top
           </button>
 
-          <!-- Floating Table of Contents (Outline Drawer) -->
-          <button id="btnToggleOutline" class="btn-floating-outline" onclick="toggleChapterOutline()" title="Jump to Sub-Section / Table of Contents">📑 Outline <span id="outlineCountBadge" class="outline-badge">0</span></button>
-          <aside id="chapterOutlineDrawer" class="chapter-outline-drawer">
-            <div class="outline-drawer-header">
-              <h4>📑 Chapter Sections</h4>
-              <button class="btn-close-drawer" onclick="toggleChapterOutline(false)">✕</button>
-            </div>
-            <nav id="chapterOutlineList" class="outline-drawer-list"></nav>
-          </aside>
-          <div id="outlineBackdrop" class="outline-backdrop" onclick="toggleChapterOutline(false)"></div>
+
 
 
 
@@ -1245,10 +1235,10 @@
               <div>
                 <h3 style="display:flex; align-items:center; gap:8px;">
                   🎯 SAS Universal Quizzer &amp; Mock Tests
-                  <span id="quizzerTotalBadge" class="badge" style="background:#2563eb; color:#fff; font-size:0.75rem;">1,118 Questions</span>
+                  <span id="quizzerTotalBadge" class="badge" style="background:#2563eb; color:#fff; font-size:0.75rem;">9,035 Questions</span>
                 </h3>
                 <p style="font-size:0.82rem; color:var(--text-muted); margin-top:2px;">
-                  Paper-wise practice &amp; mock exams compiled from Civil Accounts Curriculum + SASQuizzer APK Database
+                  Topic-accurate Practice &amp; Chapter-Wise Mocks compiled from Civil Accounts Syllabus + SASQuizzer APK + Drive Corpus
                 </p>
               </div>
             </div>
@@ -1304,6 +1294,9 @@
                 </div>
               </div>
             </div>
+
+            <!-- Chapter-Wise Sub-Mock Bar (Appears for GAR 1990, GFR 2017, R&P 1983, CPWA, Leave Rules, AS) -->
+            <div id="quizzerSubMockStrip" class="quizzer-submock-strip" style="display:none;"></div>
 
             <!-- Quizzer Main Body: Left Question Card + Right Topics Explorer Panel -->
             <div class="quizzer-layout-container">
@@ -1470,7 +1463,7 @@
 
 
 
-  <script src="curriculum_data.js?v=1.0.4"></script>
+  <script src="curriculum_data.js?v=1.0.6"></script>
 
 
 
@@ -1479,7 +1472,7 @@
 
 
 
-  <script src="app.js?v=1.0.4"></script>
+  <script src="app.js?v=1.0.6"></script>
   <script src="quizzer_oneliner_controller.js"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
