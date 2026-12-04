@@ -48,12 +48,15 @@
 
 
 
-  <link rel="stylesheet" href="styles.css?v=1.0.6">
+  <link rel="stylesheet" href="styles.css?v=1.0.10">
 
   <!-- Firebase Web SDK (v10 compat CDN - zero build step required) -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Razorpay Standard Checkout SDK -->
+  <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
 
@@ -347,6 +350,28 @@
       <!-- Content Scrollable Body -->
       <div class="content-body full-page-body" id="mainContentBody">
 
+        <!-- Hard-Lock Overlay Screen when 7-Day Trial or 1-Year Plan Expires -->
+        <div id="platformExpiredLockView" style="display: none; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 48px 24px; min-height: 60vh;">
+          <div style="max-width: 540px; width: 100%; background: var(--bg-card); border: 1px solid rgba(212, 168, 83, 0.45); border-radius: 18px; padding: 32px 24px; box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);">
+            <div style="font-size: 2.5rem; margin-bottom: 10px;">🔒</div>
+            <span class="paywall-badge-pro" style="margin-bottom: 12px;">SUBSCRIPTION REQUIRED</span>
+            <h2 style="margin: 8px 0 10px;">Your 7-Day Trial / Plan Has Ended</h2>
+            <p style="color: var(--text-muted); font-size: 0.92rem; line-height: 1.55; margin-bottom: 22px;">
+              Unlock full uninterrupted access to all <strong>8 Civil Accounts Papers</strong>, <strong>9,035+ Quizzer MCQs</strong>, <strong>56 Chapter-Wise Mocks</strong>, and <strong>5,328 Codal One-Liners</strong>.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin-bottom: 18px;">
+              <button class="btn-secondary" style="width: 100%; justify-content: center; padding: 12px 14px;" onclick="openPaywallModal()">
+                1-Year Access • ₹699
+              </button>
+              <button class="btn-primary" style="width: 100%; justify-content: center; padding: 12px 14px;" onclick="openPaywallModal()">
+                👑 Lifetime • ₹1,599
+              </button>
+            </div>
+            <button class="btn-secondary" style="font-size: 0.8rem; padding: 6px 12px;" onclick="handleRefreshPaymentStatus()">
+              🔄 Already Paid? Refresh Access
+            </button>
+          </div>
+        </div>
 
         <!-- Chapter Pills Strip (Material Mode only) -->
         <div id="materialChaptersStrip" class="chapter-pills-strip">
@@ -1463,7 +1488,7 @@
 
 
 
-  <script src="curriculum_data.js?v=1.0.6"></script>
+  <script src="curriculum_data.js?v=1.0.9"></script>
 
 
 
@@ -1472,8 +1497,8 @@
 
 
 
-  <script src="app.js?v=1.0.6"></script>
-  <script src="quizzer_oneliner_controller.js"></script>
+  <script src="app.js?v=1.0.10"></script>
+  <script src="quizzer_oneliner_controller.js?v=1.0.10"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
     if (typeof initApp === "function") {
@@ -1672,7 +1697,7 @@
       <div class="profile-modal-body">
         <!-- Subscription & Trial Banner -->
         <div id="profileSubscriptionCard" class="profile-sub-box">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap;">
             <div>
               <span class="sub-label">Access Status</span>
               <h4 id="profileSubHeading">Free Trial: 7 Days Left</h4>
@@ -1680,7 +1705,7 @@
             <button id="btnUpgradeSub" class="btn-primary" onclick="openPaywallModal()">⚡ Upgrade Pro</button>
           </div>
           <p id="profileSubDesc" style="font-size:0.8rem; color:var(--text-muted); margin-top:6px;">
-            Full access to all 9 SAS Civil Accounts papers, 1,118 Quizzer questions, and 5,328 One-Liners.
+            Full access to all 8 SAS Civil Accounts papers, 9,035+ Quizzer MCQs, 56 Chapter Mocks, and 5,328 One-Liners.
           </p>
         </div>
 
@@ -1721,77 +1746,58 @@
   <div id="paywallModal" class="search-modal-backdrop" style="display: none;" onclick="if(event.target === this) closePaywallModal()">
     <div class="paywall-modal-card">
       <div style="text-align:right;">
-        <button class="btn-sidebar-close" onclick="closePaywallModal()">✕</button>
+        <button id="btnClosePaywallModal" class="btn-sidebar-close" onclick="closePaywallModal()">✕</button>
       </div>
       <div class="paywall-header-center">
         <span class="paywall-badge-pro">👑 SAS MASTERY PRO</span>
         <h2>Unlock Complete Civil Accounts Preparation</h2>
-        <p style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">
-          Your 7-day free trial has expired. Subscribe to maintain cloud-synced progress, unlimited MCQ practice, and statutory summaries.
+        <p id="paywallSubtitle" style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">
+          Choose 1-Year Access (₹699) or Lifetime Access (₹1,599) for unlimited access across all devices.
         </p>
       </div>
 
       <div class="pricing-plans-grid">
-        <div class="plan-card">
-          <h4>1 Month Sprint</h4>
-          <div class="plan-price">₹199 <span>/ month</span></div>
+        <div id="planCard1Year" class="plan-card">
+          <h4>1-Year Pro Access</h4>
+          <div id="oneYearPlanPrice" class="plan-price">₹699 <span>/ 365 days</span></div>
           <ul class="plan-features">
-            <li>✓ All 9 Civil Accounts Papers</li>
-            <li>✓ 1,118 Question Quiz Bank</li>
-            <li>✓ 5,328 Codal One-Liners</li>
+            <li>✓ All 8 Civil Accounts Papers &amp; Notes</li>
+            <li>✓ 9,035+ Quizzer MCQs &amp; 56 Chapter Mocks</li>
+            <li>✓ 5,328 Codal One-Liners &amp; AI Tutor</li>
+            <li>✓ Cloud Progress Sync across Devices</li>
           </ul>
-          <button class="btn-secondary" style="width:100%;" onclick="openUpiPayment('1_month', 199, 1)">Pay ₹199 via UPI</button>
+          <button id="btnBuy1Year" class="btn-secondary" style="width:100%; justify-content:center;" onclick="handleRazorpayCheckout('1_year_pro')">Pay ₹699 • 1-Year Access</button>
         </div>
 
-        <div class="plan-card popular-plan">
-          <span class="plan-tag">RECOMMENDED</span>
-          <h4>6 Months Complete Exam</h4>
-          <div class="plan-price">₹499 <span>/ 6 months</span></div>
+        <div id="planCardLifetime" class="plan-card popular-plan">
+          <span id="lifetimePlanTag" class="plan-tag">BEST VALUE</span>
+          <h4>Lifetime Pro Access</h4>
+          <div id="lifetimePlanPrice" class="plan-price">₹1,599 <span>/ one-time forever</span></div>
           <ul class="plan-features">
-            <li>✓ Complete 6-Month Study Journey</li>
-            <li>✓ Unlimited Gemini AI Tutor & Crux</li>
-            <li>✓ Full CPWA & Government Accounts Mocks</li>
-            <li>✓ Cloud Sync across Phone & PC</li>
+            <li>✓ Everything in 1-Year Pro — Never Expires</li>
+            <li>✓ All Future Syllabus Updates &amp; Mock Sets</li>
+            <li>✓ 1-Year subscribers upgrade for just ₹900</li>
+            <li>✓ Priority Cloud Backup &amp; Multi-Device Sync</li>
           </ul>
-          <button class="btn-primary" style="width:100%;" onclick="openUpiPayment('6_months', 499, 6)">Pay ₹499 via UPI / GPay</button>
+          <button id="btnBuyLifetime" class="btn-primary" style="width:100%; justify-content:center;" onclick="handleRazorpayCheckout('lifetime_pro')">Pay ₹1,599 • Lifetime Access</button>
         </div>
       </div>
 
-      <!-- Direct Zero-Cost UPI Drawer -->
-      <div id="upiPaymentDrawer" class="upi-payment-drawer" style="display:none;">
-        <hr style="border:0; border-top:1px solid var(--border); margin:16px 0;">
-        <h4 style="margin:0 0 6px;">📱 Instant UPI Payment (0% Gateway Fees)</h4>
-        <p style="font-size:0.8rem; color:var(--text-muted); margin-bottom:10px;">
-          Scan with Google Pay, PhonePe, Paytm, or BHIM. Enter your transaction UTR / Reference ID below to activate immediately.
-        </p>
-        <div style="display:flex; flex-wrap:wrap; gap:16px; align-items:center;">
-          <div class="upi-qr-placeholder">
-            <span style="font-size:1.8rem;">📲</span>
-            <span style="font-size:0.75rem; font-weight:700; color:var(--primary);">Scan &amp; Pay</span>
-          </div>
-          <div style="flex:1; min-width:200px;">
-            <div style="font-size:0.85rem; margin-bottom:4px;">
-              <strong>UPI ID:</strong> <code id="displayUpiId" style="background:var(--bg-card-subtle); padding:2px 6px; border-radius:4px;">auditexam@upi</code>
-            </div>
-            <div style="font-size:0.85rem; margin-bottom:8px;">
-              <strong>Amount:</strong> <span id="displayUpiAmount" style="font-weight:700; color:var(--accent);">₹499</span>
-            </div>
-            <div style="display:flex; gap:6px;">
-              <input type="text" id="upiRefInput" class="search-input" placeholder="Enter 12-digit UPI Ref / UTR No." style="font-size:0.8rem; padding:6px 10px;">
-              <button class="btn-primary" style="white-space:nowrap; padding:6px 12px; font-size:0.8rem;" onclick="verifyUpiPayment()">Activate Pro</button>
-            </div>
-          </div>
-        </div>
-      </div>
+      <div id="paywallStatusBox" style="display:none; margin-top:14px; padding:10px 14px; border-radius:10px; font-size:0.82rem; border:1px solid var(--border); background:var(--bg-card-subtle);"></div>
 
-      <p style="text-align:center; font-size:0.75rem; color:var(--text-muted); margin-top:14px;">
-        🔒 100% Direct UPI activation • Instant access to complete syllabus &amp; mock quizzes.
-      </p>
+      <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px; margin-top:16px; padding-top:12px; border-top:1px solid var(--border);">
+        <span style="font-size:0.75rem; color:var(--text-muted);">
+          🔒 Secured by Razorpay (UPI, GPay, PhonePe, Cards, NetBanking) • Instant Unlock
+        </span>
+        <button id="btnRefreshPaymentStatus" class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="handleRefreshPaymentStatus()">
+          🔄 Refresh Access Status
+        </button>
+      </div>
     </div>
   </div>
 
   <script type="module">
-    import * as SasAuth from './firebase_auth_sync.js';
+    import * as SasAuth from './firebase_auth_sync.js?v=1.0.10';
     window.SasAuth = SasAuth;
 
     // Connect UI callbacks
@@ -1808,6 +1814,7 @@
 
     window.openPaywallModal = function() {
       closeProfileModal();
+      renderPaywallModalData();
       const modal = document.getElementById('paywallModal');
       if (modal) modal.style.display = 'flex';
     };
@@ -1817,47 +1824,148 @@
       if (modal) modal.style.display = 'none';
     };
 
-    let pendingUpiPlan = "6_months";
-    let pendingUpiMonths = 6;
-
-    window.openUpiPayment = function(plan, amount, months) {
-      pendingUpiPlan = plan;
-      pendingUpiMonths = months;
-      const drawer = document.getElementById("upiPaymentDrawer");
-      const amtEl = document.getElementById("displayUpiAmount");
-      if (amtEl) amtEl.textContent = "₹" + amount;
-      if (drawer) drawer.style.display = "block";
-    };
-
-    window.verifyUpiPayment = async function() {
-      const refInput = document.getElementById("upiRefInput");
-      const utr = (refInput ? refInput.value : "").trim();
-      if (!utr || utr.length < 4) {
-        alert("Please enter your UPI reference number / UTR ID from your payment app.");
+    function setPaywallStatus(message, type = 'info') {
+      const box = document.getElementById('paywallStatusBox');
+      if (!box) return;
+      if (!message) {
+        box.style.display = 'none';
+        box.textContent = '';
         return;
       }
-      await SasAuth.activateProSubscription(pendingUpiPlan, pendingUpiMonths);
-      alert("🎉 Payment Reference " + utr + " accepted! Your SAS Mastery Pro subscription is now active.");
-      closePaywallModal();
-      renderProfileModalData();
+      const colors = {
+        info: { border: 'rgba(59,130,246,0.4)', bg: 'rgba(37,99,235,0.12)', text: 'var(--text-main)' },
+        success: { border: 'rgba(16,185,129,0.45)', bg: 'rgba(16,185,129,0.14)', text: '#34d399' },
+        error: { border: 'rgba(239,68,68,0.45)', bg: 'rgba(239,68,68,0.12)', text: '#f87171' },
+      }[type] || {};
+      box.style.display = 'block';
+      box.style.borderColor = colors.border || 'var(--border)';
+      box.style.background = colors.bg || 'var(--bg-card-subtle)';
+      box.style.color = colors.text || 'var(--text-main)';
+      box.textContent = message;
+    }
+
+    function renderPaywallModalData() {
+      const status = SasAuth.calculateSubscriptionStatus(SasAuth.userProfile);
+      const subtitleEl = document.getElementById('paywallSubtitle');
+      const card1Year = document.getElementById('planCard1Year');
+      const btn1Year = document.getElementById('btnBuy1Year');
+      const lifeTag = document.getElementById('lifetimePlanTag');
+      const lifePrice = document.getElementById('lifetimePlanPrice');
+      const btnLifetime = document.getElementById('btnBuyLifetime');
+      setPaywallStatus('');
+
+      if (status.isLifetime) {
+        if (subtitleEl) subtitleEl.textContent = 'Lifetime Pro Access is active on your account. All papers, quizzes, and updates are permanently unlocked.';
+        if (card1Year) card1Year.style.display = 'none';
+        if (lifeTag) lifeTag.textContent = 'ACTIVE FOREVER';
+        if (lifePrice) lifePrice.innerHTML = '₹1,599 <span>/ unlocked permanently</span>';
+        if (btnLifetime) {
+          btnLifetime.textContent = '✓ Lifetime Access Active';
+          btnLifetime.disabled = true;
+        }
+        return;
+      }
+
+      if (card1Year) card1Year.style.display = 'flex';
+
+      if (status.canUpgradeToLifetime) {
+        const expText = status.expiresAt ? new Date(status.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+        if (subtitleEl) {
+          subtitleEl.textContent = `Your 1-Year Pro plan is active (${status.daysLeft} days left${expText ? ', expires ' + expText : ''}). Upgrade to Lifetime Pro by paying only the ₹900 difference!`;
+        }
+        if (btn1Year) {
+          btn1Year.disabled = false;
+          btn1Year.textContent = 'Extend +1 Year • ₹699';
+        }
+        if (lifeTag) lifeTag.textContent = 'UPGRADE • SAVE ₹699';
+        if (lifePrice) lifePrice.innerHTML = '<s style="font-size:0.95rem; opacity:0.55; margin-right:6px;">₹1,599</s>₹900 <span>/ lifetime upgrade</span>';
+        if (btnLifetime) {
+          btnLifetime.disabled = false;
+          btnLifetime.textContent = 'Upgrade to Lifetime • ₹900';
+        }
+      } else if (status.isTrialActive) {
+        if (subtitleEl) {
+          subtitleEl.textContent = `You have ${status.daysLeft} day${status.daysLeft === 1 ? '' : 's'} remaining in your 7-day full-access trial. Lock in your plan anytime below.`;
+        }
+        if (btn1Year) {
+          btn1Year.disabled = false;
+          btn1Year.textContent = 'Pay ₹699 • 1-Year Access';
+        }
+        if (lifeTag) lifeTag.textContent = 'BEST VALUE';
+        if (lifePrice) lifePrice.innerHTML = '₹1,599 <span>/ one-time forever</span>';
+        if (btnLifetime) {
+          btnLifetime.disabled = false;
+          btnLifetime.textContent = 'Pay ₹1,599 • Lifetime Access';
+        }
+      } else {
+        if (subtitleEl) {
+          subtitleEl.textContent = 'Your 7-day free trial / subscription has expired. Subscribe below to unlock full access across all 8 papers, MCQs & one-liners.';
+        }
+        if (btn1Year) {
+          btn1Year.disabled = false;
+          btn1Year.textContent = 'Pay ₹699 • Unlock 1 Year';
+        }
+        if (lifeTag) lifeTag.textContent = 'BEST VALUE';
+        if (lifePrice) lifePrice.innerHTML = '₹1,599 <span>/ one-time forever</span>';
+        if (btnLifetime) {
+          btnLifetime.disabled = false;
+          btnLifetime.textContent = 'Pay ₹1,599 • Unlock Lifetime';
+        }
+      }
+    }
+
+    window.handleRazorpayCheckout = async function(planId) {
+      const btn1Year = document.getElementById('btnBuy1Year');
+      const btnLifetime = document.getElementById('btnBuyLifetime');
+      if (btn1Year) btn1Year.disabled = true;
+      if (btnLifetime) btnLifetime.disabled = true;
+
+      try {
+        const updatedStatus = await SasAuth.startRazorpayCheckout(planId, {
+          onStatusChange: (msg, type) => setPaywallStatus(msg, type),
+        });
+        setPaywallStatus(`🎉 Payment verified! ${updatedStatus.badgeText} is now active.`, 'success');
+        renderProfileModalData();
+        renderPaywallModalData();
+        if (typeof window.enforceAccessState === 'function') window.enforceAccessState();
+        setTimeout(() => closePaywallModal(), 1200);
+      } catch (err) {
+        setPaywallStatus(err?.message || 'Unable to start checkout.', 'error');
+      } finally {
+        renderPaywallModalData();
+      }
     };
 
-    window.mockSubscribe = async function(plan, months) {
-      const btn = event ? event.target : null;
-      if (btn) btn.textContent = 'Processing Payment...';
-      setTimeout(async () => {
-        await SasAuth.activateProSubscription(plan, months);
-        if (btn) btn.textContent = 'Subscribed ✅';
-        alert('🎉 Subscription activated successfully! Thank you for subscribing to SAS Mastery Pro.');
-        closePaywallModal();
+    window.handleRefreshPaymentStatus = async function() {
+      const btn = document.getElementById('btnRefreshPaymentStatus');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Checking...';
+      }
+      try {
+        const status = await SasAuth.refreshSubscriptionFromCloud();
         renderProfileModalData();
-      }, 700);
+        renderPaywallModalData();
+        if (typeof window.enforceAccessState === 'function') window.enforceAccessState();
+        if (status.isSubscriptionActive) {
+          setPaywallStatus(`✓ Active plan verified: ${status.badgeText}`, 'success');
+        } else {
+          setPaywallStatus(`Current status: ${status.badgeText}. Complete payment above to unlock Pro access.`, 'info');
+        }
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = '🔄 Refresh Access Status';
+        }
+      }
     };
 
     window.handleGoogleSignIn = async function() {
       const user = await SasAuth.signInWithGoogle();
       if (user) {
         renderProfileModalData();
+        renderPaywallModalData();
+        if (typeof window.enforceAccessState === 'function') window.enforceAccessState();
       }
     };
 
@@ -1873,12 +1981,12 @@
       const nameEl = document.getElementById('profileCandidateName');
       const emailEl = document.getElementById('profileCandidateEmail');
       const subHeadingEl = document.getElementById('profileSubHeading');
-      const subCardEl = document.getElementById('profileSubscriptionCard');
+      const btnUpgradeSub = document.getElementById('btnUpgradeSub');
       const trialBadge = document.getElementById('trialStatusBadge');
       const btnGoogleAuth = document.getElementById('btnGoogleAuth');
       const btnSignOutAuth = document.getElementById('btnSignOutAuth');
 
-      if (SasAuth.currentUser && SasAuth.currentUser.email && !SasAuth.currentUser.uid.startsWith('guest_')) {
+      if (SasAuth.currentUser && SasAuth.currentUser.email && !String(SasAuth.currentUser.uid).startsWith('guest_')) {
         if (btnGoogleAuth) btnGoogleAuth.style.display = 'none';
         if (btnSignOutAuth) btnSignOutAuth.style.display = 'flex';
       } else {
@@ -1908,22 +2016,42 @@
       }
 
       const status = SasAuth.calculateSubscriptionStatus(p);
-      if (status.isSubscriptionActive) {
-        if (subHeadingEl) subHeadingEl.innerHTML = '👑 Pro Subscription Active';
+      if (status.isLifetime) {
+        if (subHeadingEl) subHeadingEl.innerHTML = '👑 Lifetime Pro Active (Permanent)';
+        if (btnUpgradeSub) btnUpgradeSub.style.display = 'none';
         if (trialBadge) {
-          trialBadge.textContent = '👑 Pro Member';
+          trialBadge.textContent = '👑 Lifetime Pro';
+          trialBadge.className = 'exam-target-badge pro-badge';
+        }
+      } else if (status.isSubscriptionActive) {
+        const expText = status.expiresAt ? ` • Expires ${new Date(status.expiresAt).toLocaleDateString('en-IN', { day: 'numeric', month: 'short', year: 'numeric' })}` : '';
+        if (subHeadingEl) subHeadingEl.innerHTML = `👑 1-Year Pro (${status.daysLeft}d left${expText})`;
+        if (btnUpgradeSub) {
+          btnUpgradeSub.style.display = 'inline-flex';
+          btnUpgradeSub.textContent = '⚡ Upgrade Lifetime (₹900)';
+        }
+        if (trialBadge) {
+          trialBadge.textContent = `👑 Pro • ${status.daysLeft}d`;
           trialBadge.className = 'exam-target-badge pro-badge';
         }
       } else if (status.isTrialActive) {
         if (subHeadingEl) subHeadingEl.innerHTML = `⏳ Free Trial: ${status.daysLeft} Day${status.daysLeft === 1 ? '' : 's'} Remaining`;
+        if (btnUpgradeSub) {
+          btnUpgradeSub.style.display = 'inline-flex';
+          btnUpgradeSub.textContent = '⚡ Upgrade Pro';
+        }
         if (trialBadge) {
           trialBadge.textContent = `⏳ Trial: ${status.daysLeft}d`;
           trialBadge.className = 'exam-target-badge trial-badge';
         }
       } else {
-        if (subHeadingEl) subHeadingEl.innerHTML = '⚠️ Free Trial Expired';
+        if (subHeadingEl) subHeadingEl.innerHTML = '🔒 Free Trial Expired (Locked)';
+        if (btnUpgradeSub) {
+          btnUpgradeSub.style.display = 'inline-flex';
+          btnUpgradeSub.textContent = '🔓 Unlock Access';
+        }
         if (trialBadge) {
-          trialBadge.textContent = '⚠️ Trial Expired';
+          trialBadge.textContent = '🔒 Expired';
           trialBadge.className = 'exam-target-badge expired-badge';
         }
       }
@@ -1962,17 +2090,61 @@
       }
     }
 
+    window.enforceAccessState = function({ openModalIfLocked = false } = {}) {
+      const hasAccess = typeof SasAuth.hasPlatformAccess === "function"
+        ? SasAuth.hasPlatformAccess()
+        : (typeof SasAuth.calculateSubscriptionStatus === "function"
+            ? SasAuth.calculateSubscriptionStatus(SasAuth.userProfile).hasAccess
+            : true);
+      const body = document.getElementById("mainContentBody");
+      const lockView = document.getElementById("platformExpiredLockView");
+      const secHeader = document.querySelector(".section-header-card");
+
+      if (!body || !lockView) return hasAccess;
+      const wasLocked = lockView.style.display === "flex";
+
+      if (!hasAccess) {
+        lockView.style.display = "flex";
+        body.querySelectorAll(".tab-panel, #materialChaptersStrip, #dailyStudyPlanCard").forEach((el) => {
+          el.style.display = "none";
+        });
+        if (secHeader) secHeader.style.display = "none";
+        if (openModalIfLocked && typeof window.openPaywallModal === "function") {
+          window.openPaywallModal();
+        }
+      } else {
+        lockView.style.display = "none";
+        body.querySelectorAll(".tab-panel, #materialChaptersStrip, #dailyStudyPlanCard").forEach((el) => {
+          el.style.display = "";
+        });
+        const activePanel = document.querySelector(".tab-panel.active");
+        const isQuiz = activePanel && (activePanel.id === "panel_sas_quizzer" || activePanel.id === "panel_sas_oneliner");
+        if (secHeader) secHeader.style.display = isQuiz ? "none" : "";
+        if (wasLocked && !isQuiz && typeof window.loadCurrentSection === "function") {
+          window.loadCurrentSection();
+        }
+      }
+      return hasAccess;
+    };
+
     // Initialize on page load
     SasAuth.initAuthAndSync((profile, status) => {
       renderProfileModalData();
+      renderPaywallModalData();
+      if (typeof window.updateQuizzerSidebarStats === "function") {
+        window.updateQuizzerSidebarStats();
+      }
 
       // Check if user is logged in
-      if (SasAuth.currentUser && SasAuth.currentUser.email && !SasAuth.currentUser.uid.startsWith('guest_')) {
+      const isSignedIn = Boolean(SasAuth.currentUser && SasAuth.currentUser.email && !String(SasAuth.currentUser.uid).startsWith('guest_'));
+      if (isSignedIn) {
         // User already logged in -> go directly to home page
         hideAuthGate();
+        window.enforceAccessState({ openModalIfLocked: !status.hasAccess });
       } else {
-        // User not logged in -> show login page
+        // User not logged in -> show login page (keep access locked behind gate)
         showAuthGate();
+        window.enforceAccessState({ openModalIfLocked: false });
       }
     });
   </script>
