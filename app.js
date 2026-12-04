@@ -1091,23 +1091,22 @@ function renderPapersNav() {
 
 
 
+        // Content Access Gating: Complete access during active 7-day trial or Pro;
+        // complete hard-lock across all papers once expired.
+        if (window.SasAuth && typeof window.SasAuth.hasPlatformAccess === "function" && !window.SasAuth.hasPlatformAccess()) {
+          if (typeof window.enforceAccessState === "function") {
+            window.enforceAccessState({ openModalIfLocked: true });
+          } else if (typeof window.openPaywallModal === "function") {
+            window.openPaywallModal();
+          }
+          return;
+        }
+
         currentPaperIndex = pIdx;
 
         currentSectionIndex = sIdx;
 
         currentChapterIndex = 0;
-
-        // Content Access Gating: Paper 1 (pIdx === 0) is always free preview.
-        // Papers 2-9 require an active trial or paid Pro subscription.
-        if (pIdx > 0 && window.SasAuth) {
-          const subStatus = window.SasAuth.calculateSubscriptionStatus(window.SasAuth.userProfile);
-          if (!subStatus.isTrialActive && !subStatus.isSubscriptionActive) {
-            if (typeof window.openPaywallModal === "function") {
-              window.openPaywallModal();
-            }
-            return;
-          }
-        }
 
         stopSpeech();
 
@@ -1190,8 +1189,14 @@ function renderPapersNav() {
 
 
     paperBtn.onclick = () => {
-
-
+      if (window.SasAuth && typeof window.SasAuth.hasPlatformAccess === "function" && !window.SasAuth.hasPlatformAccess()) {
+        if (typeof window.enforceAccessState === "function") {
+          window.enforceAccessState({ openModalIfLocked: true });
+        } else if (typeof window.openPaywallModal === "function") {
+          window.openPaywallModal();
+        }
+        return;
+      }
 
       if (currentPaperIndex === pIdx) {
 
@@ -1516,8 +1521,13 @@ function renderChapterNavigation() {
 
 
 function loadCurrentSection() {
-
-
+  window.loadCurrentSection = loadCurrentSection;
+  if (window.SasAuth && window.SasAuth.userProfile && typeof window.SasAuth.hasPlatformAccess === "function" && !window.SasAuth.hasPlatformAccess()) {
+    if (typeof window.enforceAccessState === "function") {
+      window.enforceAccessState({ openModalIfLocked: false });
+    }
+    return;
+  }
 
   const paper = SAS_CURRICULUM[currentPaperIndex];
 
@@ -2073,7 +2083,7 @@ async function fetchPaperSources(paperCode) {
   if (window.__SAS_SOURCE_CACHE[paperCode]) {
     return window.__SAS_SOURCE_CACHE[paperCode];
   }
-  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.0.6`);
+  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.0.9`);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   window.__SAS_SOURCE_CACHE[paperCode] = data;
@@ -4179,6 +4189,15 @@ window.launchChapterQuizFromBar = function() {
 };
 
 window.setAppMode = function(mode) {
+  if (window.SasAuth && window.SasAuth.userProfile && typeof window.SasAuth.hasPlatformAccess === "function" && !window.SasAuth.hasPlatformAccess()) {
+    if (typeof window.enforceAccessState === "function") {
+      window.enforceAccessState({ openModalIfLocked: true });
+    } else if (typeof window.openPaywallModal === "function") {
+      window.openPaywallModal();
+    }
+    return;
+  }
+
   window.currentAppMode = mode === "quizzer" ? "quizzer" : "material";
   const isQuizzer = window.currentAppMode === "quizzer";
 
@@ -4219,6 +4238,15 @@ window.setAppMode = function(mode) {
 };
 
 function switchTab(tabId) {
+  if (window.SasAuth && window.SasAuth.userProfile && typeof window.SasAuth.hasPlatformAccess === "function" && !window.SasAuth.hasPlatformAccess()) {
+    if (typeof window.enforceAccessState === "function") {
+      window.enforceAccessState({ openModalIfLocked: true });
+    } else if (typeof window.openPaywallModal === "function") {
+      window.openPaywallModal();
+    }
+    return;
+  }
+
   activeTab = tabId;
 
   const isQuizzerTab = (tabId === "sas_quizzer" || tabId === "sas_oneliner" || tabId === "sas_favorites");
