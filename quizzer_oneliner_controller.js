@@ -318,7 +318,7 @@
 
     if (tierEl && window.SasAuth) {
       const status = window.SasAuth.calculateSubscriptionStatus(profile);
-      tierEl.textContent = status.isSubscriptionActive ? "👑 Pro Member" : (status.isTrialActive ? `⏳ ${status.daysLeft}d Trial` : "⚠️ Expired");
+      tierEl.textContent = status.badgeText || (status.isSubscriptionActive ? "👑 Pro Member" : (status.isTrialActive ? `⏳ ${status.daysLeft}d Trial` : "🔒 Trial Expired"));
     }
 
     if (bankEl && allQuizzerQuestions.length > 0) {
@@ -1524,6 +1524,15 @@
   const originalSwitchTab = window.switchTab;
 
   window.switchTab = function(tabId) {
+    if (window.SasAuth && window.SasAuth.userProfile && typeof window.SasAuth.hasPlatformAccess === "function" && !window.SasAuth.hasPlatformAccess()) {
+      if (typeof window.enforceAccessState === "function") {
+        window.enforceAccessState({ openModalIfLocked: true });
+      } else if (typeof window.openPaywallModal === "function") {
+        window.openPaywallModal();
+      }
+      return;
+    }
+
     if (typeof originalSwitchTab === "function") {
       originalSwitchTab(tabId);
     } else {
