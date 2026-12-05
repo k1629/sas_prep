@@ -1,5 +1,5 @@
-// Service Worker for SAS Civil Accounts Examination Prep PWA (v1.1.2)
-const CACHE_NAME = "sas-prep-v1.1.2";
+// Service Worker for SAS Civil Accounts Examination Prep PWA (v1.1.5)
+const CACHE_NAME = "sas-prep-v1.1.5";
 const ASSETS_TO_CACHE = [
   "./",
   "./index.html",
