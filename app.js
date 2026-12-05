@@ -2083,7 +2083,7 @@ async function fetchPaperSources(paperCode) {
   if (window.__SAS_SOURCE_CACHE[paperCode]) {
     return window.__SAS_SOURCE_CACHE[paperCode];
   }
-  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.0.9`);
+  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.1.1`);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   window.__SAS_SOURCE_CACHE[paperCode] = data;
