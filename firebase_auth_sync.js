@@ -6,12 +6,13 @@ import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstati
 // FIREBASE CONFIGURATION (sas-exam-prep)
 // =========================================================================
 const firebaseConfig = {
-  apiKey: "AIzaSyA2u" + "66gZ9xP2W2wT1R8I7Q0q1_PLACEHOLDER",
+  apiKey: "AIzaSyC3R1HHZceNtr97vUFTnhhzGgWh2CqSiPo",
   authDomain: "sas-exam-prep.firebaseapp.com",
   projectId: "sas-exam-prep",
   storageBucket: "sas-exam-prep.firebasestorage.app",
-  messagingSenderId: "1234567890",
-  appId: "1:1234567890:web:abcdef123456"
+  messagingSenderId: "767488153309",
+  appId: "1:767488153309:web:aad29ad5af3575eae92d34",
+  measurementId: "G-XZYFBRE0QW"
 };
 
 // Replace with your deployed Cloudflare Worker URL (see cloudflare_worker/SETUP_GUIDE.md)
