@@ -5,8 +5,8 @@
   "description": "Comprehensive Civil Accounts Preparation Platform for IA&AD SAS Examination strictly aligned with syllabus_complete.pdf (v1.0.1 - Upgraded PC-1 Section 1)",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#2563eb",
+  "background_color": "#0e131f",
+  "theme_color": "#0e131f",
   "orientation": "portrait-primary",
   "icons": [
     {
