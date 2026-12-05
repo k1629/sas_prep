@@ -42,13 +42,13 @@
 
   <link rel="manifest" href="manifest.json">
 
-  <link rel="icon" type="image/png" href="icon-192.png">
+  <link rel="icon" type="image/png" href="icon-192.png?v=2">
 
-  <link rel="apple-touch-icon" href="icon-192.png">
+  <link rel="apple-touch-icon" href="icon-192.png?v=2">
 
 
 
-  <link rel="stylesheet" href="styles.css?v=1.0.10">
+  <link rel="stylesheet" href="styles.css?v=1.1.1">
 
   <!-- Firebase Web SDK (v10 compat CDN - zero build step required) -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -80,7 +80,7 @@
   <div id="authGateOverlay" class="auth-gate-screen">
     <div class="auth-gate-card">
       <div class="auth-gate-brand">
-        <img src="icon-192.png" alt="SAS Logo" class="auth-gate-logo">
+        <img src="icon-192.png?v=2" alt="SAS Logo" class="auth-gate-logo">
         <span class="auth-gate-badge">IA&amp;AD • Civil Accounts • v1.0 Stable</span>
       </div>
       <h2 class="auth-gate-title">SAS Exam Master Hub</h2>
@@ -126,8 +126,11 @@
 
 
       <div class="sidebar-header" style="padding: 12px 14px 10px;">
-        <div class="sidebar-brand-row" style="margin-bottom: 8px;">
-          <span class="brand-badge">IA&amp;AD • Civil Accounts <span class="version-tag" style="background:#059669; color:#fff; font-size:0.65rem; padding:1px 5px; border-radius:4px; font-weight:700; margin-left:4px;">v1.0 Stable</span></span>
+        <div class="sidebar-brand-row" style="margin-bottom: 8px; display:flex; align-items:center; justify-content:space-between; gap:8px;">
+          <div style="display:flex; align-items:center; gap:8px; min-width:0;">
+            <img src="icon-192.png?v=2" alt="SAS Logo" style="width:26px; height:26px; border-radius:7px; object-fit:cover; border:1px solid rgba(212,168,83,0.45); flex-shrink:0;">
+            <span class="brand-badge">IA&amp;AD • Civil Accounts <span class="version-tag" style="background:#059669; color:#fff; font-size:0.65rem; padding:1px 5px; border-radius:4px; font-weight:700; margin-left:4px;">v1.0 Stable</span></span>
+          </div>
           <!-- Interactive Trial / Subscription Status Badge -->
           <span id="trialStatusBadge" class="exam-target-badge trial-badge" onclick="openProfileModal()" title="Click to view Candidate Profile & Subscription">
             ⏳ Trial: 7 Days
@@ -1488,7 +1491,7 @@
 
 
 
-  <script src="curriculum_data.js?v=1.0.9"></script>
+  <script src="curriculum_data.js?v=1.1.1"></script>
 
 
 
@@ -1497,8 +1500,8 @@
 
 
 
-  <script src="app.js?v=1.0.10"></script>
-  <script src="quizzer_oneliner_controller.js?v=1.0.10"></script>
+  <script src="app.js?v=1.1.1"></script>
+  <script src="quizzer_oneliner_controller.js?v=1.1.1"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
     if (typeof initApp === "function") {
@@ -1797,7 +1800,7 @@
   </div>
 
   <script type="module">
-    import * as SasAuth from './firebase_auth_sync.js?v=1.0.10';
+    import * as SasAuth from './firebase_auth_sync.js?v=1.1.1';
     window.SasAuth = SasAuth;
 
     // Connect UI callbacks
