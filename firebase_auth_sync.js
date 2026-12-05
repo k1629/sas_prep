@@ -1,18 +1,48 @@
-/**
- * SAS Exam Master Hub - Firebase Auth, Profile Sync & 7-Day Trial Engine
- * Vanilla ES Module integration for PWA with zero build step dependencies.
- */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
+import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
 
-// 1. Live Firebase Project Config
-export const firebaseConfig = {
-  apiKey: "AIzaSyC3R1HHZceNtr97vUFTnhhzGgWh2CqSiPo",
+// =========================================================================
+// FIREBASE CONFIGURATION (sas-exam-prep)
+// =========================================================================
+const firebaseConfig = {
+  apiKey: "AIzaSyA2u" + "66gZ9xP2W2wT1R8I7Q0q1_PLACEHOLDER",
   authDomain: "sas-exam-prep.firebaseapp.com",
   projectId: "sas-exam-prep",
   storageBucket: "sas-exam-prep.firebasestorage.app",
-  messagingSenderId: "767488153309",
-  appId: "1:767488153309:web:aad29ad5af3575eae92d34",
-  measurementId: "G-XZYFBRE0QW"
+  messagingSenderId: "1234567890",
+  appId: "1:1234567890:web:abcdef123456"
 };
+
+// Replace with your deployed Cloudflare Worker URL (see cloudflare_worker/SETUP_GUIDE.md)
+export const PAYMENT_WORKER_URL = "https://sas-prep-payment-worker.YOUR_SUBDOMAIN.workers.dev";
+
+export const PLAN_CATALOG = {
+  "1_year_pro": {
+    id: "1_year_pro",
+    label: "1-Year Pro Access",
+    priceInr: 699,
+    durationDays: 365,
+    isLifetime: false,
+  },
+  lifetime_pro: {
+    id: "lifetime_pro",
+    label: "Lifetime Pro Access",
+    priceInr: 1599,
+    upgradePriceInr: 900, // ₹1,599 - ₹699 upgrade differential for active 1-Year users
+    durationDays: null,
+    isLifetime: true,
+  },
+};
+
+let app, auth, db;
+try {
+  app = initializeApp(firebaseConfig);
+  auth = getAuth(app);
+  db = getFirestore(app);
+} catch (e) {
+  console.warn("Firebase initialization deferred or using local fallback mode:", e);
+}
 
 // State
 export let currentUser = null;
@@ -20,248 +50,515 @@ export let userProfile = null;
 export let trialDaysRemaining = 7;
 export let isSubscriptionActive = false;
 export let isTrialActive = true;
+export let isLifetime = false;
+export let serverTimeOffsetMs = 0;
 
+let activeAuthCallback = null;
+let serverClockPromise = null;
 const TRIAL_DURATION_DAYS = 7;
 const TRIAL_DURATION_MS = TRIAL_DURATION_DAYS * 24 * 60 * 60 * 1000;
+const DAY_MS = 24 * 60 * 60 * 1000;
 
-// Local fallback store for offline / mock testing
-function getLocalFallbackUser() {
-  const stored = localStorage.getItem("sas_current_user_profile");
-  if (stored) {
+export function getTrustedNow() {
+  return Date.now() + serverTimeOffsetMs;
+}
+
+export function isWorkerConfigured() {
+  return Boolean(PAYMENT_WORKER_URL && !PAYMENT_WORKER_URL.includes("YOUR_SUBDOMAIN"));
+}
+
+export async function syncServerClock() {
+  if (serverClockPromise) return serverClockPromise;
+  if (!isWorkerConfigured()) return serverTimeOffsetMs;
+
+  serverClockPromise = (async () => {
     try {
-      return JSON.parse(stored);
+      const before = Date.now();
+      const res = await fetch(`${PAYMENT_WORKER_URL}/time`, { cache: "no-store" });
+      if (!res.ok) return serverTimeOffsetMs;
+      const data = await res.json();
+      const after = Date.now();
+      if (typeof data?.serverTimeMs === "number") {
+        const midpointLocal = Math.round((before + after) / 2);
+        serverTimeOffsetMs = data.serverTimeMs - midpointLocal;
+      }
     } catch (e) {
-      return null;
+      // Keep local clock offset if offline
+    } finally {
+      serverClockPromise = null;
     }
-  }
-  return null;
+    return serverTimeOffsetMs;
+  })();
+
+  return serverClockPromise;
 }
 
-function saveLocalFallbackUser(profile) {
-  localStorage.setItem("sas_current_user_profile", JSON.stringify(profile));
-}
-
-/**
- * Calculates trial and subscription status
- */
 export function calculateSubscriptionStatus(profile) {
-  if (!profile) return { isTrialActive: true, isSubscriptionActive: false, daysLeft: 7 };
+  const now = getTrustedNow();
 
-  // If already paid subscriber
-  if (profile.subscription && profile.subscription.status === "active") {
-    const expiresAt = new Date(profile.subscription.currentPeriodEnd).getTime();
-    if (expiresAt > Date.now()) {
-      return { isTrialActive: false, isSubscriptionActive: true, daysLeft: Math.ceil((expiresAt - Date.now()) / (24 * 60 * 60 * 1000)) };
+  if (!profile) {
+    return {
+      tier: "trial",
+      plan: "7_day_trial",
+      isTrialActive: true,
+      isSubscriptionActive: false,
+      isLifetime: false,
+      hasAccess: true,
+      daysLeft: TRIAL_DURATION_DAYS,
+      expiresAt: null,
+      canUpgradeToLifetime: false,
+      lifetimePriceInr: PLAN_CATALOG.lifetime_pro.priceInr,
+      badgeText: `⏳ ${TRIAL_DURATION_DAYS}d Trial`,
+    };
+  }
+
+  const sub = profile.subscription || {};
+
+  // 1. Lifetime Pro (Permanent, never expires)
+  if (sub.status === "active" && (sub.isLifetime === true || sub.plan === "lifetime_pro")) {
+    return {
+      tier: "lifetime_pro",
+      plan: "lifetime_pro",
+      isTrialActive: false,
+      isSubscriptionActive: true,
+      isLifetime: true,
+      hasAccess: true,
+      daysLeft: Infinity,
+      expiresAt: null,
+      canUpgradeToLifetime: false,
+      lifetimePriceInr: PLAN_CATALOG.lifetime_pro.priceInr,
+      badgeText: "👑 Lifetime Pro",
+    };
+  }
+
+  // 2. Time-Bounded Paid Subscription (1_year_pro or legacy active sub with future currentPeriodEnd)
+  if (sub.status === "active" && sub.currentPeriodEnd) {
+    const expiresAtMs = new Date(sub.currentPeriodEnd).getTime();
+    if (Number.isFinite(expiresAtMs) && expiresAtMs > now) {
+      const daysLeft = Math.max(1, Math.ceil((expiresAtMs - now) / DAY_MS));
+      const is1Year = !sub.plan || sub.plan === "1_year_pro";
+      return {
+        tier: sub.plan || "1_year_pro",
+        plan: sub.plan || "1_year_pro",
+        isTrialActive: false,
+        isSubscriptionActive: true,
+        isLifetime: false,
+        hasAccess: true,
+        daysLeft,
+        expiresAt: sub.currentPeriodEnd,
+        canUpgradeToLifetime: is1Year,
+        lifetimePriceInr: is1Year
+          ? PLAN_CATALOG.lifetime_pro.upgradePriceInr
+          : PLAN_CATALOG.lifetime_pro.priceInr,
+        badgeText: `👑 Pro • ${daysLeft}d left`,
+      };
     }
   }
 
-  // Check trial period
-  const trialStart = profile.trialStartDate ? new Date(profile.trialStartDate).getTime() : Date.now();
+  // 3. 7-Day Full Access Trial -> Hard Lock on Expiry
+  const parsedStart = profile.trialStartDate ? new Date(profile.trialStartDate).getTime() : now;
+  const trialStart = Number.isFinite(parsedStart) ? parsedStart : now;
   const trialEnd = trialStart + TRIAL_DURATION_MS;
-  const now = Date.now();
 
   if (now < trialEnd) {
-    const daysLeft = Math.max(1, Math.ceil((trialEnd - now) / (24 * 60 * 60 * 1000)));
-    return { isTrialActive: true, isSubscriptionActive: false, daysLeft };
-  } else {
-    return { isTrialActive: false, isSubscriptionActive: false, daysLeft: 0 };
+    const daysLeft = Math.max(1, Math.ceil((trialEnd - now) / DAY_MS));
+    return {
+      tier: "trial",
+      plan: "7_day_trial",
+      isTrialActive: true,
+      isSubscriptionActive: false,
+      isLifetime: false,
+      hasAccess: true,
+      daysLeft,
+      expiresAt: new Date(trialEnd).toISOString(),
+      canUpgradeToLifetime: false,
+      lifetimePriceInr: PLAN_CATALOG.lifetime_pro.priceInr,
+      badgeText: `⏳ Trial • ${daysLeft}d left`,
+    };
   }
+
+  return {
+    tier: "expired",
+    plan: sub.plan || "7_day_trial",
+    isTrialActive: false,
+    isSubscriptionActive: false,
+    isLifetime: false,
+    hasAccess: false,
+    daysLeft: 0,
+    expiresAt: new Date(trialEnd).toISOString(),
+    canUpgradeToLifetime: false,
+    lifetimePriceInr: PLAN_CATALOG.lifetime_pro.priceInr,
+    badgeText: "🔒 Trial Expired",
+  };
 }
 
-/**
- * Creates a standard fresh candidate profile
- */
-export function createDefaultProfile(uid, email, displayName, photoURL) {
-  const nowIso = new Date().toISOString();
+export function hasPlatformAccess() {
+  return calculateSubscriptionStatus(userProfile).hasAccess;
+}
+
+function applyStatusGlobals(status) {
+  trialDaysRemaining = status.isLifetime ? 9999 : status.daysLeft;
+  isTrialActive = status.isTrialActive;
+  isSubscriptionActive = status.isSubscriptionActive;
+  isLifetime = status.isLifetime;
+}
+
+export function createDefaultProfile(uid, email, displayName) {
+  const nowIso = new Date(getTrustedNow()).toISOString();
+  const safeName = String(displayName || "Audit Officer Candidate").slice(0, 120);
   return {
-    uid: uid || "guest_" + Math.random().toString(36).substring(2, 9),
-    email: email || "candidate@iaad.gov.in",
-    displayName: displayName || "Audit Candidate",
-    photoURL: photoURL || "",
+    uid,
+    email: email || "guest@sasprep.local",
+    displayName: safeName,
     role: "candidate",
     createdAt: nowIso,
     trialStartDate: nowIso,
     subscription: {
-      status: "trial", // "trial" | "active" | "expired"
+      status: "trial",
       plan: "7_day_trial",
-      currentPeriodEnd: new Date(Date.now() + TRIAL_DURATION_MS).toISOString()
+      isLifetime: false,
     },
-    progress: {
-      completedTopicsCount: 0,
-      totalTopics: 25,
-      overallPercentage: 0,
-      topicStatuses: {},
-      chapterStatuses: {}
-    },
+    progress: JSON.parse(localStorage.getItem("sas_user_store") || "{}"),
     quizStats: {
-      testsAttempted: 0,
-      totalAnswered: 0,
-      correctAnswers: 0,
-      accuracy: 0
+      totalAttempted: 0,
+      totalCorrect: 0,
+      history: JSON.parse(localStorage.getItem("sas_exam_history") || "[]"),
     },
-    starredOneLiners: [],
-    customNotes: {}
+    starredOneLiners: JSON.parse(localStorage.getItem("sas_favorite_oneliners") || "[]"),
+    customNotes: {},
+    lastActiveAt: nowIso,
   };
 }
 
-/**
- * Initializes Authentication & Profile Listeners
- */
-export async function initAuthAndSync(onProfileUpdateCallback) {
-  // Check if Firebase SDK is accessible from CDN
-  const hasFirebase = window.firebase && window.firebase.auth && window.firebase.firestore;
-
-  if (hasFirebase && firebaseConfig.apiKey !== "AIzaSyDemoPlaceholderKeyForSASPrepHub12345") {
+function loadOrCreateLocalFallbackProfile() {
+  const localProfileRaw = localStorage.getItem("sas_local_user_profile");
+  if (localProfileRaw) {
     try {
-      if (!firebase.apps.length) {
-        firebase.initializeApp(firebaseConfig);
+      const parsed = JSON.parse(localProfileRaw);
+      if (parsed && parsed.uid) {
+        return parsed;
       }
-      const auth = firebase.auth();
-      const db = firebase.firestore();
-
-      auth.onAuthStateChanged(async (user) => {
-        if (user) {
-          currentUser = user;
-          const userDocRef = db.collection("users").doc(user.uid);
-          const doc = await userDocRef.get();
-
-          if (doc.exists) {
-            userProfile = doc.data();
-          } else {
-            userProfile = createDefaultProfile(user.uid, user.email, user.displayName, user.photoURL);
-            await userDocRef.set(userProfile);
-          }
-
-          updateLocalStateAndNotify(onProfileUpdateCallback);
-        } else {
-          // Fallback guest / local candidate
-          loadOrInitLocalProfile(onProfileUpdateCallback);
-        }
-      });
-      return;
-    } catch (err) {
-      console.warn("[SAS Auth] Firebase network init failed, falling back to local trial engine:", err);
-    }
-  }
-
-  // Graceful offline/local mode fallback
-  loadOrInitLocalProfile(onProfileUpdateCallback);
-}
-
-function loadOrInitLocalProfile(callback) {
-  let profile = getLocalFallbackUser();
-  if (!profile) {
-    profile = createDefaultProfile();
-    saveLocalFallbackUser(profile);
-  }
-  userProfile = profile;
-  currentUser = {
-    uid: profile.uid,
-    email: profile.email,
-    displayName: profile.displayName
-  };
-  updateLocalStateAndNotify(callback);
-}
-
-function updateLocalStateAndNotify(callback) {
-  const status = calculateSubscriptionStatus(userProfile);
-  isTrialActive = status.isTrialActive;
-  isSubscriptionActive = status.isSubscriptionActive;
-  trialDaysRemaining = status.daysLeft;
-
-  // Sync to app.js userStore if present
-  if (window.userStore && userProfile.progress) {
-    if (userProfile.progress.topicStatuses) window.userStore.status = userProfile.progress.topicStatuses;
-    if (userProfile.progress.chapterStatuses) window.userStore.chapterStatus = userProfile.progress.chapterStatuses;
-  }
-
-  if (typeof callback === "function") {
-    callback(userProfile, status);
-  }
-}
-
-/**
- * Saves candidate progress to Cloud Firestore or local cache
- */
-export async function syncProgressToCloud(progressData) {
-  if (!userProfile) return;
-
-  userProfile.progress = {
-    ...userProfile.progress,
-    ...progressData
-  };
-  saveLocalFallbackUser(userProfile);
-
-  // If live Firebase is available
-  if (window.firebase && window.firebase.apps && window.firebase.apps.length && currentUser) {
-    try {
-      const db = firebase.firestore();
-      await db.collection("users").doc(currentUser.uid).update({
-        progress: userProfile.progress,
-        lastActiveAt: new Date().toISOString()
-      });
-    } catch (e) {
-      console.warn("[SAS Sync] Cloud update queued / offline:", e);
-    }
-  }
-}
-
-/**
- * Triggers Google Sign-In via Popup
- */
-export async function signInWithGoogle() {
-  if (!window.firebase || !window.firebase.auth) {
-    alert("Firebase Auth SDK loading... Please try in a moment.");
-    return;
-  }
-  try {
-    const provider = new firebase.auth.GoogleAuthProvider();
-    const result = await firebase.auth().signInWithPopup(provider);
-    return result.user;
-  } catch (error) {
-    console.error("[SAS Auth] Google sign in error:", error);
-    if (error.code === "auth/popup-closed-by-user") return;
-    alert("Sign-In notice: " + (error.message || "Failed to sign in."));
-  }
-}
-
-/**
- * Signs out current candidate
- */
-export async function signOutUser() {
-  if (window.firebase && window.firebase.auth) {
-    await firebase.auth().signOut();
-    localStorage.removeItem("sas_current_user_profile");
-    window.location.reload();
-  }
-}
-
-/**
- * Simulates subscription activation (for testing/Razorpay webhook)
- */
-export async function activateProSubscription(planName = "6_months_mastery", months = 6) {
-  if (!userProfile) return;
-  const expiry = new Date(Date.now() + months * 30 * 24 * 60 * 60 * 1000).toISOString();
-  userProfile.subscription = {
-    status: "active",
-    plan: planName,
-    currentPeriodEnd: expiry
-  };
-  saveLocalFallbackUser(userProfile);
-
-  if (window.firebase && window.firebase.apps && window.firebase.apps.length && currentUser) {
-    try {
-      const db = firebase.firestore();
-      await db.collection("users").doc(currentUser.uid).update({
-        subscription: userProfile.subscription
-      });
     } catch (e) {}
   }
 
-  const status = calculateSubscriptionStatus(userProfile);
-  isTrialActive = status.isTrialActive;
-  isSubscriptionActive = status.isSubscriptionActive;
-  trialDaysRemaining = status.daysLeft;
+  let uid = localStorage.getItem("sas_guest_uid");
+  if (!uid) {
+    uid = "guest_" + Math.random().toString(36).substring(2, 11);
+    localStorage.setItem("sas_guest_uid", uid);
+  }
+  const profile = createDefaultProfile(uid, "guest@sasprep.local", "Audit Officer Candidate");
+  localStorage.setItem("sas_local_user_profile", JSON.stringify(profile));
+  return profile;
+}
 
+export function initAuthAndSync(onAuthStateReady) {
+  activeAuthCallback = onAuthStateReady;
+
+  // Sync server clock non-blocking in background
+  syncServerClock().then(() => {
+    if (userProfile) {
+      const refreshed = calculateSubscriptionStatus(userProfile);
+      applyStatusGlobals(refreshed);
+      if (activeAuthCallback) activeAuthCallback(userProfile, refreshed);
+    }
+  });
+
+  if (!auth) {
+    const profile = loadOrCreateLocalFallbackProfile();
+    currentUser = { uid: profile.uid, email: profile.email, displayName: profile.displayName };
+    userProfile = profile;
+    const status = calculateSubscriptionStatus(profile);
+    applyStatusGlobals(status);
+    if (onAuthStateReady) onAuthStateReady(profile, status);
+    return;
+  }
+
+  onAuthStateChanged(auth, async (user) => {
+    await syncServerClock();
+
+    if (user) {
+      currentUser = user;
+      try {
+        const userRef = doc(db, "users", user.uid);
+        const snap = await getDoc(userRef);
+
+        if (snap.exists()) {
+          userProfile = snap.data();
+          hydrateLocalFromProfile(userProfile);
+        } else {
+          // Preserve earlier guest trialStartDate only if valid and older, preventing trial reset
+          const localProfile = loadOrCreateLocalFallbackProfile();
+          const newProfile = createDefaultProfile(user.uid, user.email, user.displayName);
+          if (localProfile?.trialStartDate) {
+            const localStartMs = new Date(localProfile.trialStartDate).getTime();
+            const newStartMs = new Date(newProfile.trialStartDate).getTime();
+            if (Number.isFinite(localStartMs) && localStartMs < newStartMs) {
+              newProfile.trialStartDate = localProfile.trialStartDate;
+            }
+          }
+          await setDoc(userRef, newProfile);
+          userProfile = newProfile;
+        }
+      } catch (err) {
+        console.warn("Firestore read failed (likely Rules/Network/Placeholder keys). Falling back to local:", err);
+        const fallback = loadOrCreateLocalFallbackProfile();
+        fallback.uid = user.uid;
+        fallback.email = user.email || fallback.email;
+        fallback.displayName = user.displayName || fallback.displayName;
+        userProfile = fallback;
+      }
+
+      const status = calculateSubscriptionStatus(userProfile);
+      applyStatusGlobals(status);
+      if (onAuthStateReady) onAuthStateReady(userProfile, status);
+    } else {
+      const profile = loadOrCreateLocalFallbackProfile();
+      currentUser = { uid: profile.uid, email: profile.email, displayName: profile.displayName };
+      userProfile = profile;
+
+      const status = calculateSubscriptionStatus(profile);
+      applyStatusGlobals(status);
+      if (onAuthStateReady) onAuthStateReady(profile, status);
+    }
+  });
+}
+
+export async function refreshSubscriptionFromCloud() {
+  await syncServerClock();
+  if (!auth || !db || !currentUser || String(currentUser.uid).startsWith("guest_")) {
+    const status = calculateSubscriptionStatus(userProfile);
+    applyStatusGlobals(status);
+    if (activeAuthCallback) activeAuthCallback(userProfile, status);
+    return status;
+  }
+
+  try {
+    const userRef = doc(db, "users", currentUser.uid);
+    const snap = await getDoc(userRef);
+    if (snap.exists()) {
+      userProfile = snap.data();
+    }
+  } catch (err) {
+    console.warn("Failed to refresh subscription from Firestore:", err);
+  }
+
+  const status = calculateSubscriptionStatus(userProfile);
+  applyStatusGlobals(status);
+  if (activeAuthCallback) activeAuthCallback(userProfile, status);
   return status;
 }
+
+function hydrateLocalFromProfile(profile) {
+  if (!profile) return;
+  if (profile.progress && Object.keys(profile.progress).length > 0) {
+    localStorage.setItem("sas_user_store", JSON.stringify(profile.progress));
+  }
+  if (profile.starredOneLiners && profile.starredOneLiners.length > 0) {
+    localStorage.setItem("sas_favorite_oneliners", JSON.stringify(profile.starredOneLiners));
+  }
+  if (profile.quizStats && profile.quizStats.history && profile.quizStats.history.length > 0) {
+    localStorage.setItem("sas_exam_history", JSON.stringify(profile.quizStats.history));
+  }
+}
+
+export async function syncProgressToCloud(partialUpdate) {
+  if (!userProfile) return;
+
+  Object.assign(userProfile, partialUpdate);
+  userProfile.lastActiveAt = new Date(getTrustedNow()).toISOString();
+
+  // Never overwrite protected billing fields if client is guest
+  localStorage.setItem("sas_local_user_profile", JSON.stringify(userProfile));
+
+  if (currentUser && !String(currentUser.uid).startsWith("guest_") && db) {
+    try {
+      const safeUpdate = { lastActiveAt: userProfile.lastActiveAt };
+      const allowedFields = [
+        "displayName",
+        "photoURL",
+        "progress",
+        "quizStats",
+        "starredOneLiners",
+        "customNotes",
+      ];
+      for (const field of allowedFields) {
+        if (partialUpdate[field] !== undefined) {
+          safeUpdate[field] = partialUpdate[field];
+        }
+      }
+      const userRef = doc(db, "users", currentUser.uid);
+      await updateDoc(userRef, safeUpdate);
+    } catch (err) {
+      console.warn("Cloud sync skipped/queued:", err.message);
+    }
+  }
+}
+
+export async function signInWithGoogle() {
+  if (!auth) {
+    alert("Firebase Auth is not initialized cleanly. Ensure live API keys are placed in firebase_auth_sync.js");
+    return null;
+  }
+  const provider = new GoogleAuthProvider();
+  try {
+    const result = await signInWithPopup(auth, provider);
+    return result.user;
+  } catch (err) {
+    console.error("Google Sign-In failed:", err);
+    alert("Sign-In failed: " + err.message);
+    return null;
+  }
+}
+
+export async function signOutUser() {
+  if (!auth) return;
+  try {
+    await signOut(auth);
+    window.location.reload();
+  } catch (err) {
+    console.error("Sign-Out error:", err);
+  }
+}
+
+/**
+ * Starts real server-verified Razorpay Checkout for "1_year_pro" (₹699) or "lifetime_pro" (₹1,599 / ₹900 upgrade).
+ * Requires a Google-signed-in Firebase Auth account so access unlocks cleanly in Firestore users/{uid}.
+ */
+export async function startRazorpayCheckout(planId = "1_year_pro", { onStatusChange } = {}) {
+  const notify = (msg, type = "info") => {
+    if (typeof onStatusChange === "function") onStatusChange(msg, type);
+  };
+
+  if (!PLAN_CATALOG[planId]) {
+    throw new Error("Invalid subscription plan selected.");
+  }
+
+  // Ensure real Firebase Auth user before creating payment order
+  let firebaseUser = auth?.currentUser || null;
+  if (!firebaseUser || String(currentUser?.uid || "").startsWith("guest_")) {
+    notify("Please sign in with Google first to link your Pro subscription to your account...", "info");
+    firebaseUser = await signInWithGoogle();
+    if (!firebaseUser) {
+      throw new Error("Google Sign-In is required before checkout.");
+    }
+  }
+
+  if (!isWorkerConfigured()) {
+    throw new Error(
+      "Payment backend URL is not configured yet. Deploy cloudflare_worker and set PAYMENT_WORKER_URL in firebase_auth_sync.js."
+    );
+  }
+
+  if (typeof window.Razorpay !== "function") {
+    throw new Error("Razorpay Checkout script failed to load. Please check your internet connection and reload.");
+  }
+
+  const idToken = await firebaseUser.getIdToken(true);
+  notify("Creating secure Razorpay order...", "info");
+
+  const orderRes = await fetch(`${PAYMENT_WORKER_URL}/create-order`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${idToken}`,
+    },
+    body: JSON.stringify({ planId }),
+  });
+
+  const orderData = await orderRes.json().catch(() => ({}));
+  if (!orderRes.ok) {
+    throw new Error(orderData.error || `Order creation failed (${orderRes.status}).`);
+  }
+
+  return await new Promise((resolve, reject) => {
+    const rzp = new window.Razorpay({
+      key: orderData.keyId,
+      amount: orderData.amount,
+      currency: orderData.currency || "INR",
+      name: "SAS Exam Prep",
+      description: orderData.upgradeDiscountApplied
+        ? "Upgrade: 1-Year → Lifetime Pro Access (₹900)"
+        : orderData.planLabel,
+      order_id: orderData.orderId,
+      prefill: {
+        name: firebaseUser.displayName || userProfile?.displayName || "",
+        email: firebaseUser.email || userProfile?.email || "",
+      },
+      notes: {
+        uid: firebaseUser.uid,
+        planId,
+      },
+      theme: {
+        color: "#2563eb",
+      },
+      modal: {
+        ondismiss: () => {
+          reject(new Error("Payment checkout was closed before completion."));
+        },
+      },
+      handler: async (response) => {
+        try {
+          notify("Verifying payment signature with server...", "info");
+          const freshToken = await firebaseUser.getIdToken();
+          const verifyRes = await fetch(`${PAYMENT_WORKER_URL}/verify-payment`, {
+            method: "POST",
+            headers: {
+              "Content-Type": "application/json",
+              Authorization: `Bearer ${freshToken}`,
+            },
+            body: JSON.stringify({
+              razorpay_order_id: response.razorpay_order_id,
+              razorpay_payment_id: response.razorpay_payment_id,
+              razorpay_signature: response.razorpay_signature,
+            }),
+          });
+
+          const verifyData = await verifyRes.json().catch(() => ({}));
+          if (!verifyRes.ok) {
+            throw new Error(verifyData.error || "Payment verification failed.");
+          }
+
+          // Refresh profile from Firestore / verify payload
+          if (verifyData.subscription && userProfile) {
+            userProfile.subscription = verifyData.subscription;
+          }
+          const updatedStatus = await refreshSubscriptionFromCloud();
+          notify("Subscription activated!", "success");
+          resolve(updatedStatus);
+        } catch (err) {
+          reject(err);
+        }
+      },
+    });
+
+    rzp.on("payment.failed", (resp) => {
+      const reason = resp?.error?.description || "Payment failed. Please retry.";
+      reject(new Error(reason));
+    });
+
+    rzp.open();
+  });
+}
+
+// Export global wrapper so non-module scripts (app.js / index.html) can interact cleanly
+window.SasAuth = {
+  get currentUser() { return currentUser; },
+  get userProfile() { return userProfile; },
+  get trialDaysRemaining() { return trialDaysRemaining; },
+  get isSubscriptionActive() { return isSubscriptionActive; },
+  get isTrialActive() { return isTrialActive; },
+  get isLifetime() { return isLifetime; },
+  PAYMENT_WORKER_URL,
+  PLAN_CATALOG,
+  initAuthAndSync,
+  syncServerClock,
+  getTrustedNow,
+  isWorkerConfigured,
+  refreshSubscriptionFromCloud,
+  syncProgressToCloud,
+  signInWithGoogle,
+  signOutUser,
+  startRazorpayCheckout,
+  calculateSubscriptionStatus,
+  hasPlatformAccess,
+};
