@@ -81,11 +81,7 @@ let summaryMode = "chapter"; // "chapter" or "section"
 
 
 
-const GEMINI_DIRECT_KEY = localStorage.getItem("sas_gemini_api_key") || 
-
-
-
-  atob("QVEuQWI4Uk42SkJFRHRfMzFRcDFENmdOR2R4cHloLWpMNkhGbkZnbTVuUHBhclctUDM2Q3c=");
+const GEMINI_DIRECT_KEY = localStorage.getItem("sas_gemini_api_key") || "";
 
 
 
@@ -110,108 +106,76 @@ const IS_CLOUD_HOSTED = !window.location.hostname.includes("localhost") &&
 
 
 async function callDirectGeminiAPI(prompt, systemInstruction = "") {
-
-  const candidateModels = ["gemini-3.5-flash", "gemini-3.8-flash", "gemini-3.5-flash-lite"];
-
-  let lastError = null;
-
-
-
-  for (const model of candidateModels) {
-
-    try {
-
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_DIRECT_KEY}`;
-
-      const payload = {
-
-        contents: [{ parts: [{ text: prompt }] }]
-
-      };
-
-      if (systemInstruction) {
-
-        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
-
-      }
-
-      const response = await fetch(url, {
-
-        method: "POST",
-
-        headers: { "Content-Type": "application/json" },
-
-        body: JSON.stringify(payload)
-
-      });
-
-      const data = await response.json();
-
-      if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0]) {
-
-        return data.candidates[0].content.parts[0].text;
-
-      }
-
-      if (data.error) {
-
-        lastError = new Error(data.error.message || `Error from ${model}`);
-
-        continue;
-
-      }
-
-    } catch (err) {
-
-      lastError = err;
-
-      continue;
-
-    }
-
+  if (
+    window.SasAuth &&
+    typeof window.SasAuth.isWorkerConfigured === "function" &&
+    window.SasAuth.isWorkerConfigured() &&
+    window.SasAuth.currentUser &&
+    typeof window.SasAuth.currentUser.getIdToken === "function"
+  ) {
+    const idToken = await window.SasAuth.currentUser.getIdToken();
+    const res = await fetch(`${window.SasAuth.PAYMENT_WORKER_URL}/ask-ai`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        Authorization: `Bearer ${idToken}`,
+      },
+      body: JSON.stringify({ prompt, systemInstruction }),
+    });
+    const data = await res.json().catch(() => ({}));
+    if (res.ok && data.text) return data.text;
+    throw new Error(data.error || "AI proxy request failed.");
   }
 
+  const userKey = localStorage.getItem("sas_gemini_api_key") || GEMINI_DIRECT_KEY;
+  if (!userKey) {
+    throw new Error("AI Tutor is unavailable offline without a configured Cloudflare Worker (GEMINI_API_KEY) or a personal Gemini API key.");
+  }
 
+  const candidateModels = ["gemini-2.5-flash", "gemini-2.5-flash-lite"];
+  let lastError = null;
+
+  for (const model of candidateModels) {
+    try {
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(userKey)}`;
+      const payload = { contents: [{ parts: [{ text: prompt }] }] };
+      if (systemInstruction) {
+        payload.systemInstruction = { parts: [{ text: systemInstruction }] };
+      }
+      const response = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      const data = await response.json();
+      if (data.candidates && data.candidates[0] && data.candidates[0].content && data.candidates[0].content.parts[0]) {
+        return data.candidates[0].content.parts[0].text;
+      }
+      if (data.error) {
+        lastError = new Error(data.error.message || `Error from ${model}`);
+        continue;
+      }
+    } catch (err) {
+      lastError = err;
+      continue;
+    }
+  }
 
   throw lastError || new Error("Failed to connect to Gemini AI service.");
-
 }
 
 
 
 let userStore = {
-
-
-
   status: {},
-
-
-
   chapterStatus: {},
-
-
-
   notes: {},
-
-
-
   checklist: {},
-
-
-
   aiSummaries: {},
-
-
-
   aiCrux: {},
-
-
-
   textEditions: {}
-
-
-
 };
+window.userStore = userStore;
 
 
 
@@ -268,10 +232,6 @@ const coverageProgressBadgeEl = document.getElementById("coverageProgressBadge")
 
 
 const flashcardsListEl = document.getElementById("flashcardsList");
-
-
-
-const filesRefListEl = document.getElementById("filesRefList");
 
 
 
@@ -1638,82 +1598,6 @@ function loadCurrentSection() {
 
 
 
-  // Combine and deduplicate local workspace files
-
-
-
-  const combinedFiles = Array.from(new Set([...(section.localFiles || []), ...(paper.localFiles || [])]));
-
-
-
-  filesRefListEl.innerHTML = "";
-
-
-
-  combinedFiles.forEach(file => {
-
-
-
-    const li = document.createElement("li");
-
-
-
-    li.className = "file-ref-item";
-
-
-
-    const encodedPath = encodeURI("file:///f:/AG office gwalior/SAS EXAM/" + file);
-
-
-
-    li.innerHTML = `
-
-
-
-      <div style="display: flex; align-items: center; gap: 8px;">
-
-
-
-        <span>📄</span>
-
-
-
-        <a href="${encodedPath}" target="_blank" style="color: var(--primary); text-decoration: none; font-weight: 600;">
-
-
-
-          ${file}
-
-
-
-        </a>
-
-
-
-      </div>
-
-
-
-      <span class="file-ref-badge">In Local Workspace</span>
-
-
-
-    `;
-
-
-
-    filesRefListEl.appendChild(li);
-
-
-
-  });
-
-
-
-
-
-
-
   resetTutorChat(paper, section);
 
 
@@ -1815,7 +1699,11 @@ function loadCurrentChapter() {
             ${(headingMatches.filter(h => h.level === 2).length > 0
                 ? headingMatches.filter(h => h.level === 2)
                 : headingMatches.slice(0, 8)
-              ).map(h => `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')">${h.title.replace(/^[^\w\s]+/, '').trim().slice(0, 26)}</button>`).join("")}
+              ).map(h => {
+                const t = h.title.replace(/^[^\w\s]+/, '').trim();
+                const label = t.length > 26 ? t.slice(0, 26) + "…" : t;
+                return `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')" title="${t.replace(/"/g, '&quot;')}">${label}</button>`;
+              }).join("")}
           </div>
         ` : ""}
       </div>
@@ -2501,6 +2389,23 @@ function extractSummaryPointsFromSection(sectionBody) {
     unique.push({ ...pt, idx });
   });
 
+  if (unique.length === 0) {
+    // Fallback for sections that primarily contain model blueprints / code blocks (e.g. Sub-topic 7)
+    const subHeadings = Array.from(String(sectionBody || "").matchAll(/^#{3,4}\s+(.+)$/gm)).map(m => m[1].trim());
+    subHeadings.slice(0, 5).forEach((sh, idx) => {
+      unique.push({ text: `**${sh}**`, priority: 2, idx });
+    });
+    if (unique.length === 0) {
+      const codeMatch = String(sectionBody || "").match(/```[\s\S]*?\n([\s\S]*?)```/);
+      if (codeMatch) {
+        const firstLines = codeMatch[1].split(/\r?\n/).map(l => l.trim()).filter(l => l && !/[┌┐└┘│─├┤┬┴┼]/.test(l)).slice(0, 3);
+        if (firstLines.length > 0) {
+          unique.push({ text: `Model Blueprint: ${firstLines.join(" — ").slice(0, 200)}`, priority: 2, idx: 0 });
+        }
+      }
+    }
+  }
+
   // Keep up to 12 most important points per section, restoring original reading order
   const selected = unique
     .sort((a, b) => (b.priority - a.priority) || (a.idx - b.idx))
@@ -2510,7 +2415,7 @@ function extractSummaryPointsFromSection(sectionBody) {
   return selected;
 }
 
-function buildStructuredChapterSummaryHtml(chapter) {
+function buildStructuredChapterSummaryHtml(chapter, section) {
   const rawContent = String(chapter?.content || "");
   const parts = rawContent.split(/^##\s+/m);
   const introBlock = parts[0] || "";
@@ -2527,9 +2432,12 @@ function buildStructuredChapterSummaryHtml(chapter) {
     }
   }
 
+  const sectionLabel = section?.title ? `${section.topicCode ? section.topicCode + ": " : ""}${section.title}` : "";
+
   let html = `
     <div class="alert-box success">
-      <strong>📌 Chapter Overview: ${escapeSummaryHtml(chapter.title)}</strong>
+      <strong>📌 Chapter Summary: ${escapeSummaryHtml(chapter.title)}</strong>
+      ${sectionLabel ? `<p style="margin-top: 4px; font-size: 0.86rem; opacity: 0.92;"><strong>Section:</strong> ${escapeSummaryHtml(sectionLabel)}</p>` : ""}
       ${chapter.summary ? `<p style="margin-top: 6px;">${escapeSummaryHtml(chapter.summary)}</p>` : ""}
       ${chapter.sourceDoc ? `<p style="margin-top: 6px; font-size: 0.85rem; opacity: 0.9;"><strong>Codal &amp; Regulatory Authority:</strong> ${escapeSummaryHtml(chapter.sourceDoc)}</p>` : ""}
     </div>
@@ -2566,19 +2474,8 @@ function buildStructuredChapterSummaryHtml(chapter) {
 
 function loadSummaryForChapter(chapter) {
   const paper = SAS_CURRICULUM[currentPaperIndex];
-  const section = paper.sections[currentSectionIndex];
-  const effKey = `${section.id}_${chapter.id}`;
-
-  const cached = userStore.aiSummaries[effKey];
-  if (cached) {
-    summaryContentEl.innerHTML = `
-      <div class="alert-box success">
-        <strong>✨ AI Summary for ${chapter.title} (Cached):</strong>
-      </div>
-    ` + formatMarkdown(cached);
-  } else {
-    summaryContentEl.innerHTML = buildStructuredChapterSummaryHtml(chapter);
-  }
+  const section = paper?.sections[currentSectionIndex];
+  summaryContentEl.innerHTML = buildStructuredChapterSummaryHtml(chapter, section);
 }
 
 
@@ -2731,7 +2628,7 @@ function loadTextEditionForChapter(chapter) {
 
 
 
-  if (window.location.hostname.includes("github.io") || window.location.protocol === "file:") {
+  if (IS_CLOUD_HOSTED || window.location.port === "8765" || window.location.protocol === "file:") {
     const saved = userStore.textEditions[effKey] || localStorage.getItem(`sas_notes_${effKey}`);
     if (saved) {
       textEditionInputEl.value = saved;
@@ -2744,10 +2641,7 @@ function loadTextEditionForChapter(chapter) {
   }
 
   fetch(`/api/load-text-edition?sectionId=${section.id}&chapterId=${chapter.id}`)
-
-
-
-    .then(r => r.json())
+    .then(r => { if (!r.ok) throw new Error("Static host"); return r.json(); })
 
 
 
@@ -2860,41 +2754,7 @@ function toggleChapterCompleted(isCompleted) {
 
 
 function triggerAISummary() {
-
-
-
   switchTab('summary');
-
-
-
-  const section = SAS_CURRICULUM[currentPaperIndex].sections[currentSectionIndex];
-
-
-
-  const chapter = section.chapters[currentChapterIndex];
-
-
-
-  const effKey = `${section.id}_${chapter.id}`;
-
-
-
-
-
-
-
-  if (!userStore.aiSummaries[effKey]) {
-
-
-
-    generateAISummary(false);
-
-
-
-  }
-
-
-
 }
 
 
@@ -2956,278 +2816,6 @@ function openTextEdition() {
 
 
   textEditionInputEl.focus();
-
-
-
-}
-
-
-
-
-
-
-
-async function generateAISummary(forceRefresh = false) {
-
-
-
-  const paper = SAS_CURRICULUM[currentPaperIndex];
-
-
-
-  const section = paper.sections[currentSectionIndex];
-
-
-
-  const chapter = section.chapters[currentChapterIndex];
-
-
-
-  const effKey = `${section.id}_${chapter.id}`;
-
-
-
-  const loadingEl = document.getElementById("summaryLoading");
-
-
-
-
-
-
-
-  // Return cached result if available
-
-
-
-  if (!forceRefresh && userStore.aiSummaries[effKey]) {
-
-
-
-    summaryContentEl.innerHTML = `<div class="alert-box success"><strong>✨ AI Summary for ${chapter.title} (Cached):</strong></div>` + formatMarkdown(userStore.aiSummaries[effKey]);
-
-
-
-    return;
-
-
-
-  }
-
-
-
-
-
-
-
-  loadingEl.style.display = "flex";
-
-
-
-  summaryContentEl.innerHTML = "";
-
-
-
-
-
-
-
-  // On GitHub Pages / cloud: call Gemini directly without local Python backend
-
-
-
-  if (IS_CLOUD_HOSTED) {
-
-
-
-    try {
-
-
-
-      const sysPrompt = "You are an expert exam mentor and senior audit officer specializing in the Indian Audit & Accounts Department (IA&AD) SAS Examination for Civil Accounts. Provide an authoritative, high-yield, structured executive summary designed for rapid exam revision.";
-
-
-
-      const userPrompt = `Generate an exam-focused, high-yield summary for SAS Paper ${paper.paperCode} - ${section.title} (${chapter.title}):\n\n${chapter.content.slice(0, 8000)}`;
-
-
-
-      const result = await callDirectGeminiAPI(userPrompt, sysPrompt);
-
-
-
-      loadingEl.style.display = "none";
-
-
-
-      userStore.aiSummaries[effKey] = result;
-
-
-
-      saveUserProgress();
-
-
-
-      summaryContentEl.innerHTML = `<div class="alert-box success"><strong>✨ Gemini AI Summary for ${chapter.title}:</strong></div>` + formatMarkdown(result);
-
-
-
-    } catch(err) {
-
-
-
-      loadingEl.style.display = "none";
-
-
-
-      summaryContentEl.innerHTML = `<div class="alert-box warning"><strong>⚠️ Error:</strong> ${err.message || "Please check your internet connection."}</div>`;
-
-
-
-    }
-
-
-
-    return;
-
-
-
-  }
-
-
-
-
-
-
-
-  // On local PC: use Python backend
-
-
-
-  try {
-
-
-
-    const res = await fetch("/api/generate-summary", {
-
-
-
-      method: "POST",
-
-
-
-      headers: { "Content-Type": "application/json" },
-
-
-
-      body: JSON.stringify({
-
-
-
-        paperCode: paper.paperCode,
-
-
-
-        sectionId: section.id,
-
-
-
-        chapterId: chapter.id,
-
-
-
-        title: section.title,
-
-
-
-        chapterTitle: chapter.title,
-
-
-
-        content: chapter.content,
-
-
-
-        whatToCover: section.whatToCover,
-
-
-
-        forceRefresh: forceRefresh
-
-
-
-      })
-
-
-
-    });
-
-
-
-    const data = await res.json();
-
-
-
-    loadingEl.style.display = "none";
-
-
-
-    if (data.success && data.result) {
-
-
-
-      userStore.aiSummaries[effKey] = data.result;
-
-
-
-      saveUserProgress();
-
-
-
-      summaryContentEl.innerHTML = `
-
-
-
-        <div class="alert-box success">
-
-
-
-          <strong>✨ Gemini AI Summary for ${chapter.title} ${data.cached ? "(Instant from Cache)" : "(Freshly Generated)"}:</strong>
-
-
-
-        </div>
-
-
-
-      ` + formatMarkdown(data.result);
-
-
-
-    } else {
-
-
-
-      alert("AI Summary generation notice: " + (data.error || "Unable to reach Gemini API."));
-
-
-
-    }
-
-
-
-  } catch(err) {
-
-
-
-    loadingEl.style.display = "none";
-
-
-
-    summaryContentEl.innerHTML = `<div class="alert-box warning"><strong>⚠️ Backend unreachable:</strong> Please ensure start_app.py is running.</div>`;
-
-
-
-  }
 
 
 
@@ -5601,57 +5189,48 @@ function updateAudioUI(isPlaying, isPausedState = false) {
 
 
 function loadUserProgress() {
-
-
-
   const saved = localStorage.getItem("sas_prep_user_data_v3");
-
-
-
   if (saved) {
-
-
-
     try {
-
-
-
       userStore = Object.assign(userStore, JSON.parse(saved));
-
-
-
+      window.userStore = userStore;
     } catch(e) {}
-
-
-
   }
-
-
-
 }
+window.loadUserProgress = loadUserProgress;
 
-
-
-
-
-
-
+let __cloudSyncTimer = null;
 function saveUserProgress() {
-
-
-
   localStorage.setItem("sas_prep_user_data_v3", JSON.stringify(userStore));
-
-
-
+  window.userStore = userStore;
   updateProgressUI();
-
-
-
   renderPapersNav();
 
-
-
+  if (window.SasAuth && typeof window.SasAuth.syncProgressToCloud === "function") {
+    clearTimeout(__cloudSyncTimer);
+    __cloudSyncTimer = setTimeout(() => {
+      let totalTopics = 0;
+      if (typeof SAS_CURRICULUM !== "undefined") {
+        SAS_CURRICULUM.forEach((p) => { totalTopics += (p.sections || []).length; });
+      }
+      const completedCount = Object.values(userStore.status || {}).filter((s) => s === "completed").length;
+      const pct = totalTopics > 0 ? Math.round((completedCount / totalTopics) * 100) : 0;
+      window.SasAuth.syncProgressToCloud({
+        progress: {
+          topicStatuses: userStore.status || {},
+          chapterStatuses: userStore.chapterStatus || {},
+          checklist: userStore.checklist || {},
+          completedTopicsCount: completedCount,
+          totalTopics,
+          overallPercentage: pct,
+        },
+        customNotes: {
+          notes: userStore.notes || {},
+          textEditions: userStore.textEditions || {},
+        },
+      });
+    }, 800);
+  }
 }
 
 
