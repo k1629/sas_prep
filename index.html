@@ -24,7 +24,7 @@
 
 
 
-  <meta name="theme-color" content="#2563eb">
+  <meta name="theme-color" content="#059669">
 
 
 
@@ -354,8 +354,11 @@
       <!-- Floating Audio Now-Playing Bar (visible during playback, especially on mobile) -->
       <div id="floatingAudioBar" class="floating-audio-bar" style="display:none;" aria-live="polite">
         <span id="floatingAudioStatus" class="floating-audio-status">🔊 Listening...</span>
+        <input type="range" id="audioSeekSlider" class="audio-seek-slider" min="0" max="0" value="0" oninput="onAudioSeekPreview(this.value)" onchange="seekSpeechToChunk(this.value)" title="Adjust listening position" aria-label="Adjust listening position" />
         <div class="floating-audio-actions">
+          <button class="timer-mini-btn" onclick="skipSpeechChunk(-1)" title="Previous sentence">⏮</button>
           <button id="btnFloatPauseResume" class="timer-mini-btn" onclick="togglePlayPauseSpeech()" title="Pause / Resume">⏸</button>
+          <button class="timer-mini-btn" onclick="skipSpeechChunk(1)" title="Next sentence">⏭</button>
           <button class="timer-mini-btn" onclick="stopSpeech()" title="Stop">⏹ Stop</button>
           <select id="voiceSelect" class="audio-mini-select floating-voice-select" onchange="onSpeechVoiceChange()" title="Voice"></select>
         </div>
@@ -443,17 +446,11 @@
 
 
               <div class="card-actions">
-
-
-
+                <select id="listenFromSelect" class="audio-start-select" onchange="onListenFromSelectChange(this.value)" title="Choose where to start listening">
+                  <option value="">🔊 From Beginning</option>
+                </select>
                 <button class="btn-small" onclick="readActiveText('wholeContent')">🔊 Read Aloud</button>
-
-
-
                 <button class="btn-small" onclick="copyText('wholeContent')">📋 Copy</button>
-
-
-
               </div>
 
 
