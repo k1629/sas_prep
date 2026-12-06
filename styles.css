@@ -5489,7 +5489,7 @@ hr.story-divider {
 
     height: 100dvh !important;
 
-    z-index: 1000 !important;
+    z-index: 1050 !important;
 
     transform: translateX(-100%) !important;
 
@@ -5535,7 +5535,7 @@ hr.story-divider {
 
     backdrop-filter: blur(2px) !important;
 
-    z-index: 999 !important;
+    z-index: 1040 !important;
 
     opacity: 0;
 
@@ -13380,4 +13380,236 @@ select:focus-visible,
 input:focus-visible {
   outline: none;
   box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.28);
+}
+
+/* Structured Section-wise Summary Styles */
+.summary-section-block {
+  margin-top: 16px;
+  padding: 14px 16px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+}
+
+.summary-section-heading {
+  margin: 0 0 10px 0 !important;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--border);
+  color: var(--accent-gold, #d4a853);
+  font-size: 1.02rem !important;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.summary-bullet-list {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.summary-bullet-list li {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--text-main);
+}
+
+.summary-rule-tag {
+  display: inline-block;
+  margin-right: 6px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  background: rgba(212, 168, 83, 0.16);
+  color: var(--accent-gold, #d4a853);
+  border: 1px solid rgba(212, 168, 83, 0.35);
+  vertical-align: middle;
+}
+
+
+/* MOBILE LAYOUT AUDIT FIXES (390px & <=850px) */
+@media (max-width: 850px) {
+  /* 1. Top Utility Bar: prevent horizontal overflow and clipping */
+  .audio-toolbar.study-utility-bar {
+    padding: 8px 10px !important;
+    gap: 6px !important;
+    max-width: 100vw !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    align-items: center !important;
+  }
+
+  .utility-left-group {
+    flex: 1 1 calc(100% - 44px) !important;
+    min-width: 0 !important;
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .utility-readiness-pill {
+    padding: 3px 8px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .utility-status-select {
+    min-width: 0 !important;
+    max-width: 138px !important;
+    width: auto !important;
+    flex: 0 1 auto !important;
+    font-size: 0.74rem !important;
+    padding: 4px 6px !important;
+  }
+
+  .utility-context-chip {
+    flex: 1 1 100% !important;
+    max-width: 100% !important;
+    font-size: 0.72rem !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  .utility-right-group {
+    width: 100% !important;
+    flex: 1 1 100% !important;
+    flex-wrap: wrap !important;
+    flex-shrink: 1 !important;
+    justify-content: flex-start !important;
+    gap: 5px !important;
+    min-width: 0 !important;
+  }
+
+  .focus-timer-pill,
+  .font-size-pill,
+  .audio-player-pill {
+    padding: 3px 7px !important;
+    font-size: 0.72rem !important;
+    gap: 4px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .audio-mini-select,
+  #speedSelect {
+    min-width: 44px !important;
+    height: 22px !important;
+    line-height: 22px !important;
+    padding: 0 4px !important;
+    font-size: 0.72rem !important;
+    vertical-align: middle !important;
+  }
+
+  .utility-quiz-btn {
+    padding: 4px 9px !important;
+    font-size: 0.73rem !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* 2. Sticky Reading Bar: flush opaque bar, no negative-32px overflow, full-width chips row */
+  .sticky-reading-bar {
+    margin: -14px -14px 12px -14px !important;
+    padding: 8px 12px !important;
+    width: calc(100% + 28px) !important;
+    max-width: calc(100% + 28px) !important;
+    top: -14px !important;
+    background: var(--bg-card) !important;
+    opacity: 1 !important;
+    box-sizing: border-box !important;
+  }
+
+  .sticky-reading-content {
+    flex-wrap: wrap !important;
+    gap: 6px !important;
+  }
+
+  .sticky-reading-title {
+    flex: 1 1 60% !important;
+    max-width: 68% !important;
+    min-width: 0 !important;
+  }
+
+  .sticky-title {
+    max-width: 100% !important;
+    font-size: 0.78rem !important;
+  }
+
+  .sticky-actions {
+    flex-shrink: 0 !important;
+  }
+
+  .sticky-jump-chips {
+    order: 3 !important;
+    flex: 1 0 100% !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    overflow-x: auto !important;
+    padding: 2px 0 !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  /* 3. Floating Back-to-Top: lift above 56px mobile-bottom-nav */
+  .btn-floating-back-to-top {
+    bottom: 70px !important;
+    right: 14px !important;
+    padding: 8px 14px !important;
+    font-size: 0.78rem !important;
+    z-index: 990 !important;
+  }
+
+  /* 4. Chapter Hero Card & Jump-to Pills: compact horizontal scroll strip */
+  .chapter-hero-card {
+    padding: 14px !important;
+  }
+
+  .toc-jump-bar {
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 6px !important;
+    scrollbar-width: none !important;
+  }
+
+  .toc-jump-bar::-webkit-scrollbar {
+    display: none !important;
+  }
+
+  .toc-label {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+  }
+
+  .toc-jump-pill {
+    flex-shrink: 0 !important;
+    white-space: nowrap !important;
+    max-width: 220px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+
+  /* 5. Quizzer Header & Favorite Button: clean mobile wrapping */
+  .quizzer-header-row {
+    gap: 6px !important;
+  }
+
+  #quizzerMetaBadge {
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+  }
+
+  /* 6. Mobile Sidebar Drawer: sit cleanly above mobile-bottom-nav & avoid double scrollbars */
+  .sidebar {
+    z-index: 1050 !important;
+  }
+
+  .sidebar-backdrop {
+    z-index: 1040 !important;
+  }
+
+  .sidebar .qside-papers-list,
+  .sidebar #quizzerPaperAccuracyList {
+    max-height: none !important;
+    overflow-y: visible !important;
+  }
 }
