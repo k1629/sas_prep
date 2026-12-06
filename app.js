@@ -2377,98 +2377,208 @@ function renderFilteredSourceSections() {
 
 
 
-function loadSummaryForChapter(chapter) {
-
-
-
-  const paper = SAS_CURRICULUM[currentPaperIndex];
-
-
-
-  const section = paper.sections[currentSectionIndex];
-
-
-
-  const effKey = `${section.id}_${chapter.id}`;
-
-
-
-
-
-
-
-  const cached = userStore.aiSummaries[effKey];
-
-
-
-  if (cached) {
-
-
-
-    summaryContentEl.innerHTML = `
-
-
-
-      <div class="alert-box success">
-
-
-
-        <strong>✨ AI Summary for ${chapter.title} (Cached):</strong>
-
-
-
-      </div>
-
-
-
-    ` + formatMarkdown(cached);
-
-
-
-  } else {
-
-
-
-    summaryContentEl.innerHTML = `
-
-
-
-      <div class="alert-box success">
-
-
-
-        <strong>⚡ High-Yield Key Points: ${chapter.title}</strong>
-
-
-
-        <p style="margin-top: 6px;">${chapter.summary}</p>
-
-
-
-      </div>
-
-
-
-      <p style="color: var(--text-muted); font-size: 0.88rem; margin-top: 12px;">
-
-
-
-        Click <strong>✨ Regenerate with Gemini AI</strong> above to generate an in-depth AI executive summary for this specific chapter.
-
-
-
-      </p>
-
-
-
-    `;
-
-
-
+function escapeSummaryHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
+function formatSummaryInlineMd(str) {
+  let s = escapeSummaryHtml(str);
+  s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  s = s.replace(/\*([^*]+)\*/g, "<em>$1</em>");
+  s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
+  return s;
+}
+
+function isRuleOrRegulationPoint(text) {
+  return /\b(rule|rules|regulation|regulations|reg\.|article|art\.|section|sec\.|para|paras|mso|gfr|ctr|dpc act|act\b|code|clause|schedule|as-\d+|ind\s*as|mandatory|prohibited|forbidden|shall\b|must\b|time\s*limit|within\s+\d+|weeks?|months?|years?|days?|₹|crore|lakh|%)\b/i.test(text);
+}
+
+function extractSummaryPointsFromSection(sectionBody) {
+  // Remove fenced code blocks (templates / ASCII diagrams)
+  const cleanedBody = String(sectionBody || "")
+    .replace(/```[\s\S]*?```/g, "\n")
+    .replace(/^---+$/gm, "\n");
+
+  const lines = cleanedBody.split(/\r?\n/);
+  const rawPoints = [];
+  let tableHeaders = [];
+
+  for (let i = 0; i < lines.length; i++) {
+    const raw = lines[i];
+    const trimmed = raw.trim();
+    if (!trimmed) {
+      tableHeaders = [];
+      continue;
+    }
+    // Skip ASCII box-drawing lines
+    if (/[┌┐└┘│─├┤┬┴┼▼▲]/.test(trimmed)) continue;
+
+    // Handle Markdown Table rows
+    if (trimmed.startsWith("|")) {
+      // Skip separator row like | :--- | :--- |
+      if (/^\|?[\s:-]+\|[\s|:-]*$/.test(trimmed)) continue;
+      const cells = trimmed
+        .replace(/^\|/, "")
+        .replace(/\|$/, "")
+        .split("|")
+        .map(c => c.trim())
+        .filter(Boolean);
+      if (cells.length >= 2) {
+        if (tableHeaders.length === 0 && i + 1 < lines.length && /^\|?[\s:-]+\|/.test(lines[i + 1].trim())) {
+          tableHeaders = cells;
+        } else {
+          // Format data row as a concise point
+          const first = cells[0].replace(/\*\*/g, "");
+          const rest = cells.slice(1).join(" — ");
+          if (first && rest) {
+            rawPoints.push({
+              text: `**${first}**: ${rest}`,
+              priority: isRuleOrRegulationPoint(trimmed) ? 3 : 2
+            });
+          }
+        }
+      }
+      continue;
+    }
+    tableHeaders = [];
+
+    // Skip ### / #### subheadings themselves, unless they carry inline rule citations? No, let their bullets/text speak, or capture subheading as prefix if needed.
+    if (/^#{3,6}\s+/.test(trimmed)) {
+      continue;
+    }
+
+    // Bullet or numbered list item
+    const listMatch = trimmed.match(/^(?:[-*•]|\d+\.)\s+(.+)$/);
+    if (listMatch) {
+      let item = listMatch[1].trim();
+      // Skip purely negative "Incorrect:" anti-examples to keep summary crisp
+      if (/^\*?Incorrect\b/i.test(item)) continue;
+      if (item.length > 12) {
+        rawPoints.push({
+          text: item,
+          priority: isRuleOrRegulationPoint(item) ? 4 : 2
+        });
+      }
+      continue;
+    }
+
+    // Blockquote rule/formula
+    if (trimmed.startsWith(">")) {
+      const quote = trimmed.replace(/^>+\s*/, "").trim();
+      if (quote.length > 15 && quote.length <= 260) {
+        rawPoints.push({
+          text: quote,
+          priority: isRuleOrRegulationPoint(quote) ? 3 : 1
+        });
+      }
+      continue;
+    }
+
+    // Regular narrative paragraph: extract high-value sentences (rules, regulations, facts, definitions)
+    const sentences = trimmed.match(/[^.!?]+[.!?]+/g) || [trimmed];
+    for (const s of sentences) {
+      const sent = s.trim();
+      if (sent.length < 24 || sent.length > 300) continue;
+      if (isRuleOrRegulationPoint(sent) || /\*\*[^*]+\*\*/.test(sent)) {
+        rawPoints.push({
+          text: sent,
+          priority: isRuleOrRegulationPoint(sent) ? 3 : 1
+        });
+      }
+    }
   }
 
+  // Deduplicate and sort by priority (preserving relative order within same priority)
+  const seen = new Set();
+  const unique = [];
+  rawPoints.forEach((pt, idx) => {
+    const norm = pt.text.toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 60);
+    if (!norm || seen.has(norm)) return;
+    seen.add(norm);
+    unique.push({ ...pt, idx });
+  });
 
+  // Keep up to 12 most important points per section, restoring original reading order
+  const selected = unique
+    .sort((a, b) => (b.priority - a.priority) || (a.idx - b.idx))
+    .slice(0, 12)
+    .sort((a, b) => a.idx - b.idx);
 
+  return selected;
+}
+
+function buildStructuredChapterSummaryHtml(chapter) {
+  const rawContent = String(chapter?.content || "");
+  const parts = rawContent.split(/^##\s+/m);
+  const introBlock = parts[0] || "";
+  const sections = [];
+
+  for (let i = 1; i < parts.length; i++) {
+    const chunk = parts[i];
+    const nlIdx = chunk.indexOf("\n");
+    const heading = (nlIdx === -1 ? chunk : chunk.slice(0, nlIdx)).trim();
+    const body = nlIdx === -1 ? "" : chunk.slice(nlIdx + 1);
+    const points = extractSummaryPointsFromSection(body);
+    if (heading && points.length > 0) {
+      sections.push({ heading, points });
+    }
+  }
+
+  let html = `
+    <div class="alert-box success">
+      <strong>📌 Chapter Overview: ${escapeSummaryHtml(chapter.title)}</strong>
+      ${chapter.summary ? `<p style="margin-top: 6px;">${escapeSummaryHtml(chapter.summary)}</p>` : ""}
+      ${chapter.sourceDoc ? `<p style="margin-top: 6px; font-size: 0.85rem; opacity: 0.9;"><strong>Codal &amp; Regulatory Authority:</strong> ${escapeSummaryHtml(chapter.sourceDoc)}</p>` : ""}
+    </div>
+  `;
+
+  if (sections.length === 0) {
+    const fallbackPoints = extractSummaryPointsFromSection(introBlock);
+    if (fallbackPoints.length > 0) {
+      html += `
+        <div class="summary-section-block">
+          <h3 class="summary-section-heading">Key Facts, Rules &amp; Regulations</h3>
+          <ul class="summary-bullet-list">
+            ${fallbackPoints.map(pt => `<li>${pt.priority >= 3 ? '<span class="summary-rule-tag">RULE / FACT</span>' : ''}${formatSummaryInlineMd(pt.text)}</li>`).join("")}
+          </ul>
+        </div>
+      `;
+    }
+    return html;
+  }
+
+  for (const sec of sections) {
+    html += `
+      <div class="summary-section-block">
+        <h3 class="summary-section-heading">${formatSummaryInlineMd(sec.heading)}</h3>
+        <ul class="summary-bullet-list">
+          ${sec.points.map(pt => `<li>${pt.priority >= 3 ? '<span class="summary-rule-tag">RULE / FACT</span>' : ''}${formatSummaryInlineMd(pt.text)}</li>`).join("")}
+        </ul>
+      </div>
+    `;
+  }
+
+  return html;
+}
+
+function loadSummaryForChapter(chapter) {
+  const paper = SAS_CURRICULUM[currentPaperIndex];
+  const section = paper.sections[currentSectionIndex];
+  const effKey = `${section.id}_${chapter.id}`;
+
+  const cached = userStore.aiSummaries[effKey];
+  if (cached) {
+    summaryContentEl.innerHTML = `
+      <div class="alert-box success">
+        <strong>✨ AI Summary for ${chapter.title} (Cached):</strong>
+      </div>
+    ` + formatMarkdown(cached);
+  } else {
+    summaryContentEl.innerHTML = buildStructuredChapterSummaryHtml(chapter);
+  }
 }
 
 
