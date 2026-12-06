@@ -275,20 +275,35 @@ export function initAuthAndSync(onAuthStateReady) {
   }
 
   onAuthStateChanged(auth, async (user) => {
-    await syncServerClock();
-
     if (user) {
       currentUser = user;
+      try {
+        localStorage.setItem("sas_auth_logged_in", "true");
+      } catch (e) {}
+
+      // Hydrate immediately from local cache if matching UID so home page opens without waiting on network
+      const localProfile = loadOrCreateLocalFallbackProfile();
+      if (localProfile && localProfile.uid === user.uid) {
+        userProfile = localProfile;
+      } else {
+        userProfile = createDefaultProfile(user.uid, user.email, user.displayName);
+      }
+      const initialStatus = calculateSubscriptionStatus(userProfile);
+      applyStatusGlobals(initialStatus);
+      if (onAuthStateReady) onAuthStateReady(userProfile, initialStatus);
+
+      // Refresh server clock & Firestore profile in background
+      await syncServerClock();
       try {
         const userRef = doc(db, "users", user.uid);
         const snap = await getDoc(userRef);
 
         if (snap.exists()) {
           userProfile = snap.data();
+          localStorage.setItem("sas_local_user_profile", JSON.stringify(userProfile));
           hydrateLocalFromProfile(userProfile);
         } else {
           // Preserve earlier guest trialStartDate only if valid and older, preventing trial reset
-          const localProfile = loadOrCreateLocalFallbackProfile();
           const newProfile = createDefaultProfile(user.uid, user.email, user.displayName);
           if (localProfile?.trialStartDate) {
             const localStartMs = new Date(localProfile.trialStartDate).getTime();
@@ -299,20 +314,19 @@ export function initAuthAndSync(onAuthStateReady) {
           }
           await setDoc(userRef, newProfile);
           userProfile = newProfile;
+          localStorage.setItem("sas_local_user_profile", JSON.stringify(userProfile));
         }
       } catch (err) {
         console.warn("Firestore read failed (likely Rules/Network/Placeholder keys). Falling back to local:", err);
-        const fallback = loadOrCreateLocalFallbackProfile();
-        fallback.uid = user.uid;
-        fallback.email = user.email || fallback.email;
-        fallback.displayName = user.displayName || fallback.displayName;
-        userProfile = fallback;
       }
 
       const status = calculateSubscriptionStatus(userProfile);
       applyStatusGlobals(status);
       if (onAuthStateReady) onAuthStateReady(userProfile, status);
     } else {
+      try {
+        localStorage.removeItem("sas_auth_logged_in");
+      } catch (e) {}
       const profile = loadOrCreateLocalFallbackProfile();
       currentUser = { uid: profile.uid, email: profile.email, displayName: profile.displayName };
       userProfile = profile;
@@ -403,6 +417,9 @@ export async function signInWithGoogle() {
   const provider = new GoogleAuthProvider();
   try {
     const result = await signInWithPopup(auth, provider);
+    if (result?.user) {
+      try { localStorage.setItem("sas_auth_logged_in", "true"); } catch (e) {}
+    }
     return result.user;
   } catch (err) {
     console.error("Google Sign-In failed:", err);
@@ -412,6 +429,7 @@ export async function signInWithGoogle() {
 }
 
 export async function signOutUser() {
+  try { localStorage.removeItem("sas_auth_logged_in"); } catch (e) {}
   if (!auth) return;
   try {
     await signOut(auth);
