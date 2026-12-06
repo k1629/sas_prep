@@ -450,7 +450,7 @@ function formatMarkdown(text) {
 
 
 
-    md = md.replace(/((?:<tr>.+?<\/tr>\s*)+)/g, '<table class="study-table" border="1" cellpadding="6" style="border-collapse: collapse; margin: 14px 0; width: 100%; border-color: var(--border);">$1</table>');
+    md = md.replace(/((?:<tr>.+?<\/tr>\s*)+)/g, '<div class="table-scroll-wrap"><table class="study-table" border="1" cellpadding="6" style="border-collapse: collapse; width: 100%; border-color: var(--border);">$1</table></div>');
 
 
 
@@ -2084,7 +2084,7 @@ async function fetchPaperSources(paperCode) {
   if (window.__SAS_SOURCE_CACHE[paperCode]) {
     return window.__SAS_SOURCE_CACHE[paperCode];
   }
-  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.7.3`);
+  const resp = await fetch(`./data/sources/${encodeURIComponent(paperCode)}.json?v=1.7.4`);
   if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
   const data = await resp.json();
   window.__SAS_SOURCE_CACHE[paperCode] = data;

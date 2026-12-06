@@ -13347,5 +13347,87 @@ h2[id^="sec_hd_"], h3[id^="sec_hd_"], h4[id^="sec_hd_"], #chapterSourceMaterial,
   background: var(--bg-main);
 }
 
+/* Mobile & Responsive Containment for Tables, Code & Diagrams */
+.main-content,
+.content-body,
+.tab-panel,
+.study-card,
+.formatted-study-content,
+.chapter-content-box {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.main-content,
+.content-body {
+  overflow-x: hidden;
+}
+
+.formatted-study-content {
+  overflow-wrap: break-word;
+  word-wrap: break-word;
+}
+
+.table-scroll-wrap {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  margin: 14px 0;
+  border-radius: 8px;
+}
+
+.table-scroll-wrap .study-table {
+  margin: 0 !important;
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.formatted-study-content pre {
+  max-width: 100%;
+  overflow-x: auto;
+  white-space: pre-wrap;
+  word-break: break-word;
+  box-sizing: border-box;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.formatted-study-content code {
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.formatted-study-content svg,
+.formatted-study-content img,
+.formatted-study-content canvas,
+.formatted-study-content iframe {
+  max-width: 100% !important;
+  height: auto !important;
+}
+
+@media (max-width: 768px) {
+  .study-card {
+    padding: 14px 12px;
+  }
+
+  .formatted-study-content .study-table {
+    width: 100%;
+    table-layout: auto;
+    font-size: 0.8rem;
+  }
+
+  .formatted-study-content .study-table th,
+  .formatted-study-content .study-table td {
+    padding: 6px 8px;
+    min-width: 88px;
+    overflow-wrap: break-word;
+    word-break: normal;
+    white-space: normal;
+  }
+}
+
+
 
 

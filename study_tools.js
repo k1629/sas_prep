@@ -473,16 +473,32 @@
     let touchStartY = 0;
     let touchEndX = 0;
     let touchEndY = 0;
+    let touchBlocked = false;
 
     const contentArea = document.querySelector(".content-body");
     if (!contentArea) return;
 
+    function isInsideScrollableOrInteractive(target) {
+      if (!target || typeof target.closest !== "function") return false;
+      if (target.closest("table, .table-scroll-wrap, .cs-table, pre, code, .mermaid, svg, canvas, input, textarea, select, button, a")) {
+        return true;
+      }
+      let el = target;
+      while (el && el !== contentArea) {
+        if (el.scrollWidth > el.clientWidth + 4) return true;
+        el = el.parentElement;
+      }
+      return false;
+    }
+
     contentArea.addEventListener("touchstart", (e) => {
       touchStartX = e.changedTouches[0].screenX;
       touchStartY = e.changedTouches[0].screenY;
+      touchBlocked = isInsideScrollableOrInteractive(e.target);
     }, { passive: true });
 
     contentArea.addEventListener("touchend", (e) => {
+      if (touchBlocked) return;
       touchEndX = e.changedTouches[0].screenX;
       touchEndY = e.changedTouches[0].screenY;
       handleSwipe();
@@ -492,8 +508,8 @@
       const diffX = touchEndX - touchStartX;
       const diffY = touchEndY - touchStartY;
 
-      // Ensure predominantly horizontal swipe of at least 70px
-      if (Math.abs(diffX) > Math.abs(diffY) * 1.5 && Math.abs(diffX) > 70) {
+      // Require deliberate horizontal swipe without vertical drift so reading/panning never jumps chapters
+      if (Math.abs(diffX) > 95 && Math.abs(diffX) > Math.abs(diffY) * 2.0 && Math.abs(diffY) < 45) {
         const activeTab = document.querySelector(".tab-panel.active");
         const activeTabId = activeTab ? activeTab.id : "";
 
