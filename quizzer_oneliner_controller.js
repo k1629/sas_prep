@@ -873,7 +873,23 @@
         percent,
         isPass
       });
-      localStorage.setItem("sas_exam_history", JSON.stringify(hist.slice(0, 20)));
+      const sliced = hist.slice(0, 20);
+      localStorage.setItem("sas_exam_history", JSON.stringify(sliced));
+
+      if (window.SasAuth && typeof window.SasAuth.syncProgressToCloud === "function") {
+        const totalAns = sliced.reduce((s, h) => s + (h.total || 0), 0);
+        const totalCor = sliced.reduce((s, h) => s + (h.correct || 0), 0);
+        const overallAcc = totalAns > 0 ? Math.round((totalCor / totalAns) * 100) : 0;
+        window.SasAuth.syncProgressToCloud({
+          quizStats: {
+            testsAttempted: sliced.length,
+            totalAnswered: totalAns,
+            correctAnswers: totalCor,
+            accuracy: overallAcc,
+            history: sliced,
+          },
+        });
+      }
     } catch(e) {}
 
     // Build Diagnostic Matrix HTML
@@ -1571,24 +1587,58 @@
       window.collapseMobileSidebar();
     }
 
+    // Lazy-load heavy data bundles on demand (saves ~11 MB on initial page load)
+    function ensureLazyScript(src) {
+      window.__sasLazyScripts = window.__sasLazyScripts || {};
+      if (window.__sasLazyScripts[src]) return window.__sasLazyScripts[src];
+      window.__sasLazyScripts[src] = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = src;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => {
+          delete window.__sasLazyScripts[src];
+          reject(new Error(`Failed to load ${src}`));
+        };
+        document.head.appendChild(s);
+      });
+      return window.__sasLazyScripts[src];
+    }
+
     // Initialize SAS Quizzer on demand
     if (tabId === "sas_quizzer") {
-      if (!quizzerState.initialized) {
+      if (!window.SAS_QUIZ_BANK) {
+        ensureLazyScript("quiz_bank.js?v=1.8.0").then(() => {
+          if (!quizzerState.initialized) initQuizzer();
+          else updateQuizzerSidebarStats();
+        }).catch((err) => console.error(err));
+      } else if (!quizzerState.initialized) {
         initQuizzer();
       }
     }
 
     // Initialize SAS One-Liners on demand
     if (tabId === "sas_oneliner") {
-      if (!oneLinerState.initialized) {
+      if (!window.SAS_ONELINERS_RAW) {
+        ensureLazyScript("oneliners_data.js?v=1.8.0").then(() => {
+          if (!oneLinerState.initialized) initOneLiners();
+        }).catch((err) => console.error(err));
+      } else if (!oneLinerState.initialized) {
         initOneLiners();
       }
     }
 
     // Render Favorites on demand
     if (tabId === "sas_favorites") {
-      buildQuizzerDatabase();
-      renderFavoritesPanel();
+      if (!window.SAS_QUIZ_BANK) {
+        ensureLazyScript("quiz_bank.js?v=1.8.0").then(() => {
+          buildQuizzerDatabase();
+          renderFavoritesPanel();
+        }).catch((err) => console.error(err));
+      } else {
+        buildQuizzerDatabase();
+        renderFavoritesPanel();
+      }
     }
   };
 
@@ -1606,6 +1656,11 @@
   function saveFavoritesStore() {
     try {
       localStorage.setItem("sas_favorite_questions", JSON.stringify(favoriteQuestionsMap));
+      if (window.SasAuth && typeof window.SasAuth.syncProgressToCloud === "function") {
+        window.SasAuth.syncProgressToCloud({
+          starredOneLiners: Object.values(favoriteQuestionsMap).slice(0, 1000),
+        });
+      }
     } catch (e) {}
     updateFavoritesBadges();
   }
