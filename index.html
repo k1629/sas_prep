@@ -48,7 +48,7 @@
 
 
 
-  <link rel="stylesheet" href="styles.css?v=1.7.4">
+  <link rel="stylesheet" href="styles.css?v=1.7.6">
 
   <!-- Firebase Web SDK (v10 compat CDN - zero build step required) -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -112,6 +112,38 @@
       </div>
     </div>
   </div>
+  <script>
+    (function() {
+      try {
+        var isCachedLogin = localStorage.getItem("sas_auth_logged_in") === "true";
+        if (!isCachedLogin) {
+          for (var i = 0; i < localStorage.length; i++) {
+            var k = localStorage.key(i);
+            if (k && k.indexOf("firebase:authUser:") === 0) {
+              isCachedLogin = true;
+              break;
+            }
+          }
+        }
+        if (!isCachedLogin) {
+          var rawProf = localStorage.getItem("sas_local_user_profile");
+          if (rawProf) {
+            var prof = JSON.parse(rawProf);
+            if (prof && prof.uid && String(prof.uid).indexOf("guest_") !== 0 && prof.email && prof.email !== "guest@sasprep.local") {
+              isCachedLogin = true;
+            }
+          }
+        }
+        if (isCachedLogin) {
+          var gateEl = document.getElementById("authGateOverlay");
+          if (gateEl) {
+            gateEl.classList.add("auth-gate-hidden");
+            gateEl.style.display = "none";
+          }
+        }
+      } catch (e) {}
+    })();
+  </script>
 
   <div class="app-container">
 
@@ -1506,7 +1538,7 @@
 
 
 
-  <script src="curriculum_data.js?v=1.7.4"></script>
+  <script src="curriculum_data.js?v=1.7.6"></script>
 
 
 
@@ -1515,8 +1547,8 @@
 
 
 
-  <script src="app.js?v=1.7.4"></script>
-  <script src="quizzer_oneliner_controller.js?v=1.7.4"></script>
+  <script src="app.js?v=1.7.6"></script>
+  <script src="quizzer_oneliner_controller.js?v=1.7.6"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
     if (typeof initApp === "function") {
@@ -1815,7 +1847,7 @@
   </div>
 
   <script type="module">
-    import * as SasAuth from './firebase_auth_sync.js?v=1.7.4';
+    import * as SasAuth from './firebase_auth_sync.js?v=1.7.6';
     window.SasAuth = SasAuth;
 
     // Connect UI callbacks
@@ -2096,6 +2128,7 @@
       const gate = document.getElementById("authGateOverlay");
       if (gate) {
         gate.classList.add("auth-gate-hidden");
+        if (gate.style.display === "none") return;
         setTimeout(() => gate.style.display = "none", 350);
       }
     }
@@ -2167,7 +2200,7 @@
     });
   </script>
 
-  <script src="study_tools.js?v=1.7.4"></script>
+  <script src="study_tools.js?v=1.7.6"></script>
 
 </body>
 
