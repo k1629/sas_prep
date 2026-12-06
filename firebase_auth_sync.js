@@ -207,6 +207,20 @@ function applyStatusGlobals(status) {
 export function createDefaultProfile(uid, email, displayName) {
   const nowIso = new Date(getTrustedNow()).toISOString();
   const safeName = String(displayName || "Audit Officer Candidate").slice(0, 120);
+  let localData = {};
+  try {
+    localData = JSON.parse(localStorage.getItem("sas_prep_user_data_v3") || "{}");
+  } catch (e) {}
+  let examHist = [];
+  try {
+    examHist = JSON.parse(localStorage.getItem("sas_exam_history") || "[]");
+  } catch (e) {}
+  let favKeys = [];
+  try {
+    const favMap = JSON.parse(localStorage.getItem("sas_favorite_questions") || "{}");
+    favKeys = Array.isArray(favMap) ? favMap : Object.values(favMap);
+  } catch (e) {}
+
   return {
     uid,
     email: email || "guest@sasprep.local",
@@ -219,14 +233,22 @@ export function createDefaultProfile(uid, email, displayName) {
       plan: "7_day_trial",
       isLifetime: false,
     },
-    progress: JSON.parse(localStorage.getItem("sas_user_store") || "{}"),
-    quizStats: {
-      totalAttempted: 0,
-      totalCorrect: 0,
-      history: JSON.parse(localStorage.getItem("sas_exam_history") || "[]"),
+    progress: {
+      topicStatuses: localData.status || {},
+      chapterStatuses: localData.chapterStatus || {},
+      checklist: localData.checklist || {},
     },
-    starredOneLiners: JSON.parse(localStorage.getItem("sas_favorite_oneliners") || "[]"),
-    customNotes: {},
+    quizStats: {
+      testsAttempted: examHist.length,
+      totalAnswered: examHist.reduce((s, h) => s + (h.total || 0), 0),
+      correctAnswers: examHist.reduce((s, h) => s + (h.correct || 0), 0),
+      history: examHist.slice(0, 20),
+    },
+    starredOneLiners: favKeys.slice(0, 1000),
+    customNotes: {
+      notes: localData.notes || {},
+      textEditions: localData.textEditions || {},
+    },
     lastActiveAt: nowIso,
   };
 }
@@ -365,14 +387,49 @@ export async function refreshSubscriptionFromCloud() {
 
 function hydrateLocalFromProfile(profile) {
   if (!profile) return;
-  if (profile.progress && Object.keys(profile.progress).length > 0) {
-    localStorage.setItem("sas_user_store", JSON.stringify(profile.progress));
+  try {
+    const existing = JSON.parse(localStorage.getItem("sas_prep_user_data_v3") || "{}");
+    const prog = profile.progress || {};
+    const notesObj = profile.customNotes || {};
+    const merged = {
+      status: { ...(existing.status || {}), ...(prog.topicStatuses || prog.status || {}) },
+      chapterStatus: { ...(existing.chapterStatus || {}), ...(prog.chapterStatuses || prog.chapterStatus || {}) },
+      checklist: { ...(existing.checklist || {}), ...(prog.checklist || {}) },
+      notes: { ...(existing.notes || {}), ...(notesObj.notes || {}) },
+      textEditions: { ...(existing.textEditions || {}), ...(notesObj.textEditions || {}) },
+      aiSummaries: existing.aiSummaries || {},
+      aiCrux: existing.aiCrux || {},
+    };
+    localStorage.setItem("sas_prep_user_data_v3", JSON.stringify(merged));
+  } catch (e) {}
+
+  if (Array.isArray(profile.starredOneLiners) && profile.starredOneLiners.length > 0) {
+    try {
+      const existingFavs = JSON.parse(localStorage.getItem("sas_favorite_questions") || "{}");
+      for (const item of profile.starredOneLiners) {
+        if (item && typeof item === "object" && item.q) {
+          const key = String(item.q).trim().toLowerCase().slice(0, 120);
+          if (!existingFavs[key]) existingFavs[key] = item;
+        }
+      }
+      localStorage.setItem("sas_favorite_questions", JSON.stringify(existingFavs));
+    } catch (e) {}
   }
-  if (profile.starredOneLiners && profile.starredOneLiners.length > 0) {
-    localStorage.setItem("sas_favorite_oneliners", JSON.stringify(profile.starredOneLiners));
-  }
-  if (profile.quizStats && profile.quizStats.history && profile.quizStats.history.length > 0) {
-    localStorage.setItem("sas_exam_history", JSON.stringify(profile.quizStats.history));
+
+  if (profile.quizStats && Array.isArray(profile.quizStats.history) && profile.quizStats.history.length > 0) {
+    try {
+      const localHist = JSON.parse(localStorage.getItem("sas_exam_history") || "[]");
+      const seen = new Set(localHist.map((h) => h.date));
+      const mergedHist = [...localHist];
+      for (const h of profile.quizStats.history) {
+        if (h && h.date && !seen.has(h.date)) {
+          mergedHist.push(h);
+          seen.add(h.date);
+        }
+      }
+      mergedHist.sort((a, b) => new Date(b.date) - new Date(a.date));
+      localStorage.setItem("sas_exam_history", JSON.stringify(mergedHist.slice(0, 20)));
+    } catch (e) {}
   }
 }
 
