@@ -1170,6 +1170,14 @@ body {
 
 
 
+  flex-wrap: wrap;
+
+
+
+  gap: 6px;
+
+
+
   justify-content: space-between;
 
 
@@ -10149,10 +10157,16 @@ mark.source-highlight {
 
   gap: 8px;
 
-  flex: 1;
+  flex: 1 1 320px;
 
   min-width: 0;
 
+}
+
+.utility-context-chip {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 
@@ -12538,6 +12552,8 @@ html, body {
   -ms-overflow-style: none;
 
   flex: 1;
+
+  min-width: 0;
 
 }
 
