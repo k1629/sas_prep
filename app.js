@@ -1797,6 +1797,7 @@ function loadCurrentChapter() {
   // Populate Outline Drawer & Sticky Jump Chips
   populateChapterOutline(headingMatches);
   populateStickyJumpChips(headingMatches);
+  populateListenFromSelect(headingMatches);
 
   wholeContentEl.innerHTML = `
     <div class="chapter-content-box" id="wholeContentTop">
@@ -1841,6 +1842,25 @@ function loadCurrentChapter() {
       </div>
     </div>
   `;
+
+  // Attach inline "Listen from here" buttons to headings in Whole Content
+  const studyBodyEl = wholeContentEl.querySelector(".formatted-study-content");
+  if (studyBodyEl) {
+    studyBodyEl.querySelectorAll("h2[id], h3[id], h4[id]").forEach((hd) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "heading-listen-btn";
+      btn.title = "Listen from this section";
+      btn.setAttribute("aria-label", "Listen from this section");
+      btn.setAttribute("data-no-speech", "true");
+      btn.textContent = "🔊";
+      btn.addEventListener("click", (ev) => {
+        ev.stopPropagation();
+        listenFromHeading(hd.id);
+      });
+      hd.appendChild(btn);
+    });
+  }
 
   // Content view is now unified and self-contained; no secondary PDF injection needed.
 
@@ -4989,7 +5009,101 @@ function splitTextIntoSpeechChunks(text, maxLen = 185) {
   return chunks;
 }
 
+function populateListenFromSelect(headingMatches) {
+  const sel = document.getElementById("listenFromSelect");
+  if (!sel) return;
+  sel.innerHTML = '<option value="">🔊 From Beginning</option>';
+  if (!Array.isArray(headingMatches) || headingMatches.length === 0) return;
+
+  headingMatches.forEach((h) => {
+    const opt = document.createElement("option");
+    opt.value = h.slug;
+    const prefix = h.level > 2 ? "  ↳ " : "";
+    const cleanTitle = (h.title || "").replace(/^[^\w\s]+/, "").trim();
+    opt.textContent = `${prefix}${cleanTitle.slice(0, 42)}${cleanTitle.length > 42 ? "…" : ""}`;
+    sel.appendChild(opt);
+  });
+}
+
+function highlightListenStartHeading(anchorId) {
+  const wholeEl = document.getElementById("wholeContent");
+  if (!wholeEl) return;
+  wholeEl.querySelectorAll(".listening-start-heading").forEach((el) => {
+    el.classList.remove("listening-start-heading");
+  });
+  if (!anchorId) return;
+  const target = document.getElementById(anchorId);
+  if (target && wholeEl.contains(target)) {
+    target.classList.add("listening-start-heading");
+  }
+}
+
+function onListenFromSelectChange(anchorId) {
+  highlightListenStartHeading(anchorId);
+  if (anchorId && typeof scrollToStudyAnchor === "function") {
+    scrollToStudyAnchor(anchorId);
+  }
+  if (isSpeaking) {
+    playWholeContentFromAnchor(anchorId || "");
+  }
+}
+
+function listenFromHeading(anchorId) {
+  const sel = document.getElementById("listenFromSelect");
+  if (sel) sel.value = anchorId || "";
+  highlightListenStartHeading(anchorId);
+  playWholeContentFromAnchor(anchorId || "");
+}
+
+function getElementTextFromAnchor(container, anchorId) {
+  if (!container) return "";
+  if (!anchorId) return container.innerText || container.textContent || "";
+  const anchorEl = document.getElementById(anchorId);
+  if (!anchorEl || !container.contains(anchorEl)) {
+    return container.innerText || container.textContent || "";
+  }
+  if (anchorEl.parentElement === container) {
+    const parts = [];
+    let node = anchorEl;
+    while (node) {
+      const txt = (node.innerText || node.textContent || "").trim();
+      if (txt) parts.push(txt);
+      node = node.nextElementSibling;
+    }
+    return parts.join(". ");
+  }
+  const range = document.createRange();
+  range.setStartBefore(anchorEl);
+  range.setEnd(container, container.childNodes.length);
+  return range.toString();
+}
+
+function playWholeContentFromAnchor(anchorId = "") {
+  const wholeEl = document.getElementById("wholeContent");
+  const paper = SAS_CURRICULUM[currentPaperIndex];
+  const chapter = paper?.sections[currentSectionIndex]?.chapters[currentChapterIndex];
+  const studyBody = wholeEl ? (wholeEl.querySelector(".formatted-study-content") || wholeEl) : null;
+
+  let textToRead = "";
+  if (studyBody && studyBody.innerText && studyBody.innerText.trim().length > 20) {
+    if (anchorId) {
+      textToRead = getElementTextFromAnchor(studyBody, anchorId);
+    } else {
+      textToRead = `${paper?.paperCode || ""}: ${chapter?.title || ""}. ` + getElementTextFromAnchor(studyBody, "");
+    }
+  } else if (chapter) {
+    textToRead = `${paper?.paperCode || ""}: ${chapter.title}. ${chapter.summary || ""}. ${chapter.content || ""}`;
+  }
+
+  playSpeechText(textToRead);
+}
+
 function readActiveText(containerId) {
+  if (containerId === "wholeContent") {
+    const sel = document.getElementById("listenFromSelect");
+    playWholeContentFromAnchor(sel ? sel.value : "");
+    return;
+  }
   const el = document.getElementById(containerId);
   if (!el) return;
   const rawText = el.innerText || el.textContent || "";
@@ -5052,14 +5166,9 @@ function playSpeech() {
     const inputEl = document.getElementById("textEditionInput");
     textToRead = inputEl ? inputEl.value : "";
   } else {
-    const wholeEl = document.getElementById("wholeContent");
-    const paper = SAS_CURRICULUM[currentPaperIndex];
-    const chapter = paper?.sections[currentSectionIndex]?.chapters[currentChapterIndex];
-    if (wholeEl && wholeEl.innerText && wholeEl.innerText.trim().length > 20) {
-      textToRead = `${paper.paperCode}: ${chapter?.title || ""}. ` + wholeEl.innerText;
-    } else if (chapter) {
-      textToRead = `${paper.paperCode}: ${chapter.title}. ${chapter.summary || ""}. ${chapter.content || ""}`;
-    }
+    const sel = document.getElementById("listenFromSelect");
+    playWholeContentFromAnchor(sel ? sel.value : "");
+    return;
   }
 
   playSpeechText(textToRead);
@@ -5285,6 +5394,45 @@ function stopSpeech() {
   updateAudioUI(false, false);
 }
 
+function onAudioSeekPreview(val) {
+  if (!speechChunks.length) return;
+  const idx = Math.max(0, Math.min(speechChunks.length - 1, parseInt(val, 10) || 0));
+  const floatStatus = document.getElementById("floatingAudioStatus");
+  if (floatStatus) {
+    floatStatus.textContent = `⏩ Jump to ${idx + 1}/${speechChunks.length}`;
+  }
+}
+
+function seekSpeechToChunk(val) {
+  if (!speechChunks.length) return;
+  const targetIdx = Math.max(0, Math.min(speechChunks.length - 1, parseInt(val, 10) || 0));
+  speechChunkIndex = targetIdx;
+
+  if (!("speechSynthesis" in window)) return;
+  const session = ++speechSessionId;
+  clearTimeout(speechStartTimer);
+  try {
+    window.speechSynthesis.cancel();
+  } catch (e) {}
+
+  if (isPaused) {
+    updateAudioUI(true, true);
+    return;
+  }
+
+  isSpeaking = true;
+  isPaused = false;
+  updateAudioUI(true, false);
+  speechStartTimer = setTimeout(() => {
+    if (session === speechSessionId) speakNextChunk(session, false);
+  }, 60);
+}
+
+function skipSpeechChunk(delta) {
+  if (!speechChunks.length) return;
+  seekSpeechToChunk(speechChunkIndex + delta);
+}
+
 function updateAudioUI(isPlaying, isPausedState = false) {
   const pill = document.getElementById("audioPlayerPill");
   const playLabel = document.getElementById("playAudioLabel");
@@ -5293,10 +5441,23 @@ function updateAudioUI(isPlaying, isPausedState = false) {
   const floatBar = document.getElementById("floatingAudioBar");
   const floatStatus = document.getElementById("floatingAudioStatus");
   const btnFloatPause = document.getElementById("btnFloatPauseResume");
+  const seekSlider = document.getElementById("audioSeekSlider");
 
   const progressText = speechChunks.length > 1
     ? ` (${Math.min(speechChunkIndex + 1, speechChunks.length)}/${speechChunks.length})`
     : "";
+
+  if (seekSlider) {
+    if (speechChunks.length > 1) {
+      seekSlider.style.display = "inline-block";
+      seekSlider.max = String(speechChunks.length - 1);
+      if (document.activeElement !== seekSlider) {
+        seekSlider.value = String(Math.min(speechChunkIndex, speechChunks.length - 1));
+      }
+    } else {
+      seekSlider.style.display = "none";
+    }
+  }
 
   if (isPlaying && !isPausedState) {
     if (pill) pill.classList.add("playing");
