@@ -48,12 +48,7 @@
 
 
 
-  <link rel="stylesheet" href="styles.css?v=1.7.6">
-
-  <!-- Firebase Web SDK (v10 compat CDN - zero build step required) -->
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
-  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+  <link rel="stylesheet" href="styles.css?v=1.7.7">
 
   <!-- Razorpay Standard Checkout SDK -->
   <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
@@ -102,13 +97,16 @@
           </svg>
           Continue with Google
         </button>
-        <button id="btnGateGuest" class="btn-gate-guest" onclick="handleGateGuestEntry()">
-          Continue as Guest (Free Preview) →
-        </button>
       </div>
 
-      <div class="auth-gate-footer">
+      <div class="auth-gate-footer" style="display:flex; flex-direction:column; gap:6px; align-items:center;">
         <span>Cloud Synced Progress across Mobile &amp; PC</span>
+        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; font-size:0.72rem;">
+          <a href="#privacy" onclick="event.preventDefault(); openLegalModal('privacy')" style="color:var(--text-muted); text-decoration:underline;">Privacy Policy</a>
+          <a href="#terms" onclick="event.preventDefault(); openLegalModal('terms')" style="color:var(--text-muted); text-decoration:underline;">Terms &amp; Conditions</a>
+          <a href="#refund" onclick="event.preventDefault(); openLegalModal('refund')" style="color:var(--text-muted); text-decoration:underline;">Refund Policy</a>
+          <a href="#contact" onclick="event.preventDefault(); openLegalModal('contact')" style="color:var(--text-muted); text-decoration:underline;">Contact</a>
+        </div>
       </div>
     </div>
   </div>
@@ -187,7 +185,6 @@
           <button id="sideBtn_edition" class="side-nav-btn" onclick="switchTab('edition')">✍️ Text Edition</button>
           <button id="sideBtn_coverage" class="side-nav-btn" onclick="switchTab('coverage')">🎯 What to Cover</button>
           <button id="sideBtn_tutor" class="side-nav-btn" onclick="switchTab('tutor')">🤖 AI Tutor &amp; Doubts</button>
-          <button id="sideBtn_files" class="side-nav-btn" onclick="switchTab('files')">📂 Workspace Files</button>
         </div>
 
         <!-- SAS Quizzer Sub-Buttons (shown when SAS Quizzer is active) -->
@@ -528,52 +525,10 @@
 
 
               <div class="card-actions">
-
-
-
-                <button class="btn-ai-pill" onclick="generateAISummary(true)">
-
-
-
-                  ✨ Regenerate with Gemini AI
-
-
-
-                </button>
-
-
-
                 <button class="btn-small" onclick="readActiveText('summaryContent')">🔊 Read Aloud</button>
-
-
-
                 <button class="btn-small" onclick="copyText('summaryContent')">📋 Copy</button>
-
-
-
               </div>
-
-
-
             </div>
-
-
-
-            <div id="summaryLoading" class="ai-loading-box" style="display: none;">
-
-
-
-              <div class="shimmer-pulse"></div>
-
-
-
-              <span>✨ Gemini AI is synthesizing high-yield Civil Accounts summary...</span>
-
-
-
-            </div>
-
-
 
             <div id="summaryContent" class="formatted-study-content"></div>
 
@@ -1243,54 +1198,8 @@
 
 
 
-        <!-- Tab 8: Workspace Files Reference -->
-
-
-
-        
         <!-- Tab: Formulas & Codal Forms Hub -->
         <div id="panel_cheatsheet" class="tab-panel"></div>
-        <div id="panel_files" class="tab-panel">
-
-
-
-          <div class="study-card">
-
-
-
-            <div class="card-toolbar">
-
-
-
-              <div>
-
-
-
-                <h3>📂 Workspace Document & PDF References</h3>
-
-
-
-                <p class="sub-muted">Official reference files and government manuals located in your SAS Exam directory.</p>
-
-
-
-              </div>
-
-
-
-            </div>
-
-
-
-            <ul id="filesRefList" class="files-ref-list"></ul>
-
-
-
-          </div>
-
-
-
-        </div>
 
 
 
@@ -1538,17 +1447,10 @@
 
 
 
-  <script src="curriculum_data.js?v=1.7.6"></script>
+  <script src="curriculum_data.js?v=1.8.0"></script>
 
-
-
-  <script src="quiz_bank.js"></script>
-  <script src="oneliners_data.js"></script>
-
-
-
-  <script src="app.js?v=1.7.6"></script>
-  <script src="quizzer_oneliner_controller.js?v=1.7.6"></script>
+  <script src="app.js?v=1.8.0"></script>
+  <script src="quizzer_oneliner_controller.js?v=1.8.0"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
     if (typeof initApp === "function") {
@@ -1843,11 +1745,40 @@
           🔄 Refresh Access Status
         </button>
       </div>
+      <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:12px; margin-top:10px; font-size:0.72rem; color:var(--text-muted);">
+        <a href="#privacy" onclick="event.preventDefault(); openLegalModal('privacy')" style="color:var(--text-muted); text-decoration:underline;">Privacy Policy</a>
+        <span>•</span>
+        <a href="#terms" onclick="event.preventDefault(); openLegalModal('terms')" style="color:var(--text-muted); text-decoration:underline;">Terms &amp; Conditions</a>
+        <span>•</span>
+        <a href="#refund" onclick="event.preventDefault(); openLegalModal('refund')" style="color:var(--text-muted); text-decoration:underline;">Refund &amp; Cancellation Policy</a>
+        <span>•</span>
+        <a href="#contact" onclick="event.preventDefault(); openLegalModal('contact')" style="color:var(--text-muted); text-decoration:underline;">Contact Us</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Legal & Razorpay Compliance Modal -->
+  <div id="legalPolicyModal" class="search-modal-backdrop" style="display: none; z-index: 99999;" onclick="if(event.target === this) closeLegalModal()">
+    <div class="profile-modal-card" style="max-width: 640px; max-height: 85vh; display:flex; flex-direction:column;">
+      <div class="profile-modal-header">
+        <div>
+          <h3 id="legalModalTitle" style="margin:0;">Policies &amp; Terms</h3>
+          <span style="font-size:0.75rem; color:var(--text-muted);">SAS Exam Master Hub (sas-exam-prep)</span>
+        </div>
+        <button class="btn-sidebar-close" onclick="closeLegalModal()">✕</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:6px; padding:10px 18px; border-bottom:1px solid var(--border); background:var(--bg-card-subtle);">
+        <button class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="openLegalModal('privacy')">Privacy Policy</button>
+        <button class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
+        <button class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="openLegalModal('refund')">Refund &amp; Cancellation</button>
+        <button class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="openLegalModal('contact')">Contact Us</button>
+      </div>
+      <div id="legalModalBody" style="padding:18px; overflow-y:auto; font-size:0.86rem; line-height:1.6; color:var(--text-main);"></div>
     </div>
   </div>
 
   <script type="module">
-    import * as SasAuth from './firebase_auth_sync.js?v=1.7.6';
+    import * as SasAuth from './firebase_auth_sync.js?v=1.8.0';
     window.SasAuth = SasAuth;
 
     // Connect UI callbacks
@@ -1871,6 +1802,49 @@
 
     window.closePaywallModal = function() {
       const modal = document.getElementById('paywallModal');
+      if (modal) modal.style.display = 'none';
+    };
+
+    const LEGAL_DOCS = {
+      privacy: {
+        title: "Privacy Policy",
+        html: `<p><strong>Effective Date:</strong> December 2026</p>
+          <p><strong>1. Data We Collect:</strong> When you sign in with Google via Firebase Authentication, we store your name, email address, user ID, study progress, quiz statistics, and subscription status in Google Cloud Firestore solely to sync your preparation across devices.</p>
+          <p><strong>2. Payment Data:</strong> Payments are processed securely by <strong>Razorpay</strong>. We do not store card numbers, UPI PINs, or bank credentials on our servers; we only record Razorpay order/payment IDs for subscription verification.</p>
+          <p><strong>3. Data Sharing:</strong> We never sell or rent your personal data to third parties.</p>`
+      },
+      terms: {
+        title: "Terms & Conditions",
+        html: `<p><strong>1. Service Scope:</strong> SAS Exam Master Hub provides digital study notes, MCQs, chapter-wise mocks, and codal one-liners for IA&amp;AD SAS (Civil Accounts) exam preparation.</p>
+          <p><strong>2. Account &amp; Access Tiers:</strong> New accounts receive a 7-day full-access trial. Continued access requires a valid <strong>1-Year Pro (₹699 / 365 days)</strong> or <strong>Lifetime Pro (₹1,599)</strong> subscription tied to a single Google account.</p>
+          <p><strong>3. Fair Use:</strong> Sharing credentials, scraping bulk data, or attempting to bypass access controls may result in account suspension.</p>`
+      },
+      refund: {
+        title: "Refund & Cancellation Policy",
+        html: `<p><strong>1. Instant Digital Delivery:</strong> Because Pro access to the complete digital study bank and mock tests unlocks immediately upon payment confirmation, subscriptions are generally non-refundable once activated.</p>
+          <p><strong>2. Duplicate / Failed Debits:</strong> If an amount is debited from your bank/UPI account due to a network failure and access is not unlocked within 15 minutes, click <em>Refresh Access Status</em> or email support with your Razorpay Payment ID. Verified duplicate or failed-capture charges are refunded in full to the original payment method within 5–7 business days.</p>
+          <p><strong>3. Cancellations:</strong> Both 1-Year and Lifetime plans are one-time payments with no recurring auto-debit.</p>`
+      },
+      contact: {
+        title: "Contact & Support",
+        html: `<p><strong>Platform:</strong> SAS Exam Master Hub (Civil Accounts Prep)</p>
+          <p><strong>Website:</strong> <a href="https://k1629.github.io/sas_prep/" target="_blank" rel="noopener">https://k1629.github.io/sas_prep/</a></p>
+          <p><strong>Support &amp; Billing Queries:</strong> Reach out via GitHub Issues on <a href="https://github.com/k1629/sas_prep/issues" target="_blank" rel="noopener">k1629/sas_prep</a> with your registered Google email and Razorpay Order/Payment ID for priority resolution within 24–48 hours.</p>`
+      }
+    };
+
+    window.openLegalModal = function(section = 'privacy') {
+      const modal = document.getElementById('legalPolicyModal');
+      const titleEl = document.getElementById('legalModalTitle');
+      const bodyEl = document.getElementById('legalModalBody');
+      const doc = LEGAL_DOCS[section] || LEGAL_DOCS.privacy;
+      if (titleEl) titleEl.textContent = doc.title;
+      if (bodyEl) bodyEl.innerHTML = doc.html;
+      if (modal) modal.style.display = 'flex';
+    };
+
+    window.closeLegalModal = function() {
+      const modal = document.getElementById('legalPolicyModal');
       if (modal) modal.style.display = 'none';
     };
 
@@ -2054,15 +2028,30 @@
 
       if (readinessEl && window.userStore && window.userStore.status) {
         const completed = Object.values(window.userStore.status).filter(s => s === 'completed').length;
-        const total = 25;
+        let total = 0;
+        if (typeof SAS_CURRICULUM !== 'undefined' && Array.isArray(SAS_CURRICULUM)) {
+          SAS_CURRICULUM.forEach(p => { total += (p.sections || []).length; });
+        }
+        if (total <= 0) total = 156;
         readinessEl.textContent = Math.round((completed / total) * 100) + '%';
       }
       if (starredEl) {
-        const favs = localStorage.getItem('sas_favorite_oneliners');
-        starredEl.textContent = favs ? JSON.parse(favs).length : 0;
+        try {
+          const favs = JSON.parse(localStorage.getItem('sas_favorite_questions') || '{}');
+          starredEl.textContent = Array.isArray(favs) ? favs.length : Object.keys(favs).length;
+        } catch (e) {
+          starredEl.textContent = 0;
+        }
       }
-      if (accuracyEl && window.quizzerHistory) {
-        accuracyEl.textContent = window.quizzerHistory.accuracy ? window.quizzerHistory.accuracy + '%' : 'N/A';
+      if (accuracyEl) {
+        try {
+          const hist = JSON.parse(localStorage.getItem('sas_exam_history') || '[]');
+          const totalQ = hist.reduce((s, h) => s + (h.total || 0), 0);
+          const totalCor = hist.reduce((s, h) => s + (h.correct || 0), 0);
+          accuracyEl.textContent = totalQ > 0 ? Math.round((totalCor / totalQ) * 100) + '%' : 'N/A';
+        } catch (e) {
+          accuracyEl.textContent = 'N/A';
+        }
       }
 
       const status = SasAuth.calculateSubscriptionStatus(p);
@@ -2180,6 +2169,9 @@
 
     // Initialize on page load
     SasAuth.initAuthAndSync((profile, status) => {
+      if (typeof window.loadUserProgress === "function") window.loadUserProgress();
+      if (typeof window.updateProgressUI === "function") window.updateProgressUI();
+      if (typeof window.renderPapersNav === "function") window.renderPapersNav();
       renderProfileModalData();
       renderPaywallModalData();
       if (typeof window.updateQuizzerSidebarStats === "function") {
@@ -2200,7 +2192,7 @@
     });
   </script>
 
-  <script src="study_tools.js?v=1.7.6"></script>
+  <script src="study_tools.js?v=1.7.7"></script>
 
 </body>
 
