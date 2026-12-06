@@ -527,30 +527,20 @@
   };
 
   function initAudioContinuousListener() {
-    // Intercept when speech utterance ends to auto-advance if continuous audio is on
-    const checkSpeechOnEnd = () => {
-      if (window.speechUtterance) {
-        const originalOnEnd = window.speechUtterance.onend;
-        window.speechUtterance.onend = (e) => {
-          if (typeof originalOnEnd === "function") originalOnEnd(e);
-
-          if (window.SAS_STUDY_TOOLS.continuousAudio) {
-            console.log("[SAS Audio] Chapter finished. Continuous Podcast mode advancing to next chapter...");
+    // Advance cleanly when all speech chunks for the chapter finish
+    window.onSasSpeechFinished = () => {
+      if (window.SAS_STUDY_TOOLS.continuousAudio) {
+        console.log("[SAS Audio] Chapter finished. Continuous Podcast mode advancing to next chapter...");
+        setTimeout(() => {
+          if (typeof navigateChapter === "function") {
+            navigateChapter(1);
             setTimeout(() => {
-              if (typeof navigateChapter === "function") {
-                navigateChapter(1);
-                setTimeout(() => {
-                  if (typeof playSpeech === "function") playSpeech();
-                }, 800);
-              }
-            }, 1200);
+              if (typeof playSpeech === "function") playSpeech();
+            }, 800);
           }
-        };
+        }, 1200);
       }
     };
-
-    // Periodically re-bind if speechUtterance gets recreated
-    setInterval(checkSpeechOnEnd, 2000);
   }
 
   // -------------------------------------------------------------

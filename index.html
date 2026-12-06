@@ -48,7 +48,7 @@
 
 
 
-  <link rel="stylesheet" href="styles.css?v=1.1.4">
+  <link rel="stylesheet" href="styles.css?v=1.7.3">
 
   <!-- Firebase Web SDK (v10 compat CDN - zero build step required) -->
   <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
@@ -333,21 +333,39 @@
             <button class="timer-mini-btn" onclick="adjustStudyFontSize(1)" title="Larger Font">A+</button>
           </div>
 
+          <div class="audio-player-pill" id="audioPlayerPill" title="Listen / Read Aloud">
+            <button id="btnPlayAudio" class="timer-mini-btn audio-play-btn" onclick="playSpeech()" title="Listen or Resume">🔊 <span id="playAudioLabel">Listen</span></button>
+            <button id="btnPauseAudio" class="timer-mini-btn" onclick="pauseSpeech()" title="Pause" style="display:none;">⏸</button>
+            <button id="btnStopAudio" class="timer-mini-btn" onclick="stopSpeech()" title="Stop" style="display:none;">⏹</button>
+            <select id="speedSelect" class="audio-mini-select" onchange="onSpeechRateChange(this.value)" title="Playback Speed">
+              <option value="0.85">0.85x</option>
+              <option value="1" selected>1x</option>
+              <option value="1.25">1.25x</option>
+              <option value="1.5">1.5x</option>
+              <option value="1.75">1.75x</option>
+            </select>
+          </div>
+
           <button class="btn-small utility-quiz-btn" onclick="launchChapterQuizFromBar()" title="Take MCQ Quiz for this Chapter">🎯 Quiz Chapter</button>
           <button class="btn-small" onclick="toggleTheme()" title="Toggle Light/Dark Theme">🌓</button>
         </div>
       </header>
+
+      <!-- Floating Audio Now-Playing Bar (visible during playback, especially on mobile) -->
+      <div id="floatingAudioBar" class="floating-audio-bar" style="display:none;" aria-live="polite">
+        <span id="floatingAudioStatus" class="floating-audio-status">🔊 Listening...</span>
+        <div class="floating-audio-actions">
+          <button id="btnFloatPauseResume" class="timer-mini-btn" onclick="togglePlayPauseSpeech()" title="Pause / Resume">⏸</button>
+          <button class="timer-mini-btn" onclick="stopSpeech()" title="Stop">⏹ Stop</button>
+          <select id="voiceSelect" class="audio-mini-select floating-voice-select" onchange="onSpeechVoiceChange()" title="Voice"></select>
+        </div>
+      </div>
 
       <!-- Hidden compatibility elements for legacy references -->
       <div style="display:none;">
         <span id="weightagePill"></span>
         <button id="btnPrevChapterTop" onclick="navigateChapter(-1)"></button>
         <button id="btnNextChapterTop" onclick="navigateChapter(1)"></button>
-        <button id="btnPlayAudio" onclick="playSpeech()"></button>
-        <button id="btnPauseAudio"></button>
-        <button id="btnStopAudio"></button>
-        <span id="playAudioLabel"></span>
-        <select id="speechRateSelect"><option value="1">1x</option></select>
       </div>
 
       <!-- Content Scrollable Body -->
@@ -1491,7 +1509,7 @@
 
 
 
-  <script src="curriculum_data.js?v=1.1.4"></script>
+  <script src="curriculum_data.js?v=1.7.3"></script>
 
 
 
@@ -1500,8 +1518,8 @@
 
 
 
-  <script src="app.js?v=1.1.4"></script>
-  <script src="quizzer_oneliner_controller.js?v=1.1.4"></script>
+  <script src="app.js?v=1.7.3"></script>
+  <script src="quizzer_oneliner_controller.js?v=1.7.3"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
     if (typeof initApp === "function") {
@@ -1800,7 +1818,7 @@
   </div>
 
   <script type="module">
-    import * as SasAuth from './firebase_auth_sync.js?v=1.1.5';
+    import * as SasAuth from './firebase_auth_sync.js?v=1.7.3';
     window.SasAuth = SasAuth;
 
     // Connect UI callbacks
@@ -2152,7 +2170,7 @@
     });
   </script>
 
-  <script src="study_tools.js"></script>
+  <script src="study_tools.js?v=1.7.3"></script>
 
 </body>
 
