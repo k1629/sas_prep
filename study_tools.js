@@ -161,7 +161,7 @@
     }, 180);
   };
 
-  function executeGlobalSearch(query) {
+  async function executeGlobalSearch(query) {
     const list = document.getElementById("searchResultsList");
     if (!list) return;
 
@@ -276,6 +276,38 @@
           });
         }
       }
+    }
+
+    // 3.5 Semantic Concept Search (via SAS_SEMANTIC_RAG)
+    if ((filter === "all" || filter === "chapter") && window.SAS_SEMANTIC_RAG && window.SAS_SEMANTIC_RAG.isReady()) {
+      try {
+        const semHits = await window.SAS_SEMANTIC_RAG.search(query, { topK: 5, minScore: 0.28 });
+        const seenKeys = new Set(results.filter(r => r.type === "chapter").map(r => r.title));
+        for (const hit of semHits) {
+          const ch = hit.chunk;
+          const displayTitle = `${ch.ct} › ${ch.st}`;
+          if (seenKeys.has(ch.ct) && hit.score < 0.45) continue;
+          results.push({
+            type: "chapter",
+            badge: `${ch.pc} • SEMANTIC`,
+            title: displayTitle,
+            subtitle: `Concept Match (${Math.round(hit.score * 100)}%)`,
+            snippet: ch.sn || "",
+            action: () => {
+              closeSearchModal();
+              if (typeof selectChapter === "function") {
+                selectChapter(ch.p, ch.s, ch.c);
+              }
+              if (typeof switchTab === "function") {
+                switchTab("content");
+              }
+              if (ch.sl && typeof scrollToStudyAnchor === "function") {
+                setTimeout(() => scrollToStudyAnchor(ch.sl), 120);
+              }
+            }
+          });
+        }
+      } catch (e) {}
     }
 
     // Render results
