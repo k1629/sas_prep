@@ -1671,11 +1671,14 @@ function loadCurrentChapter() {
   let hdIdx = 0;
   formattedNotes = formattedNotes.replace(/<(h[2-4])>/g, (m, tag) => `<${tag} id="sec_hd_${hdIdx++}">`);
 
-  // Update Sticky Bar Metadata
+  // Update Sticky Bar Metadata (avoid duplicate '1. 1.' prefix)
   const stickyTagEl = document.getElementById("stickyChapterTag");
   const stickyTitleEl = document.getElementById("stickyChapterTitle");
   if (stickyTagEl) stickyTagEl.textContent = paper.paperCode;
-  if (stickyTitleEl) stickyTitleEl.textContent = `${currentChapterIndex + 1}. ${currentChapter.title}`;
+  if (stickyTitleEl) {
+    const hasNumPrefix = /^\d+\.\s/.test(currentChapter.title || "");
+    stickyTitleEl.textContent = hasNumPrefix ? currentChapter.title : `${currentChapterIndex + 1}. ${currentChapter.title}`;
+  }
 
   // Populate Outline Drawer & Sticky Jump Chips
   populateChapterOutline(headingMatches);
@@ -1817,13 +1820,23 @@ function renderLoadedManualChapter(topicChapter, manualMeta, payload) {
   const tocBar = document.getElementById("chapterTocJumpBar");
   if (tocBar) {
     if (headingMatches.length > 0) {
-      const topH = headingMatches.filter(h => h.level === 2);
-      const pills = (topH.length > 0 ? topH : headingMatches).slice(0, 12);
+      const h3List = headingMatches.filter(h => h.level === 3);
+      const h2List = headingMatches.filter(h => h.level === 2);
+      const sourceList = h3List.length >= 2 ? h3List : (h2List.length > 0 ? h2List : headingMatches);
+      const seenLabels = new Set();
+      const pills = [];
+      for (const h of sourceList) {
+        const t = h.title.replace(/^[^\w\s]+/, "").trim();
+        const key = t.toLowerCase();
+        if (!t || seenLabels.has(key)) continue;
+        seenLabels.add(key);
+        pills.push({ slug: h.slug, t });
+        if (pills.length >= 40) break;
+      }
       tocBar.style.display = "";
-      tocBar.innerHTML = `<span class="toc-label">🧭 Sections:</span>` + pills.map(h => {
-        const t = h.title.replace(/^[^\w\s]+/, '').trim();
-        const label = t.length > 26 ? t.slice(0, 26) + "…" : t;
-        return `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')" title="${t.replace(/"/g, '&quot;')}">${label}</button>`;
+      tocBar.innerHTML = `<span class="toc-label">🧭 Sections:</span>` + pills.map(p => {
+        const label = p.t.length > 28 ? p.t.slice(0, 28) + "…" : p.t;
+        return `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${p.slug}')" title="${p.t.replace(/"/g, '&quot;')}">${label}</button>`;
       }).join("");
     } else {
       tocBar.style.display = "none";
@@ -1867,9 +1880,20 @@ async function loadSelectedManualChapter(topicChapter, idx) {
   }
 
   try {
-    const res = await fetch(meta.file);
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const data = await res.json();
+    let data = null;
+    let lastErr = null;
+    for (let attempt = 0; attempt < 3; attempt++) {
+      try {
+        const res = await fetch(meta.file);
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        data = await res.json();
+        break;
+      } catch (e) {
+        lastErr = e;
+        if (attempt < 2) await new Promise(r => setTimeout(r, 350 * (attempt + 1)));
+      }
+    }
+    if (!data) throw lastErr || new Error("Fetch failed");
     window.__SAS_CHAPTER_CACHE[meta.file] = data;
     // Ensure user is still on the same topic & selected index
     const paper = SAS_CURRICULUM[currentPaperIndex];
@@ -1880,10 +1904,17 @@ async function loadSelectedManualChapter(topicChapter, idx) {
     }
   } catch (err) {
     if (studyBodyEl) {
-      studyBodyEl.innerHTML = `<div class="alert-box warning">⚠️ Unable to load <strong>${escapeHtmlSource(meta.label)}</strong> (${escapeHtmlSource(err.message)}).</div>`;
+      studyBodyEl.innerHTML = `<div class="alert-box warning">⚠️ Unable to load <strong>${escapeHtmlSource(meta.label)}</strong> (${escapeHtmlSource(err.message)}). <button class="manual-chapter-nav-btn" style="margin-left:8px;" onclick="onSelectManualChapter('${idx}')">🔄 Retry</button></div>`;
     }
   }
 }
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 850) {
+    document.getElementById("sidebarBackdrop")?.classList.remove("active");
+    document.getElementById("sidebar")?.classList.remove("open");
+  }
+});
 
 window.onSelectManualChapter = function(val) {
   const idx = parseInt(val, 10) || 0;

@@ -2785,52 +2785,52 @@ window.SAS_CURRICULUM = [
             "manualChapters": [
               {
                 "id": "ch1",
-                "label": "Ch.-1 - INTRODUCTION",
+                "label": "Ch. 1 - Introduction",
                 "file": "data/chapters/pc4_s2_c2_ch1.json"
               },
               {
                 "id": "ch2",
-                "label": "Ch.-2 - GENERAL SYSTEM OF FINANCIAL MANAGEMENT",
+                "label": "Ch. 2 - General System of Financial Management",
                 "file": "data/chapters/pc4_s2_c2_ch2.json"
               },
               {
                 "id": "ch3",
-                "label": "Ch.-3 - BUDGET FORMULATION AND IMPLEMENTATION",
+                "label": "Ch. 3 - Budget Formulation and Implementation",
                 "file": "data/chapters/pc4_s2_c2_ch3.json"
               },
               {
                 "id": "ch4",
-                "label": "Ch.-4 - GOVERNMENT ACCOUNTS",
+                "label": "Ch. 4 - Government Accounts",
                 "file": "data/chapters/pc4_s2_c2_ch4.json"
               },
               {
                 "id": "ch5",
-                "label": "Ch.-5 WORKS",
+                "label": "Ch. 5 - Works",
                 "file": "data/chapters/pc4_s2_c2_ch5.json"
               },
               {
                 "id": "ch7",
-                "label": "Ch.7 - INVENTORY MANAGEMENT",
+                "label": "Ch. 7 - Inventory Management",
                 "file": "data/chapters/pc4_s2_c2_ch7.json"
               },
               {
                 "id": "ch9",
-                "label": "Ch.-9 - GRANTS-IN-AID AND LOANS",
+                "label": "Ch. 9 - Grants-in-aid and Loans",
                 "file": "data/chapters/pc4_s2_c2_ch9.json"
               },
               {
                 "id": "ch10",
-                "label": "Ch.-10 - BUDGETING AND ACCOUNTING OF",
+                "label": "Ch. 10 - Budgeting & Accounting of Externally Aided Projects",
                 "file": "data/chapters/pc4_s2_c2_ch10.json"
               },
               {
                 "id": "ch11",
-                "label": "Ch.-11 - GOVERNMENT GUARANTEES",
+                "label": "Ch. 11 - Government Guarantees",
                 "file": "data/chapters/pc4_s2_c2_ch11.json"
               },
               {
                 "id": "ch12",
-                "label": "Ch.-12 - MISCELLANEOUS SUBJECTS",
+                "label": "Ch. 12 - Miscellaneous Subjects",
                 "file": "data/chapters/pc4_s2_c2_ch12.json"
               }
             ]

@@ -13560,6 +13560,40 @@ input:focus-visible {
   opacity: 0.92;
 }
 
+.manual-chapter-bar,
+.study-body .rule-card > h3 {
+  scroll-margin-top: 84px;
+}
+
+@media (min-width: 851px) {
+  .sidebar-backdrop.active {
+    display: none !important;
+  }
+}
+
+@media (max-width: 850px) {
+  .breadcrumb,
+  .header-breadcrumb,
+  #headerBreadcrumb {
+    max-width: calc(100vw - 110px);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .study-body h1 {
+    font-size: 1.25rem !important;
+    line-height: 1.35 !important;
+  }
+
+  .toc-jump-bar {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+}
+
 
 /* MOBILE LAYOUT AUDIT FIXES (390px & <=850px) */
 @media (max-width: 850px) {
