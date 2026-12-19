@@ -48,7 +48,7 @@
 
 
 
-  <link rel="stylesheet" href="styles.css?v=1.9.0">
+  <link rel="stylesheet" href="styles.css?v=1.9.1">
 
   <!-- Razorpay Standard Checkout SDK -->
   <script src="https://checkout.razorpay.com/v1/checkout.js" async></script>
@@ -72,13 +72,13 @@
 <body>
 
   <!-- Full-Screen Candidate Sign-In Gate Overlay -->
-  <div id="authGateOverlay" class="auth-gate-screen">
+  <div id="authGateOverlay" class="auth-gate-screen" role="dialog" aria-modal="true" aria-labelledby="authGateTitle">
     <div class="auth-gate-card">
       <div class="auth-gate-brand">
         <img src="icon-192.png?v=2" alt="SAS Logo" class="auth-gate-logo">
         <span class="auth-gate-badge">IA&amp;AD • Civil Accounts • v1.0 Stable</span>
       </div>
-      <h2 class="auth-gate-title">SAS Exam Master Hub</h2>
+      <h1 id="authGateTitle" class="auth-gate-title">SAS Exam Master Hub</h1>
       <p class="auth-gate-subtitle">
         Your complete 6-month roadmap to cracking the SAS Examination.
       </p>
@@ -101,12 +101,12 @@
 
       <div class="auth-gate-footer" style="display:flex; flex-direction:column; gap:6px; align-items:center;">
         <span>Cloud Synced Progress across Mobile &amp; PC</span>
-        <div style="display:flex; flex-wrap:wrap; justify-content:center; gap:10px; font-size:0.72rem;">
-          <a href="#privacy" onclick="event.preventDefault(); openLegalModal('privacy')" style="color:var(--text-muted); text-decoration:underline;">Privacy Policy</a>
-          <a href="#terms" onclick="event.preventDefault(); openLegalModal('terms')" style="color:var(--text-muted); text-decoration:underline;">Terms &amp; Conditions</a>
-          <a href="#refund" onclick="event.preventDefault(); openLegalModal('refund')" style="color:var(--text-muted); text-decoration:underline;">Refund Policy</a>
-          <a href="#contact" onclick="event.preventDefault(); openLegalModal('contact')" style="color:var(--text-muted); text-decoration:underline;">Contact</a>
-        </div>
+        <nav class="auth-gate-footer-links" aria-label="Legal and support links">
+          <a href="#privacy" onclick="event.preventDefault(); openLegalModal('privacy', this)">Privacy Policy</a>
+          <a href="#terms" onclick="event.preventDefault(); openLegalModal('terms', this)">Terms &amp; Conditions</a>
+          <a href="#refund" onclick="event.preventDefault(); openLegalModal('refund', this)">Refund Policy</a>
+          <a href="#contact" onclick="event.preventDefault(); openLegalModal('contact', this)">Contact</a>
+        </nav>
       </div>
     </div>
   </div>
@@ -1590,13 +1590,13 @@
   </script>
 
   <!-- Global Search Modal Dialog (Ctrl+K) -->
-  <div id="searchModal" class="search-modal-backdrop" onclick="closeSearchModalOnBackdrop(event)">
+  <div id="searchModal" class="search-modal-backdrop" role="dialog" aria-modal="true" aria-label="Global Search" onclick="closeSearchModalOnBackdrop(event)">
     <div class="search-modal-card">
       <div class="search-modal-input-row">
-        <span class="search-icon">🔍</span>
-        <input type="text" id="globalSearchInput" placeholder="Search rules, acts, forms, chapters (e.g. Rule 14, ISSAI 300, AS-3, Form 24)..." oninput="onGlobalSearchInput(this.value)">
-        <button class="search-clear-btn" onclick="clearGlobalSearch()" title="Clear input">✕</button>
-        <button class="btn-sidebar-close" style="width:32px; height:32px; border-radius:8px; margin-left:4px;" onclick="closeSearchModal()" title="Close search (Esc)">✕</button>
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input type="text" id="globalSearchInput" aria-label="Search rules, acts, forms, chapters" placeholder="Search rules, acts, forms, chapters (e.g. Rule 14, ISSAI 300, AS-3, Form 24)..." oninput="onGlobalSearchInput(this.value)">
+        <button class="search-clear-btn" onclick="clearGlobalSearch()" aria-label="Clear search input" title="Clear input">✕</button>
+        <button class="btn-modal-close" style="margin-left:4px;" onclick="closeSearchModal()" aria-label="Close search modal" title="Close search (Esc)">✕</button>
       </div>
       <div class="search-modal-filters">
         <button class="search-filter-pill active" data-filter="all" onclick="setSearchFilter('all')">All</button>
@@ -1635,17 +1635,17 @@
   </nav>
 
   <!-- Candidate Profile & Cloud Sync Modal -->
-  <div id="profileModal" class="search-modal-backdrop" style="display: none;" onclick="if(event.target === this) closeProfileModal()">
+  <div id="profileModal" class="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileCandidateName" style="display: none;" onclick="if(event.target === this) closeProfileModal()">
     <div class="profile-modal-card">
       <div class="profile-modal-header">
         <div style="display:flex; align-items:center; gap:12px;">
-          <div class="profile-avatar-circle">👤</div>
+          <div class="profile-avatar-circle" aria-hidden="true">👤</div>
           <div>
             <h3 id="profileCandidateName">Audit Officer Candidate</h3>
             <span id="profileCandidateEmail" class="profile-email-text">candidate@iaad.gov.in</span>
           </div>
         </div>
-        <button class="btn-sidebar-close" onclick="closeProfileModal()">✕</button>
+        <button id="btnCloseProfileModal" class="btn-modal-close" onclick="closeProfileModal()" aria-label="Close profile modal">✕</button>
       </div>
 
       <div class="profile-modal-body">
@@ -1697,14 +1697,14 @@
   </div>
 
   <!-- Subscription Paywall Modal -->
-  <div id="paywallModal" class="search-modal-backdrop" style="display: none;" onclick="if(event.target === this) closePaywallModal()">
+  <div id="paywallModal" class="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="paywallHeading" style="display: none;" onclick="if(event.target === this) closePaywallModal()">
     <div class="paywall-modal-card">
-      <div style="text-align:right;">
-        <button id="btnClosePaywallModal" class="btn-sidebar-close" onclick="closePaywallModal()">✕</button>
+      <div style="display:flex; justify-content:flex-end;">
+        <button id="btnClosePaywallModal" class="btn-modal-close" onclick="closePaywallModal()" aria-label="Close subscription modal">✕</button>
       </div>
       <div class="paywall-header-center">
         <span class="paywall-badge-pro">👑 SAS MASTERY PRO</span>
-        <h2>Unlock Complete Civil Accounts Preparation</h2>
+        <h2 id="paywallHeading">Unlock Complete Civil Accounts Preparation</h2>
         <p id="paywallSubtitle" style="color:var(--text-muted); font-size:0.9rem; margin-top:6px;">
           Choose 1-Year Access (₹699) or Lifetime Access (₹1,599) for unlimited access across all devices.
         </p>
@@ -1760,22 +1760,22 @@
   </div>
 
   <!-- Legal & Razorpay Compliance Modal -->
-  <div id="legalPolicyModal" class="search-modal-backdrop" style="display: none; z-index: 99999;" onclick="if(event.target === this) closeLegalModal()">
+  <div id="legalPolicyModal" class="search-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="legalModalTitle" style="display: none; z-index: 99999;" onclick="if(event.target === this) closeLegalModal()">
     <div class="profile-modal-card" style="max-width: 640px; max-height: 85vh; display:flex; flex-direction:column;">
       <div class="profile-modal-header">
         <div>
-          <h3 id="legalModalTitle" style="margin:0;">Policies &amp; Terms</h3>
+          <h2 id="legalModalTitle" style="margin:0; font-size:1.15rem;">Policies &amp; Terms</h2>
           <span style="font-size:0.75rem; color:var(--text-muted);">SAS Exam Master Hub (sas-exam-prep)</span>
         </div>
-        <button class="btn-sidebar-close" onclick="closeLegalModal()">✕</button>
+        <button id="btnCloseLegalModal" class="btn-modal-close" onclick="closeLegalModal()" aria-label="Close legal policy modal">✕</button>
       </div>
-      <div style="display:flex; flex-wrap:wrap; gap:6px; padding:10px 18px; border-bottom:1px solid var(--border); background:var(--bg-card-subtle);">
-        <button class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="openLegalModal('privacy')">Privacy Policy</button>
-        <button class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
-        <button class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="openLegalModal('refund')">Refund &amp; Cancellation</button>
-        <button class="btn-secondary" style="font-size:0.75rem; padding:5px 10px;" onclick="openLegalModal('contact')">Contact Us</button>
+      <div class="legal-tabs-bar" role="tablist" aria-label="Policy sections">
+        <button id="legalTab_privacy" class="legal-tab-btn" role="tab" aria-selected="true" onclick="openLegalModal('privacy')">Privacy Policy</button>
+        <button id="legalTab_terms" class="legal-tab-btn" role="tab" aria-selected="false" onclick="openLegalModal('terms')">Terms &amp; Conditions</button>
+        <button id="legalTab_refund" class="legal-tab-btn" role="tab" aria-selected="false" onclick="openLegalModal('refund')">Refund &amp; Cancellation</button>
+        <button id="legalTab_contact" class="legal-tab-btn" role="tab" aria-selected="false" onclick="openLegalModal('contact')">Contact Us</button>
       </div>
-      <div id="legalModalBody" style="padding:18px; overflow-y:auto; font-size:0.86rem; line-height:1.6; color:var(--text-main);"></div>
+      <div id="legalModalBody" role="tabpanel" style="padding:18px; overflow-y:auto; font-size:0.86rem; line-height:1.6; color:var(--text-main);"></div>
     </div>
   </div>
 
@@ -1835,20 +1835,62 @@
       }
     };
 
-    window.openLegalModal = function(section = 'privacy') {
+    let lastFocusedBeforeModal = null;
+
+    window.openLegalModal = function(section = 'privacy', triggerEl = null) {
       const modal = document.getElementById('legalPolicyModal');
       const titleEl = document.getElementById('legalModalTitle');
       const bodyEl = document.getElementById('legalModalBody');
       const doc = LEGAL_DOCS[section] || LEGAL_DOCS.privacy;
+      if (modal && modal.style.display !== 'flex') {
+        lastFocusedBeforeModal = triggerEl || document.activeElement;
+      }
       if (titleEl) titleEl.textContent = doc.title;
-      if (bodyEl) bodyEl.innerHTML = doc.html;
-      if (modal) modal.style.display = 'flex';
+      if (bodyEl) {
+        bodyEl.innerHTML = doc.html;
+        bodyEl.scrollTop = 0;
+      }
+      ['privacy', 'terms', 'refund', 'contact'].forEach((key) => {
+        const tabBtn = document.getElementById(`legalTab_${key}`);
+        if (tabBtn) {
+          const isActive = key === section;
+          tabBtn.classList.toggle('active', isActive);
+          tabBtn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        }
+      });
+      if (modal) {
+        modal.style.display = 'flex';
+        const closeBtn = document.getElementById('btnCloseLegalModal');
+        if (closeBtn) closeBtn.focus();
+      }
     };
 
     window.closeLegalModal = function() {
       const modal = document.getElementById('legalPolicyModal');
       if (modal) modal.style.display = 'none';
+      if (lastFocusedBeforeModal && typeof lastFocusedBeforeModal.focus === 'function') {
+        lastFocusedBeforeModal.focus();
+        lastFocusedBeforeModal = null;
+      }
     };
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Escape') return;
+      const legalModal = document.getElementById('legalPolicyModal');
+      if (legalModal && legalModal.style.display === 'flex') {
+        window.closeLegalModal();
+        return;
+      }
+      const paywallModal = document.getElementById('paywallModal');
+      if (paywallModal && paywallModal.style.display === 'flex') {
+        window.closePaywallModal();
+        return;
+      }
+      const profileModal = document.getElementById('profileModal');
+      if (profileModal && profileModal.style.display === 'flex') {
+        window.closeProfileModal();
+      }
+    });
 
     function setPaywallStatus(message, type = 'info') {
       const box = document.getElementById('paywallStatusBox');
@@ -2115,8 +2157,21 @@
       hideAuthGate();
     };
 
+    function setBackgroundInert(isInert) {
+      const appEl = document.querySelector(".app-container");
+      if (!appEl) return;
+      if (isInert) {
+        appEl.setAttribute("inert", "");
+        appEl.setAttribute("aria-hidden", "true");
+      } else {
+        appEl.removeAttribute("inert");
+        appEl.removeAttribute("aria-hidden");
+      }
+    }
+
     function hideAuthGate() {
       const gate = document.getElementById("authGateOverlay");
+      setBackgroundInert(false);
       if (gate) {
         gate.classList.add("auth-gate-hidden");
         if (gate.style.display === "none") return;
@@ -2126,6 +2181,7 @@
 
     function showAuthGate() {
       const gate = document.getElementById("authGateOverlay");
+      setBackgroundInert(true);
       if (gate) {
         gate.style.display = "flex";
         gate.classList.remove("auth-gate-hidden");
