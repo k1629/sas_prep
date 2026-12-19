@@ -1,6 +1,10 @@
 # Local server caches and raw data
 ai_cache/
-data/
+data/*
+!data/chapters/
+!data/chapters/**
+start_app.py
+rebuild_short_chapters.py
 __pycache__/
 *.pyc
 .DS_Store

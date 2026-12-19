@@ -2033,7 +2033,7 @@ window.SAS_CURRICULUM = [
             "id": "pc4_s1_c1",
             "chapterNum": 1,
             "title": "1. Fundamental Rules & Supplementary Rules (Part I): (a) General Conditions of Service",
-            "content": "# 📖 FR & SR Part I: General Conditions of Service (FR 9–18, FR 110–127)\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 1(a).  \n> **Master Codal Authority**: Fundamental Rules (**FR 1 to FR 18**, **FR 110 to FR 127**) & Supplementary Rules (**SR 2 to SR 201**).\n\n---\n\n## 📜 Sub-topic 1: Statutory Definitions under FR 9 (Exam Foundation)\n### The Aspirant's Core Concept\nEvery pay fixation, pension calculation, and disciplinary order hinges on the exact legal definitions in **FR 9**. Examiners frequently test subtle distinctions between *Substantive Pay*, *Personal Pay*, *Special Pay*, *Lien*, and *Foreign Service*.\n\n| Term | FR Rule | Exact Statutory Definition & Key Distinction |\n| :--- | :--- | :--- |\n| **Age** | **FR 9(1A)** | Determined by **Service Book / Matriculation Certificate**; alteration of Date of Birth permitted only within **5 years of entry** into Govt service on irrefutable proof. |\n| **Cadre** | **FR 9(4)** | The strength of a service or a part of a service sanctioned as a **separate unit**. |\n| **Compensatory Allowance** | **FR 9(5)** | Allowance granted to meet personal expenditure necessitated by special circumstances (e.g., **TA**, **HRA**, **Deputation Allowance**); **never a source of profit (FR 44)**. |\n| **Duty** | **FR 9(6)** | Includes actual service, **probation** (if followed by confirmation), **joining time**, and authorized **course of instruction/training** in India. |\n| **Foreign Service** | **FR 9(7)** | Service in which a Government servant receives pay with sanction of Government from **any source other than the Consolidated Fund of India / State / UT** (e.g., PSUs, UN bodies, Autonomous Bodies). |\n| **Lien** | **FR 9(13)** | Title of a Government servant to hold on **regular basis**, either immediately or on termination of absence, a **post** (including tenure post) to which appointed substantively. |\n| **Pay** | **FR 9(21)** | Basic Pay (sanctioned for a post or Pay Level in 7th CPC), Overseas Pay, Technical Pay, Special Pay, Personal Pay, and any other emoluments classed as pay by the President. |\n| **Personal Pay** | **FR 9(23)** | Additional pay granted to **save a Government servant from loss of substantive pay** due to revision of pay or reduction (or in exceptional personal considerations). |\n| **Special Pay** | **FR 9(25)** | Addition to emoluments granted for **(a) specially arduous nature of duties**, or **(b) specific addition to work or responsibility**. |\n| **Subsistence Grant** | **FR 9(27)** | Monthly grant made to a Government servant who is **not in receipt of pay or leave salary** (e.g., during suspension under **FR 53**). |\n| **Substantive Pay** | **FR 9(28)** | Pay (other than special pay, personal pay, or FR 9(21)(a)(iii) emoluments) to which a servant is entitled on account of a post held substantively. |\n| **Tenure Post** | **FR 9(30A)** | A permanent post which an individual Government servant **may not hold for more than a limited period**. |\n\n---\n\n## ⚖️ Sub-topic 2: Whole Time at Disposal, Lien & Transfer Rules (FR 11–17)\n### Core Conditions of Service\n1. **FR 11 — Whole Time at Disposal of Government**: Unless distinctly provided otherwise, the **whole time** of a Government servant is at the disposal of the Government which pays him, and he may be employed in any manner required by proper authority **without claim for additional remuneration**.\n2. **FR 12A & FR 13 — Acquisition & Retention of Lien**:\n   - A Government servant **confirmed** in a post acquires a **lien** on that post.\n   - **Single-Lien Principle**: A Government servant **cannot hold a lien on two permanent posts simultaneously**.\n   - Lien is **retained** while performing duties of another post, while on **foreign service / deputation**, during **joining time**, while on **leave**, and while under **suspension**.\n3. **FR 14A — Termination of Lien**:\n   - Lien on a previous post **terminates** the moment the Government servant is **confirmed** in another permanent post (or resigns/retires/is dismissed).\n   - **No Lien Termination Without Consent**: A Government servant's lien **cannot be terminated** even with their consent if the result would be to leave them **without a lien** on any permanent post!\n4. **FR 15 — Transfer to a Post Carrying Less Pay**:\n   - A Government servant **cannot be transferred substantively** to a post carrying **less pay** than the pay of the permanent post on which they hold a lien, **EXCEPT**:\n     - **(a)** on account of **inefficiency or misbehaviour**, OR\n     - **(b)** on their **own written request**.\n5. **FR 16 & FR 17 — Commencement & Cessation of Pay**:\n   - Pay and allowances begin from the date a servant **assumes duties** (forenoon = same day; afternoon = following day) and cease as soon as they cease to discharge duties.\n\n---\n\n## ⏳ Sub-topic 3: Continuous Absence (FR 18) & Foreign Service (FR 110–127)\n- **FR 18 — Five-Year Continuous Absence Limit**:\n  - Unless the President determines otherwise in exceptional circumstances, **no Government servant shall be granted leave of any kind for a continuous period exceeding 5 years**.\n  - Unauthorized absence / overstayal of leave beyond 5 years triggers **deemed resignation** after following due show-cause procedure (**Rule 12 CCS Leave Rules**).\n- **FR 110–127 — Foreign Service Rules**:\n  - **Consent (FR 110)**: No Government servant may be transferred to foreign service **against their will** (exception: transfer to a body wholly or substantially owned/controlled by Government).\n  - **Contributions (FR 115–119)**: **Leave Salary Contribution (LSC)** and **Pension Contribution (PC)** must be remitted monthly by the foreign employer (or servant) at prescribed rates based on maximum of pay scale / basic pay; **delayed remittance beyond 15 days from end of month attracts penal interest @ 12% p.a. (or prescribed rate)**.\n  - **Deputation (Duty) Allowance**: Under 7th CPC DoPT guidelines, **5% of Basic Pay (max ₹4,500/month)** within same station, and **10% of Basic Pay (max ₹9,000/month)** on outstation transfer.\n\n---\n\n## 🚨 Sub-topic 4: Authentic Audit Traps\n- **Trap 1 (Unauthorized Foreign Service)**: Accepting paid consultancy/employment outside Government without prior sanction violates **FR 11** and **CCS Conduct Rule 15**.\n- **Trap 2 (Missing LSC/PC)**: Failing to recover **Leave Salary & Pension Contributions** for an officer on deputation to an Autonomous Body/PSU causes direct loss to Consolidated Fund.\n\n---\n\n## 📋 Sub-topic 5: Additional Fundamental Rules (FR 19–21, FR 44–45, FR 105–127) & Case Studies\n### Additional Key Rules in General Conditions of Service\n- **FR 19**: Except in the case of Personal Pay (`FR 9(23)`), the pay of a Government servant **shall not be increased** so as to exceed the pay sanctioned for their post without Government sanction.\n- **FR 45 & FR 45A — Government Accommodation & Licence Fee**: Licence fee is recovered monthly based on plinth area / living area; retention beyond **2 months** after transfer/retirement (or prescribed concessional period) attracts **damage rent / market rent**!\n- **FR 111–114 — Foreign Service Rules**: Transfer to foreign service is permissible only when duties cannot be performed by an officer within regular establishment; **no Government servant** may receive pension/gratuity from a foreign employer without sanction.\n\n### Authentic SAS Case-Study Scenarios\n- **Case Study 1 (Lien & Deputation)**: An Assistant Audit Officer confirmed in IA&AD went on 3-year deputation to a Statutory Corporation (`FR 9(7)` Foreign Service). After 2 years, the borrowing body failed to remit Leave Salary & Pension Contributions. Meanwhile, the parent office tried to terminate his lien.\n  - *Audit Answer*: Under **FR 13**, lien is **retained** during foreign service (`FR 14A` bars termination unless confirmed in another permanent post). Under **FR 115–119**, LSC (**11%**) and Pension Contribution (**category/year-based %**) must be remitted annually within **15 days of FY close**; delayed remittance attracts **penal interest @ 2 paise per ₹100 per day (~7.3%–12% p.a.)**.\n- **Case Study 2 (5-Year Continuous Absence)**: An official proceeded on 2 years' study leave followed by 3.5 years of Extraordinary Leave without returning to duty (`5.5 years` continuous absence).\n  - *Audit Answer*: Violates **FR 18** and **CCS Leave Rule 12**—maximum continuous absence of any kind cannot exceed **5 years**; triggers **deemed resignation** after show-cause notice.",
+            "content": "",
             "gist": [
               "FR 9 defines Lien (9(13)), Duty (9(6)), Foreign Service (9(7)), Personal Pay (9(23)), Special Pay (9(25)), Subsistence Grant (9(27)).",
               "FR 11: Whole time of Government servant is at disposal of Government without extra pay.",
@@ -2055,13 +2055,30 @@ window.SAS_CURRICULUM = [
                 "def": "FR 11: Whole-time disposal of Government. FR 13-14: Statutory lien acquired on substantive appointment; cannot be termin"
               }
             ],
-            "sourceDoc": "Fundamental Rules & Supplementary Rules (Part I)"
+            "sourceDoc": "Fundamental Rules & Supplementary Rules (Part I)",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "FR Part I (FR 1-8): Extent, Application & Definitions",
+                "file": "data/chapters/pc4_s1_c1_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "FR Part II (FR 9-18): General Conditions of Service, Lien & Medical Fitness",
+                "file": "data/chapters/pc4_s1_c1_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "FR & SR Compilation (Ch. I-III): Service Books, Probation & General Conditions",
+                "file": "data/chapters/pc4_s1_c1_ch3.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c2",
             "chapterNum": 2,
             "title": "1. Fundamental Rules & Supplementary Rules (Part I): (b) Pay, Additions to Pay and Pay Fixation",
-            "content": "# 📖 FR & SR Part I: Pay, Additions to Pay & Pay Fixation (FR 19–49)\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 1(b).  \n> **Master Codal Authority**: Fundamental Rules (**FR 19 to FR 49**) & **CCS (Revised Pay) Rules, 2016** (7th CPC Pay Matrix).\n\n---\n\n## 💰 Sub-topic 1: 7th CPC Pay Matrix & Basic Fixation on Promotion (FR 22)\n### The Aspirant's Core Concept\nUnder the **CCS (Revised Pay) Rules, 2016**, pay scales and Grade Pays were replaced by a **2D Pay Matrix** (`Levels 1 to 18`, vertical **Cells** increasing by **~3% per annum**). Every promotion, MACP financial upgradation, and DNI calculation is governed by **FR 22** read with Rule 13 of CCS (RP) Rules, 2016.\n\n### 1. FR 22(I)(a)(1) — Promotion Carrying Higher Duties & Responsibilities (With Worked Example!)\n- **Rule**: When a Government servant is promoted to a post carrying **duties and responsibilities of greater importance**:\n  1. **Step 1**: Grant **one notional increment** in the **existing (lower) Pay Level** (move 1 cell down vertically).\n  2. **Step 2**: Place the pay at an **equal cell** in the **promoted (higher) Pay Level**; if no equal cell exists, place at the **next higher cell** in the promoted Level.\n- **Worked Numerical Example**:\n  - Suppose an official in **Level 6** draws **₹41,100 (Cell 6)** and is promoted to **Level 7** on `10 March`:\n  - *Step 1*: One notional increment in Level 6 → moves to **Cell 7 = ₹42,300**.\n  - *Step 2*: Look for ₹42,300 in Level 7 (`44,900` is Cell 1). Since `42,300 < 44,900`, pay is fixed at **Cell 1 of Level 7 = ₹44,900**!\n  - Suppose instead they drew **₹49,000 (Cell 12 of Level 6)**: Step 1 → `₹50,500` (Cell 13 of Level 6). In Level 7 (`44,900, 46,200, 47,600, 49,000, 50,500`), exact cell **₹50,500** exists → fixed at **₹50,500**!\n\n### 2. The 1-Month Option Rule (DOP vs. DNI)\n- Employee has **1 month** from the date of promotion to opt for fixation either:\n  - **Option A (From Date of Promotion — DOP)**: Immediate higher fixation as above.\n  - **Option B (From Date of Next Increment — DNI)**: From DOP till DNI, employee draws **lower-post pay** (or minimum of promoted level if lower pay < promoted level minimum); on **DNI**, employee gets **two increments** in lower Level (regular + promotional) and is then placed in the higher Level! *(Usually beneficial if promotion falls just before 1st Jan / 1st Jul!)*\n\n### 3. FR 22(I)(a)(2) — Post NOT Carrying Higher Responsibilities\n- Pay is fixed at the **same figure** in the new Level (or **next higher cell** if no exact figure exists)—**NO promotional increment** is granted.\n\n---\n\n## 📈 Sub-topic 2: Increments, Two Uniform DNIs & EOL Impact (FR 24–26)\n### Uniform Dates of Increment (7th CPC)\n- **Two Dates**: **1st January** and **1st July** (Rule 10 of CCS RP Rules, 2016).\n- **6-Month Qualifying Service Rule**:\n  - Appointed/promoted between **2nd January and 1st July** → First increment on **1st January** next year.\n  - Appointed/promoted between **2nd July and 1st January** → First increment on **1st July** next year.\n- **FR 24 — Withholding Increment**: Drawn as a matter of course unless withheld as a penalty under CCS (CCA) Rules; order must specify **cumulative** vs **non-cumulative** effect.\n- **FR 26 — Qualifying Service for Increment**:\n  - **Counts**: All duty, **leave with leave salary**, **joining time**, **foreign service**, and **deputation**.\n  - **Does NOT Count**: **Extraordinary Leave (EOL) without pay**—**EXCEPT** when granted on **(i) Medical Certificate**, **(ii) inability to join duty due to civil commotion**, or **(iii) higher scientific/technical studies**.\n  - *Audit Check*: If an employee takes 45 days of ordinary EOL (without MC), qualifying service drops below 6 months (if applicable) or **postpones DNI** from 1st July to 1st January!\n\n---\n\n## ➕ Sub-topic 3: Stepping Up, FR 27, FR 46 (Fee/Honorarium) & FR 49 (Additional Charge)\n1. **Stepping Up of Pay (Senior-Junior Anomaly)**:\n   - Permissible when a **senior** promoted earlier draws less pay than a **junior** promoted later **only if**: (i) both belong to **same cadre & same Pay Level**, (ii) senior drew equal/higher pay in lower post, and (iii) anomaly arises **directly from FR 22 fixation** (NOT from junior getting MACP/advance increments/option earlier).\n2. **FR 27 — Premature Increments**: Power to grant premature increments vests only in authorities with specific delegated power (normally **Ministry / MoF**).\n3. **FR 49 — Combination of Appointments (Additional Charge)**:\n   - **Full Additional Charge** of another post (with higher/equal duties) held for **> 45 days** (up to 3 months without DoPT approval) entitles **additional pay @ 10%** of presumptive pay of the additional post (subject to overall ceiling).\n   - **Current / Routine Charge**: **Zero additional pay**!\n4. **FR 46 — Fee vs. Honorarium**:\n   - **Honorarium (`FR 46(b)`)**: Paid from **Consolidated Fund** for occasional/special work of merit (e.g., exam evaluation, translation).\n   - **Fee (`FR 46(a)`)**: Paid from **non-Consolidated Fund source**; **1/3rd of fee** exceeding **₹1,500/year** (unless exempted) must be credited to Government.\n\n---\n\n## 🚨 Sub-topic 4: Exam & Audit Traps\n- **Trap 1 (Double Fixation on Regular Promotion After MACP)**: An official who already received **FR 22(I)(a)(1)** fixation on **MACP** to Level 8 **cannot** get a second pay fixation when regularly promoted to Level 8!\n- **Trap 2 (Missed 1-Month Option)**: Option exercised after 1 month is invalid without formal condonation.\n\n---\n\n## 📋 Sub-topic 5: Additional Pay Rules (FR 23, FR 28–35, MACP, NPA) & Case Studies\n### Additional Pay Fixation Rules\n- **FR 23 — Option on Revision of Pay Scale**: When the pay of a post is revised, the holder may elect to remain on the old scale until next increment/promotion or switch immediately.\n- **FR 31-A — Erroneous Promotion**: If an order of promotion/appointment is later cancelled due to administrative error, pay drawn in the higher post is protected from recovery only under specific DoPT/Rafiq Masih conditions, and **no notional benefit** accrues thereafter.\n- **FR 35 — Officiating Pay Restriction**: Government may restrict officiating pay of a servant promoted to a higher post if they do not possess full prescribed qualifications or if the arrangement is purely stop-gap.\n- **MACP Scheme (10 / 20 / 30 Years)**: Grants **3 financial upgradations** to the **next higher Level in the Pay Matrix** (not the promotional hierarchy!). Pay fixed under **FR 22(I)(a)(1)**; **no further pay fixation** occurs on subsequent regular promotion to that same Level.\n\n### Authentic SAS Case-Study Scenarios\n- **Case Study 1 (FR 22 Option DOP vs. DNI)**: An official in **Level 6** (`₹42,300`, Cell 7) with DNI on **1st July** is promoted to **Level 7** (`₹44,900` min) on **15th May**.\n  - *Audit Answer*: If fixed from **Date of Promotion (`15 May`)**, 1 notional increment in Level 6 (`₹43,600`) → placed at **₹44,900** (Cell 1 of Level 7), and next increment shifts to **1st January** next year (or 1st July next year after 6 months). If they opt for **DNI (`1st July`)**, they draw `₹44,900` (min of Level 7) from 15 May to 30 June, and on `1st July` get **two increments** in Level 6 (`42,300 → 43,600 → 44,900`) → placed at **₹44,900** or **₹46,200** (`Cell 2` of Level 7) if `44,900` equals Cell 1! Option must be exercised within **1 month** of promotion order.\n- **Case Study 2 (EOL Impact on DNI)**: An official took **40 days of Extraordinary Leave without Medical Certificate** between January and June.\n  - *Audit Answer*: Under **FR 26**, ordinary EOL without MC **does not count** for increment; if qualifying service falls short of 6 months (`180 days`), DNI is **postponed** to the next uniform date (`1st Jan` / `1st Jul`).",
+            "content": "",
             "gist": [
               "FR 22(I)(a)(1): On promotion, add 1 notional increment in lower Level, then place at equal or next higher cell in promoted Level.",
               "Option under FR 22(I)(a)(1) must be exercised within 1 month (from Date of Promotion or Date of Next Increment).",
@@ -2083,13 +2100,30 @@ window.SAS_CURRICULUM = [
                 "def": "FR 22(I)(a)(1) grants notional increment on promotion involving higher responsibility with 1-month option. FR 22(I)(a)(2"
               }
             ],
-            "sourceDoc": "FR & SR Part I (FR 19-49); CCS (RP) Rules 2016"
+            "sourceDoc": "FR & SR Part I (FR 19-49); CCS (RP) Rules 2016",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "FR Part III (FR 19-35): Pay, Increments & Pay Fixation Rules",
+                "file": "data/chapters/pc4_s1_c2_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "FR Part III (FR 36-51A): Stepping Up, Officiating Pay, Honorarium & Fees",
+                "file": "data/chapters/pc4_s1_c2_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "FR & SR Compilation (Ch. IV-V): Pay Fixation, Deputation & Foreign Service",
+                "file": "data/chapters/pc4_s1_c2_ch3.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c3",
             "chapterNum": 3,
             "title": "1. Fundamental Rules & Supplementary Rules (Part I): (c) Dismissal, Removal and Suspension",
-            "content": "# 📖 FR & SR Part I: Dismissal, Removal & Suspension (FR 52–55)\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 1(c).  \n> **Master Codal Authority**: Fundamental Rules (**FR 52, FR 53, FR 54, FR 54-A, FR 54-B, FR 55**) & CCS (CCA) Rule 10.\n\n---\n\n## ⛔ Sub-topic 1: Cessation of Pay & Subsistence Allowance (FR 52 & FR 53)\n### The Aspirant's Core Concept\n- **FR 52 — Dismissal / Removal**: Pay and allowances of a Government servant who is **dismissed or removed** from service **cease from the date of such dismissal or removal**.\n- **FR 53 — Subsistence Allowance During Suspension**:\n  A suspended Government servant is not on duty and cannot draw regular pay or leave salary—instead they receive **Subsistence Allowance (`FR 9(27)`)**:\n  1. **First 3 Months**: **50% of Leave Salary** (i.e., **50% of Basic Pay**) + **Dearness Allowance (DA)** admissible on that subsistence allowance + **HRA/CCA** (if residing in same station/fulfilling conditions).\n  2. **Review After 3 Months (90 Days)**:\n     - **Increase**: May be increased by up to **+50% of initial subsistence allowance** (i.e., `50% + 25% = 75% of pay`) if the period of suspension is prolonged for reasons **NOT directly attributable** to the Government servant.\n     - **Reduction**: May be reduced by up to **-50% of initial subsistence allowance** (i.e., `50% − 25% = 25% of pay`) if the prolongation is **directly attributable** to the Government servant (e.g., delaying inquiry).\n  3. **Mandatory Monthly Certificate (`FR 53(2)`)**: **No payment** of subsistence allowance shall be made unless the suspended official furnishes a **monthly Non-Employment Certificate** declaring they are not engaged in any other employment, business, profession, or vocation.\n\n### Worked Example (FR 53 Calculation)\n- Basic Pay before suspension: `₹60,000`.\n- *Months 1–3*: Subsistence Pay = `50% × 60,000 = ₹30,000` + DA on `₹30,000`.\n- *After 90 days (delay by Dept)*: Max increase = `₹30,000 + 50%(₹30,000) = ₹45,000` (`75%` of pay) + DA on `₹45,000`.\n- *After 90 days (delay by Employee)*: Max reduction = `₹30,000 − 50%(₹30,000) = ₹15,000` (`25%` of pay) + DA on `₹15,000`.\n\n---\n\n## 🔄 Sub-topic 2: Recoveries from Subsistence Allowance (Strict Classification)\n| Category | Rule for Deductions from Subsistence Allowance |\n| :--- | :--- |\n| **Compulsory Deductions** | Income Tax, House Rent / Licence Fee, CGHS, Repayment of advances/loans (with ceiling), Court attachment (within statutory limits). |\n| **Optional Deductions (Only with Written Consent)** | PLI premia, Co-operative Society dues, CGEGIS (CGEGIS insurance/savings continues with consent/adjustment). |\n| **Strictly Prohibited Deductions** | **GPF Subscription** *(strictly stopped during suspension!)*, **amounts due to Court attachments** beyond exempt limits, and **recoveries of loss** without specific order. |\n\n---\n\n## ⚖️ Sub-topic 3: Regularization on Reinstatement (FR 54, FR 54-A, FR 54-B)\n### The Three Reinstatement Provisions (Exam Must-Compare!)\n1. **FR 54 — Reinstatement After Dismissal / Removal / Compulsory Retirement (Departmental Appellate/Reviewing Authority)**:\n   - **Fully Exonerated**: Granted **full pay and allowances** (less subsistence/earned income) and entire period treated as **spent on duty** for all purposes (increments, leave, pension).\n   - **Not Fully Exonerated** (e.g., penalty reduced): Paid such **proportion of pay & allowances** (not less than subsistence allowance already drawn) as decided by competent authority after giving **show-cause notice**; period **NOT treated as duty** unless specifically ordered (may be converted to leave due on employee's request).\n2. **FR 54-A — Reinstatement Ordered by a Court of Law**:\n   - **Set Aside on Merits (Exonerated)**: **Full pay & allowances** + period treated as **duty**.\n   - **Set Aside on Technical/Procedural Grounds Only** (without exoneration on merits and no further inquiry held): Authority decides proportion of pay & allowances (subject to notice; arrears capped at 3 years where applicable under sub-rule (2)).\n3. **FR 54-B — Reinstatement After Suspension**:\n   - **Suspension Held Wholly Unjustified**: **Full pay & allowances** + entire period treated as **duty**.\n   - **Death While Under Suspension (`FR 54-B(2)`)**: *(Classic Exam Question!)* If a Government servant **dies while under suspension** before conclusion of proceedings, the entire suspension period **shall be treated as duty for all purposes**, and **full pay and allowances** (minus subsistence paid) are paid to the family!\n   - **FR 55 — Leave During Suspension**: **No leave of any kind** may be granted to a Government servant **while under suspension**.\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenarios on Suspension & Reinstatement\n### Case Study 1 (Subsistence Review & Death During Suspension)\n- *Facts*: An officer drawing Basic Pay `₹70,000` was suspended on `1st March 2024`. The Suspension Review Committee did not meet until `15th June 2024` (`106 days`). Later, the officer **died while under suspension** on `10th August 2024`.\n- *Audit Answer*:\n  1. Under **CCS (CCA) Rule 10(6)–(7)**, since the suspension was **not reviewed and extended within 90 days** (`by 29 May 2024`), the suspension order became **invalid after 90 days** (`30 May 2024` onwards)!\n  2. Under **FR 54-B(2)**, when a Government servant **dies while under suspension**, the entire period of suspension is **automatically treated as Duty for all purposes**, and **full pay & allowances** (minus subsistence allowance already drawn) must be paid to the legal heirs!\n\n### Case Study 2 (Deductions from Subsistence Allowance)\n- *Facts*: While disbursing `50%` subsistence allowance (`FR 53`), the DDO deducted `₹8,000/month` towards GPF subscription and `₹1,500` towards Cooperative Society loan without written consent.\n- *Audit Answer*: **GPF subscription is strictly prohibited** during suspension; optional deductions like Cooperative Society dues require **written consent** of the suspended official, whereas only compulsory deductions (Income Tax, Licence Fee, CGHS, Court attachment within limits) may be recovered without consent.",
+            "content": "",
             "gist": [
               "FR 52: Pay & allowances cease immediately from date of dismissal or removal.",
               "FR 53: Subsistence allowance = 50% of pay + DA for first 3 months; after 90 days reviewable up to +50% (75%) or -50% (25%).",
@@ -2112,13 +2146,20 @@ window.SAS_CURRICULUM = [
                 "def": "Subsistence allowance is 50% for first 3 months (reviewable ±50% thereafter). On reinstatement, full pay is granted only"
               }
             ],
-            "sourceDoc": "Fundamental Rules (FR 52-55) & Govt of India Decisions"
+            "sourceDoc": "Fundamental Rules (FR 52-55) & Govt of India Decisions",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "FR Part IV (FR 52-55): Dismissal, Removal, Suspension & Subsistence Allowance",
+                "file": "data/chapters/pc4_s1_c3_ch1.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c4",
             "chapterNum": 4,
             "title": "1. Fundamental Rules & Supplementary Rules (Part I): (d) Retirement",
-            "content": "# 📖 FR & SR Part I: Retirement (FR 56 — Superannuation, Premature & Voluntary)\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 1(d).  \n> **Master Codal Authority**: Fundamental Rule **FR 56** & DoPT Review Instructions.\n\n---\n\n## 🎂 Sub-topic 1: Age of Superannuation & Exact Retirement Date (FR 56(a))\n### The Aspirant's Core Concept\n- **Standard Superannuation Age**: **60 years** for Central Government civil servants (certain specialized cadres like Central Health Service / Teaching medical specialists have higher statutory age of 65 years).\n- **Exact Date of Retirement**:\n  - A Government servant retires from service on the **afternoon of the last day of the month** in which they attain the age of 60 years.\n  - **The 1st-of-Month Birthday Rule (Exam Favourite!)**: A Government servant whose **date of birth is the 1st of a month** shall retire from service on the **afternoon of the last day of the preceding month**!\n    - *Example 1*: Born `15 August 1966` → attains 60 on `14 August 2026` → retires on afternoon of **`31 August 2026`**.\n    - *Example 2*: Born `1 August 1966` → attains 60 on `31 July 2026` → retires on afternoon of **`31 July 2026`**.\n\n---\n\n## ⚖️ Sub-topic 2: Premature Retirement in Public Interest (FR 56(j) & FR 56(l))\n### Compulsory Retirement in Public Interest (NOT a Penalty!)\nUnder **FR 56(j)** (and **FR 56(l)** / **Rule 42 CCS Pension** for Group C), the Appropriate Authority has the **absolute right** to retire a Government servant in **public interest** (due to **ineffectiveness** or **doubtful integrity**) by giving **at least 3 months' notice in writing** OR **3 months' pay and allowances in lieu of such notice**:\n\n| Service Category | Threshold for FR 56(j) / 56(l) Review |\n| :--- | :--- |\n| **Group A & Group B (Entered service BEFORE age 35)** | On attaining **50 years** of age (or completing **30 years** of qualifying service). |\n| **Group A & Group B (Entered service AFTER age 35)** | On attaining **55 years** of age. |\n| **Group C (Non-Gazetted)** | On attaining **55 years** of age OR completing **30 years** of service. |\n\n### Key Legal & Procedural Rules\n- **Not a Punishment**: Retirement under **FR 56(j)** is **NOT a penalty** under Rule 11 of CCS (CCA) Rules; therefore, **Article 311(2) inquiry is not required**—though a **Review Committee** must objectively assess the entire service record (especially last 5 years' APARs & integrity).\n- **No Deprivation of Earned Benefits**: Official retired under FR 56(j) receives **full pension and gratuity** earned up to that date!\n\n---\n\n## 🚪 Sub-topic 3: Voluntary Retirement (FR 56(k)) & Ban on Extension (FR 56(d))\n1. **FR 56(k) — Voluntary Retirement by Employee**:\n   - Any Government servant may, by giving **at least 3 months' notice in writing** to the Appropriate Authority, retire voluntarily after attaining:\n     - **50 years** (Group A/B who entered before 35), OR\n     - **55 years** (all other cases), OR\n     - **20 years qualifying service** under **Rule 43 of CCS (Pension) Rules, 2021** (with 5-year weightage removed under 6th/7th CPC—pension based on actual qualifying service!).\n   - **When Can Permission Be Refused?**: If the employee is **under suspension**, or disciplinary/judicial proceedings for a major penalty are pending, or **notice is < 3 months** without waiver.\n2. **FR 56(d) — General Ban on Extension of Service**:\n   - **No Government servant** shall be granted extension in service beyond 60 years, **except** in strictly specified public-interest posts (Cabinet Secretary, Defence/Home/Foreign Secretaries, scientific/medical specialists up to prescribed limits with ACC approval).\n3. **Leave Encashment on Retirement (`Rule 39 CCS Leave Rules`)**:\n   - Up to **300 days** (`EL + HPL`, with EL taken first and HPL added without commutation if EL < 300). May be withheld wholly/partly if disciplinary/criminal proceedings are pending on retirement date to cover possible pecuniary loss.\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenarios on Retirement (FR 56)\n### Case Study 1 (1st-of-Month Birthday & Pending Vigilance)\n- *Facts*: Officer A was born on **`1st April 1966`** and Officer B on **`2nd April 1966`**. Both were due to retire at age 60 in 2026. On `20th March 2026`, Officer A applied for Voluntary Retirement (`FR 56(k)`) with 10 days' notice while under suspension.\n- *Audit Answer*:\n  1. **Officer A** (born `1st April`) attains 60 on `31st March 2026` and retires on the afternoon of **`31st March 2026`**; **Officer B** (born `2nd April`) retires on the afternoon of **`30th April 2026`** (**FR 56(a)**).\n  2. Officer A's VRS request is invalid/refusable because: (i) **3 months' written notice** is mandatory under **FR 56(k)**, and (ii) competent authority may **withhold permission** while the servant is **under suspension**.\n\n### Case Study 2 (FR 56(j) Premature Retirement)\n- *Facts*: A Group B officer who entered service at age **32** was compulsorily retired in public interest at age **51** under **FR 56(j)** with 3 months' pay in lieu of notice, without holding a Rule 14 inquiry. He challenged it as violating Article 311(2).\n- *Audit Answer*: Valid! Since he entered Group B service **before age 35**, the **50-year** threshold applies under **FR 56(j)**. Retirement in public interest under FR 56(j) is **NOT a penalty** under CCS (CCA) Rules; hence Article 311(2) inquiry is not required, and he receives **full earned pension & gratuity**.",
+            "content": "",
             "gist": [
               "FR 56(a): Standard retirement age is 60 years; retires on afternoon of last day of birth month.",
               "1st-of-Month Birthday Rule: Born on 1st of month -> retires on afternoon of last day of preceding month.",
@@ -2140,13 +2181,20 @@ window.SAS_CURRICULUM = [
                 "def": "FR 56 superannuation at 60 years. FR 56(j) allows compulsory retirement in public interest at age 50/55 with 3 months' n"
               }
             ],
-            "sourceDoc": "Fundamental Rule 56 & DoPT Review Guidelines"
+            "sourceDoc": "Fundamental Rule 56 & DoPT Review Guidelines",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "FR Part V (FR 56): Age of Superannuation, Premature & Voluntary Retirement",
+                "file": "data/chapters/pc4_s1_c4_ch1.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c5",
             "chapterNum": 5,
             "title": "1. Fundamental Rules & Supplementary Rules (Part I): (e) Medical Certificate of Fitness on first entry",
-            "content": "# 📖 FR & SR Part I: Medical Certificate of Fitness on First Entry (FR 10, SR 3–4A)\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 1(e).  \n> **Master Codal Authority**: Fundamental Rule **FR 10**, Supplementary Rules **SR 3, SR 4, SR 4A**, and **CGAR (R&P) Rule 66**.\n\n---\n\n## 🏥 Sub-topic 1: Statutory Mandate & Pay Audit Control (FR 10 & CGAR Rule 66)\n### The Aspirant's Core Concept\nUnder **FR 10**, **no person** may be substantively or temporarily appointed to a post in Government service in India **without a Medical Certificate of Health/Fitness** in the prescribed form (**SR 3**), unless specifically exempted by general or special order of the President.\n- **Form of Certificate (`SR 3`)**: Must be signed by the competent medical authority stating that the candidate has been examined, has no disease, constitutional affection, or bodily infirmity disqualifying them from Government service (or that any defect is not likely to interfere with efficient discharge of duties).\n- **PAO / Audit Check (`CGAR Rule 66`)**:\n  - The **first pay bill** of a newly appointed Government servant **must be accompanied by a formal certificate** from the **Appointing Authority** confirming that the **Medical Certificate of Fitness** has been obtained, verified, and filed in the Service Book.\n  - Drawing salary for a fresh appointee without an accepted Medical Fitness Certificate is a **standard audit objection**!\n\n---\n\n## 🩺 Sub-topic 2: Competent Medical Authority by Service Group (SR 4)\n| Service Group / Category | Competent Medical Authority | Key Procedural Rule |\n| :--- | :--- | :--- |\n| **Group A (Gazetted) & All India Services** | **Medical Board** (constituted at a designated Central/State Govt Hospital). | Board must examine candidate prior to joining; report sent in sealed cover to Appointing Authority. |\n| **Group B (Gazetted & Non-Gazetted)** | **Civil Surgeon / Chief Medical Officer (CMO)** or **District Medical Officer (DMO)** of equivalent status (or Medical Board where RRs specify). | Same standard applies to Group B Gazetted & Non-Gazetted posts unless RRs specify Board. |\n| **Group C (Non-Gazetted)** | **Authorized Medical Attendant (AMA)** / **Civil Surgeon / District Medical Officer / Medical Officer** of a Govt Hospital. | Simplifies recruitment while preserving fitness verification. |\n| **Female Candidates** | **Female Medical Officer** (or Medical Board including a lady doctor) wherever available. | Mandatory accommodation for privacy and accuracy. |\n\n---\n\n## ⚖️ Sub-topic 3: Exemptions, Temporary Appointments & Special Cases (SR 4A)\n### 1. Exemptions Under SR 4A\n- **Short-Term Vacancy <= 3 Months**: Appointing authority may **dispense with a medical certificate** for a temporary appointment **not exceeding 3 months** (if extended beyond 3 months—even by 1 day—a medical certificate becomes **compulsorily required immediately**!).\n- **Transfer / Promotion Without Break in Service**: A Government servant already in permanent/quasi-permanent service who produced a medical certificate on initial entry **need not produce a fresh certificate** on transfer, promotion, or appointment to another post of the **same or lower medical standard** (unless moving to a service requiring higher physical standards such as Police, Defence, or Railways).\n- **Re-employment After Retirement**: Fresh medical fitness certificate is generally required unless waived by competent authority for short/advisory engagement.\n\n### 2. Special Protection Rules (Exam Frequently Tested!)\n- **Pregnant Women Candidates**: If a woman candidate is found pregnant at the time of medical examination and the post requires physical training or tests that cannot be safely performed, she is declared **temporarily unfit**, her **appointment/post is kept reserved**, and she is re-examined **6 weeks after confinement**, **retaining her original seniority**!\n- **Persons with Benchmark Disabilities (PwBD)**: Examined strictly with respect to the **functional requirements** of the identified post—they **cannot be declared unfit** solely on account of their certified disability.\n- **Appeal Against Unfitness**: A candidate declared medically unfit may apply for **re-examination by a Second Medical Board** within **1 month** of communication of unfitness, on payment of prescribed fee (refundable if declared fit!).\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenario on Medical Fitness (FR 10 / SR 3–4A)\n- *Case Study*: A candidate selected for a Group B Non-Gazetted post joined on `1st June` on a **2-month temporary vacancy** without a Medical Certificate (`SR 4A`). On `1st August`, her appointment was extended for **6 more months**, and the DDO continued drawing her salary without obtaining a Medical Certificate. Separately, a pregnant Group C candidate was declared permanently unfit.\n- *Audit Answer*:\n  1. Under **SR 4A**, exemption applies **only up to 3 months**. Once extended beyond 3 months on `1st August`, obtaining a Medical Fitness Certificate from **CMO/Civil Surgeon (`SR 4`)** and enclosing the Appointing Authority's verification certificate on the pay bill (**CGAR Rule 66**) became **mandatory**.\n  2. Declaring a pregnant candidate permanently unfit is **illegal**—she must be declared **temporarily unfit**, post kept reserved, and re-examined **6 weeks after confinement**, preserving her original seniority!",
+            "content": "",
             "gist": [
               "FR 10: Medical Certificate of Fitness is mandatory before first appointment to Government service.",
               "SR 4: Medical Board for Group A; Civil Surgeon/CMO/DMO for Group B; Medical Officer/AMA for Group C.",
@@ -2167,13 +2215,20 @@ window.SAS_CURRICULUM = [
                 "def": "FR 10 mandates production of medical fitness certificate prior to drawing first pay. Signed by Medical Board for Group A"
               }
             ],
-            "sourceDoc": "FR 10 & Supplementary Rules SR 3, SR 4, SR 4A"
+            "sourceDoc": "FR 10 & Supplementary Rules SR 3, SR 4, SR 4A",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "FR 10 & SR 3-4A: Medical Certificate of Fitness on First Entry",
+                "file": "data/chapters/pc4_s1_c5_ch1.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c6",
             "chapterNum": 6,
             "title": "2. Fundamental Rules & Supplementary Rules (Part II): Travelling Allowance Rules",
-            "content": "# 📖 FR & SR Part II: Travelling Allowance (TA) Rules (SR 17–195)\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 2.  \n> **Master Codal Authority**: Supplementary Rules **SR 17 to SR 195** (updated per **7th CPC / DoE OMs**).\n\n---\n\n## 🚆 Sub-topic 1: Core Principles, Five Kinds of TA & 7th CPC Entitlements\n### The Aspirant's Core Concept\nUnder **FR 44**, Travelling Allowance (TA) is a **compensatory allowance** granted to cover expenses incurred on travel in the public interest—it must **never become a source of profit** to the Government servant.\n\n### Five Kinds of TA (SR 21)\n1. **Permanent Travelling Allowance (PTA)**: Fixed monthly allowance for officers whose duties require constant touring within a defined jurisdiction.\n2. **Conveyance Allowance**: Granted for extensive local official journeys within headquarters.\n3. **Mileage Allowance**: Calculated by distance/fare for **Rail, Air, Road, or Sea** journeys.\n4. **Daily Allowance (DA)**: Uniform daily rate for **absence from Headquarters > 8 km** on official tour.\n5. **Actual Cost of Travelling**: Reimbursed only where specifically authorized by rules.\n\n### 7th CPC Travel & Composite Daily Allowance Entitlements\n| Pay Level | Rail / Air Entitlement | Hotel Ceiling (Reimbursement) | Food / Incidental (No Voucher Needed) |\n| :--- | :--- | :--- | :--- |\n| **Level 14 & above** | Air (Business/Club abroad; Economy/Business domestic as per rules); AC 1st Class | Up to **₹7,500/day** | **₹1,200/day** |\n| **Level 12 – 13A** | Air (Economy); AC 1st Class | Up to **₹4,500/day** | **₹1,000/day** |\n| **Level 9 – 11** | Air (Economy for Level 10+); AC 2-Tier | Up to **₹2,250/day** | **₹900/day** |\n| **Level 6 – 8** | AC 2-Tier (Air Economy for Level 6–8 subject to DoE distance/approval conditions) | Up to **₹750/day** | **₹800/day** |\n| **Level 5 & below** | AC 3-Tier / AC Chair Car / First Class | Up to **₹450/day** | **₹500/day** |\n\n### Daily Allowance Timing Slabs (Absence from Headquarters)\n- **< 6 hours**: **30%** of Food component\n- **6 to 12 hours**: **70%** of Food component\n- **> 12 hours**: **100%** of Food component *(plus Hotel reimbursement against GST-compliant bills if stayed overnight)*\n\n---\n\n## 📦 Sub-topic 2: Transfer Travelling Allowance (TTA — SR 116)\n### Entitlements on Transfer in Public Interest\n1. **Composite Transfer Grant (CTG)**:\n   - **80% of last month's Basic Pay** (100% if transferred to/from **Andaman & Nicobar** or **Lakshadweep**).\n   - **Same Station / No Change of Residence**: **Nil** (if no change of residence; **1/3rd of 80%** only where change of residence is involved within same station/20 km!).\n   - **Own-Request Transfer**: **ZERO TTA** and **ZERO Joining Time**!\n2. **Journey Fare**: Self + dependent family members by entitled class.\n3. **Carriage of Personal Effects**: Up to **6,000 kg** (Level 6 & above) @ **₹50/km**; **3,000 kg** (Level 5) @ **₹25/km**; **1,500 kg** (Level 4 & below) @ **₹15/km**.\n4. **Personal Conveyance**: Actual cost of transporting 1 Motor Car / Motorcycle/Scooter.\n\n---\n\n## ⏰ Sub-topic 3: Claim Time Limits, Authorized Air Agencies & Audit Traps\n1. **Strict Time Limit for TA Claims (`SR 194A` / DoE OM)**:\n   - Tour TA, Transfer TA, and Retirement TA claims **must be submitted within 60 days** from the date of completion of the journey! Claims preferred after 60 days **stand forfeited**.\n   - *(For **LTC**: **30 days** if advance was drawn; **60 days** if no advance was drawn!)*\n2. **Mandatory Authorized Air Travel Agencies (DoE OM)**:\n   - Government air tickets must be booked **only through the 3 authorized agencies**: **(i) Balmer Lawrie**, **(ii) Ashok Travels**, or **(iii) IRCTC** at the **cheapest available economy fare** (booking via private portals like MakeMyTrip/Goibibo without MoF exemption is an **audit objection**).\n3. **TA on Retirement (`SR 147`)**: Admissible to settle anywhere in India (same as TTA) if journey is performed within **1 year** of retirement.\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenarios on Travelling Allowance (TA)\n### Case Study 1 (Own-Request Transfer & Late Claim)\n- *Facts*: An official transferred `1,200 km` **at his own request** claimed Composite Transfer Grant (**80% of Basic Pay**) and Joining Time. Another official on official tour submitted his Tour TA bill **75 days** after returning to headquarters, having booked his air ticket via a private travel app (`MakeMyTrip`) at `₹2,000` cheaper than IRCTC.\n- *Audit Answer*:\n  1. **Own-Request Transfer**: **Zero TTA (0% CTG)** and **Zero Joining Time** are admissible!\n  2. **75-Day Delayed Tour TA**: Under **SR 194A / DoE OM**, TA claims not preferred within **60 days** of journey completion **stand forfeited**.\n  3. **Private Air Portal**: Air tickets must be booked **only through Balmer Lawrie, Ashok Travels, or IRCTC**; private portal bookings without MoF exemption are **disallowed in audit**!\n\n### Case Study 2 (Daily Allowance Timing Slabs)\n- *Facts*: An officer in Level 10 left HQ at `08:00 AM` and returned at `05:30 PM` same day (`9.5 hours` absence, distance `45 km`) and claimed `100%` of Food DA (`₹900`).\n- *Audit Answer*: Since absence from HQ is between **6 and 12 hours**, only **70% of Food DA (`₹630`)** is admissible (`<6 hrs = 30%`, `6–12 hrs = 70%`, `>12 hrs = 100%`).",
+            "content": "",
             "gist": [
               "FR 44: TA is compensatory and must never be a source of profit.",
               "5 Kinds of TA (SR 21): PTA, Conveyance Allowance, Mileage Allowance, Daily Allowance, Actual Cost.",
@@ -2195,13 +2250,35 @@ window.SAS_CURRICULUM = [
                 "def": "TA entitlements depend on Pay Matrix Levels. Composite Transfer Grant (CTG) is 80% of basic pay on inter-station transfe"
               }
             ],
-            "sourceDoc": "FR & SR Part II (TA Rules) & 7th CPC DoE OMs"
+            "sourceDoc": "FR & SR Part II (TA Rules) & 7th CPC DoE OMs",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "SR Part I (SR 1-34): Definitions, Grades & Daily Allowance",
+                "file": "data/chapters/pc4_s1_c6_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "SR Part II (SR 35-113): Journeys on Tour, Mileage, Rail/Air & Conveyance",
+                "file": "data/chapters/pc4_s1_c6_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "SR Part III (SR 114-164): TA on Transfer, Retirement & Controlling Officer",
+                "file": "data/chapters/pc4_s1_c6_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "SR Part IV (SR 165-195): Special Journeys, Foreign Service & Training",
+                "file": "data/chapters/pc4_s1_c6_ch4.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c7",
             "chapterNum": 7,
             "title": "3. Fundamental Rules & Supplementary Rules (Part III): CCS (Leave) Rules 1972",
-            "content": "# 📖 FR & SR Part III: CCS (Leave) Rules, 1972\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 3.  \n> **Master Codal Authority**: Central Civil Services (Leave) Rules, 1972 (Rules 1 to 65).\n\n---\n\n## 📜 Sub-topic 1: General Leave Principles & Controls (Rules 7–15)\n### The Aspirant's Core Concept\n- **Rule 7 — Leave Not a Right**: **Leave cannot be claimed as of right**. When the exigencies of public service so require, leave of any kind may be **refused or revoked** by the authority competent to grant it (though the authority cannot alter the *kind* of leave applied for without employee consent).\n- **Rule 10 — Conversion of One Kind of Leave into Another**: At the request of a Government servant made **within 30 days** of joining duty, the sanctioning authority may retrospectively commute one kind of leave due into another (e.g., EL into Commuted Leave on MC)—*cannot* be converted after retirement.\n- **Rule 11 — Combination of Holidays & Leave**: Holidays/Sundays may be **prefixed** or **suffixed** to leave; intermediate holidays count as part of leave (except Prefix/Suffix).\n- **Rule 12 — Maximum Continuous Absence**: Same as **FR 18**—no Government servant shall be granted leave of any kind for a continuous period exceeding **5 years**.\n- **Rule 23 — Recall from Leave**: On compulsory recall to duty before expiry of leave, period from the start of return journey is treated as **duty** (and TA is admissible).\n\n---\n\n## 📅 Sub-topic 2: Earned Leave, Half Pay Leave, Commuted Leave & LND (Rules 26–31)\n| Leave Type | Credit Rate & Ceiling | Key Conditions, Deductions & Worked Rules |\n| :--- | :--- | :--- |\n| **Earned Leave (EL) — Rule 26** | **30 days/year**: credited in advance as **15 days on 1st Jan** + **15 days on 1st Jul** (`2.5 days` per completed month). **Max Accumulation: 300 days** *(+15 days kept separately under 300+15 rule)*. | **Max at a time**: **180 days** (up to 300 days as Leave Preparatory to Retirement). **Deduction**: Reduced by **1/10th of Extraordinary Leave (EOL)** or *dies-non* availed in the preceding half-year (**max 15 days** deduction). |\n| **Half Pay Leave (HPL) — Rule 29** | **20 days/year**: **10 days on 1st Jan** + **10 days on 1st Jul** (`5/3 days` per completed month). **No upper limit** on accumulation! | **Deduction**: Reduced by **1/18th of dies-non** period in preceding half-year. Leave salary = **50% of pay**. |\n| **Commuted Leave — Rule 30** | Up to **half of HPL due** may be commuted into full-pay leave (**2 days HPL debited for 1 day Commuted Leave**). | Normally granted on **Medical Certificate (MC)**; up to **90 days** in entire service allowed **without MC** for approved study/training in public interest. |\n| **Leave Not Due (LND) — Rule 31** | Granted when **no HPL is at credit**, up to **360 days in entire service**, strictly on **Medical Certificate** to **permanent** staff (when reasonable prospect of return exists). | Debited against future HPL earned (`10+10/yr`). If employee **resigns/retires voluntarily** before wiping out negative HPL, leave salary for unadjusted LND **must be refunded**! |\n\n---\n\n## 👶 Sub-topic 3: Special Leaves — Maternity, Paternity, CCL, EOL & Study Leave\n1. **Extraordinary Leave (EOL — Rule 32)**: Granted when no other leave is admissible (or on written request). Carries **zero leave salary**. Does NOT count for increment/pension **unless** granted on Medical Certificate, for higher scientific/technical studies, or due to civil commotion.\n2. **Maternity Leave (Rule 43)**: **180 days** on full pay for female Government servants with **fewer than 2 surviving children** (not debited to leave account). Also **45 days** in entire service for miscarriage/abortion (irrespective of surviving children).\n3. **Paternity Leave (Rule 43-A)**: **15 days** on full pay for male Government servants with **< 2 surviving children**, to be availed within **6 months** from date of delivery/adoption (also 15 days on adoption of child < 1 yr).\n4. **Child Care Leave (CCL — Rule 43-C)**:\n   - Up to **730 days (2 years)** in entire service for female employees (and **single male parents**) to look after **two eldest surviving children** up to **18 years** of age (**no age limit** for a child with **40%+ disability**).\n   - **Salary Slab**: **100% of leave salary for first 365 days**; **80% of leave salary for next 365 days**!\n   - Cannot be demanded as a matter of right; may be availed in max 3 spells per calendar year (6 spells for single mothers).\n5. **Study Leave (Rule 50)**: Up to **24 months** in entire service (**36 months** for CHS/medical officers) for courses of direct advantage to public service; requires **5 years** minimum service and execution of a **Service Bond** (usually 3 years).\n\n---\n\n## 💰 Sub-topic 4: Leave Encashment Rules (Rule 38-A & Rule 39)\n- **Encashment on Retirement / Superannuation (Rule 39)**: Cash equivalent of **EL + HPL** at credit, subject to an overall ceiling of **300 days** (`Formula = (Basic Pay + DA) / 30 × Days`). HPL is encashed **without commutation** only to make up the shortfall if EL < 300 days!\n- **Encashment While in Service on LTC (Rule 38-A)**: Up to **10 days EL** per LTC occasion (**max 60 days** in entire career), provided a minimum balance of **30 days EL** remains after encashment. **Crucial Rule**: LTC encashment **does NOT reduce** the 300-day retirement encashment ceiling!\n\n---\n\n## 📋 Sub-topic 5: SAS Case-Study Scenarios on CCS (Leave) Rules, 1972\n### Case Study 1 (EOL Deduction, Commuted Leave & LND Refund)\n- *Facts*: An employee had `295 days` EL on `31st December` and took `60 days` of ordinary EOL during `Jan–June`. On `1st July`, the establishment clerk credited full `15 days` EL (`295 + 15 = 310`). Later, the employee took `60 days` of **Leave Not Due (LND)** and resigned voluntarily without earning future HPL.\n- *Audit Answer*:\n  1. Under **Rule 26**, advance credit of `15 days` on 1st July is reduced by **1/10th of EOL** (`60 / 10 = 6 days`), so only **`15 − 6 = 9 days`** should be credited! Also, EL cannot exceed **`300 + 15`** (the 15 advance days are kept separately and lapse if not used before next half-year).\n  2. Under **Rule 31**, if an employee **resigns voluntarily** before wiping out negative HPL from LND, the leave salary paid for the unadjusted LND **must be refunded**!\n\n### Case Study 2 (Child Care Leave & LTC Encashment)\n- *Facts*: A female employee with `35 days` EL at credit encashed `10 days` EL for LTC (`Rule 38-A`), leaving `25 days` EL balance. She also applied for `400 days` of CCL (`Rule 43-C`) at `100%` salary.\n- *Audit Answer*:\n  1. Under **Rule 38-A**, **at least 30 days EL must remain** at credit *after* encashment (`35 − 10 = 25 < 30` → only `5 days` could be encashed, or none if 10 needed!).\n  2. Under **Rule 43-C**, CCL pays **100% for the first 365 days** and **80% for days `366–400`** (not 100% for all 400 days!).",
+            "content": "",
             "gist": [
               "Rule 7: Leave cannot be claimed as a matter of right; Rule 11: Max continuous leave = 5 years.",
               "Earned Leave (Rule 26): 30 days/yr (15 Jan + 15 Jul), max accumulation 300 days (+15), max at a time 180 days; reduced by 1/10th of EOL.",
@@ -2223,13 +2300,50 @@ window.SAS_CURRICULUM = [
                 "def": "EL: 30 days/yr (max 300 days). HPL: 20 days/yr. Maternity: 180 days. Paternity: 15 days. Child Care Leave: 730 days (100"
               }
             ],
-            "sourceDoc": "CCS (Leave) Rules, 1972 (Rules 1-65)"
+            "sourceDoc": "CCS (Leave) Rules, 1972 (Rules 1-65)",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "CHAPTER I- Preliminary",
+                "file": "data/chapters/pc4_s1_c7_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "CHAPTER II- General Conditions",
+                "file": "data/chapters/pc4_s1_c7_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "CHAPTER III- Grant of and return from leave",
+                "file": "data/chapters/pc4_s1_c7_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "CHAPTER IV – Kinds of leave due and Admissible",
+                "file": "data/chapters/pc4_s1_c7_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "CHAPTER V – Special kinds of leave other than study leave",
+                "file": "data/chapters/pc4_s1_c7_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "CHAPTER VI – Study Leave",
+                "file": "data/chapters/pc4_s1_c7_ch6.json"
+              },
+              {
+                "id": "ch7",
+                "label": "CHAPTER VII - Miscellaneous",
+                "file": "data/chapters/pc4_s1_c7_ch7.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c8",
             "chapterNum": 8,
             "title": "4. Central Civil Services (Joining Time) Rules",
-            "content": "# 📖 Central Civil Services (Joining Time) Rules, 1979 — Complete Guide\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 4.  \n> **Master Codal Authority**: Central Civil Services (Joining Time) Rules, 1979 (Rules 1 to 8, effective `8th May 1979`).\n\n---\n\n## 🚆 Sub-topic 1: Scope, Eligibility & Exclusions (Rules 2–5)\n### The Aspirant's Core Concept\n**Joining Time (`FR 9(6)`)** is the authorized transit/preparation period granted to a Government servant on **transfer in public interest** to join a new post at the same or a new station. It **counts as Duty** for pay, increments, leave, and pension!\n\n### Admissible vs. Inadmissible Cases\n| Scenario | Joining Time Admissible? | Governing Rule |\n| :--- | :--- | :--- |\n| **Transfer in Public Interest** (same or new station) | **YES** (full scale under Rule 5(4)) | Rule 4(1) |\n| **Appointment to Another Govt Post via Competitive Exam / Interview** | **YES** *(for permanent/quasi-permanent servants, or temporary servants with **>= 3 years** continuous service)* | Rule 4(2) |\n| **Surplus Staff Redeployed** | **YES** (full scale) | Rule 4(3) |\n| **Transfer at Own Request** | **NO (Zero Joining Time & Zero TTA)** — must take regular leave due | Rule 4(1) Proviso |\n| **Temporary Transfer <= 180 Days** | **NO formal Joining Time** — only actual journey/transit time as on tour | Rule 4(4) |\n| **Fresh Direct Recruits** (not already in Govt service) | **NO** | Rule 4 |\n\n---\n\n## 📅 Sub-topic 2: Distance & Mode-Based Joining Time Scale (Rule 5(4))\n### Complete Statutory Scale (Exam Must-Memorize!)\n| Distance Between Old & New Headquarters | Surface Travel (Rail / Road) | Air Travel (Mandated / Permitted) |\n| :--- | :--- | :--- |\n| **Same Station** *(or distance <= 8 km / no change of residence)* | **1 Day** *(holiday counts as part of this 1 day)* | **1 Day** |\n| **1,000 km or less** | **10 Days** | **10 Days** |\n| **More than 1,000 km up to 2,000 km** | **12 Days** | **10 Days** |\n| **More than 2,000 km** | **15 Days** | **12 Days** |\n\n*(Note: When transfer involves **both** surface and air travel, or travel to/from **remote/North-East/Island** stations without regular rail/air links, competent authority may allow actual transit + preparation days within limits; **extension of joining time** up to **30 days** can be granted by **HoD** in exceptional circumstances, and beyond 30 days by **Ministry/Department**.)*\n\n### Commencement & Holiday Suffix Rules (Rule 5(1)–(3))\n- **Forenoon Relinquishment**: Joining time commences from the **same day** if charge is handed over in the **forenoon**.\n- **Afternoon Relinquishment**: Joining time commences from the **following day** if charge is handed over in the **afternoon**.\n- **Holidays**: Sundays/public holidays **falling at the end** of joining time may be **suffixed**; holidays **falling in the middle** count as part of joining time!\n\n---\n\n## ➕ Sub-topic 3: Crediting Unavailed Joining Time to EL & Joining Time Pay (Rules 6–7)\n### 1. Rule 6 — Credit of Unavailed Joining Time to Earned Leave (With Worked Example!)\n- **Rule**: When a Government servant is ordered to join the new post **without availing full joining time**, OR **voluntarily joins early**, the **unavailed days of joining time** (`Admissible Days − Actual Days Availed`) are **credited to their Earned Leave (EL) account**, subject to the **300-day EL accumulation ceiling**!\n- **Worked Example**:\n  - An AAO is transferred `1,450 km` in public interest (entitled to **12 days** by rail). They relinquish charge on `10th July (Afternoon)` → joining time starts `11th July`.\n  - They travel and join the new office on `14th July (Forenoon)`.\n  - Actual joining time availed = `11, 12, 13 July` = **3 days**.\n  - Unavailed joining time = `12 − 3 = 9 days` → **9 days credited to EL account**!\n  - *(Exception: If transferred within the **same station** where only **1 day** is admissible and they join next day, `1 − 1 = 0` days credited; if they join same afternoon/morning without taking the 1 day, **1 day** can be credited if not availed.)*\n\n### 2. Rule 7 — Joining Time Pay & Overstayal\n- **Joining Time Pay**: Entitled to pay **equal to the pay drawn before relinquishment of charge** at the old station (plus DA, and HRA/CCA as admissible under rules; **no Conveyance/Permanent TA**).\n- **Overstayal**: Overstayal of joining time without valid extension is treated as **misbehaviour** or regularized against leave due (if justified) or **dies-non**.\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenario on Joining Time (1979 Rules)\n- *Case Study*: An officer posted in Delhi was transferred in public interest to Bengaluru (`~2,150 km`, air travel permitted). He handed over charge on **`5th June (Afternoon)`** and joined Bengaluru on **`10th June (Forenoon)`**. How much Joining Time is admissible, and how many days are credited to his EL account (assume existing EL = `294 days`)?\n- *Solution*:\n  1. Under **Rule 5(4)**, for distance **> 2,000 km** where **air travel is permitted/mandated**, admissible Joining Time = **12 days** (not 15 days, which is for rail/surface!).\n  2. Since charge was relinquished on `5th June (Afternoon)`, Joining Time starts on **`6th June`**. Joining on `10th June (FN)` means actual Joining Time availed = `6, 7, 8, 9 June` = **4 days**.\n  3. Unavailed Joining Time = `12 − 4 = 8 days`. Under **Rule 6**, `8 days` are credited to EL—**subject to the 300-day cap**! Since existing EL is `294`, only **`6 days`** can be added (`294 + 6 = 300`), and `2 days` lapse.",
+            "content": "",
             "gist": [
               "CCS (Joining Time) Rules 1979 grant joining time on transfer in public interest (zero on own-request or <=180-day temporary transfer).",
               "Scale by distance: Same station = 1 day; <=1,000 km = 10 days; 1,001-2,000 km = 12 days (10 by air); >2,000 km = 15 days (12 by air).",
@@ -2248,13 +2362,20 @@ window.SAS_CURRICULUM = [
                 "def": "Joining time: 10 days (<=1000 km), 12 days (1001-2000 km), 15 days (>2000 km), and 1 day within same station. Unavailed "
               }
             ],
-            "sourceDoc": "CCS (Joining Time) Rules, 1979"
+            "sourceDoc": "CCS (Joining Time) Rules, 1979",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "CCS (Joining Time) Rules, 1979 & FR 105-108 / SR 293-302",
+                "file": "data/chapters/pc4_s1_c8_ch1.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c9",
             "chapterNum": 9,
             "title": "5. Central Civil Services (Classification, Control and Appeal Rules)",
-            "content": "# 📖 CCS (Classification, Control and Appeal) Rules, 1965 — Complete Guide\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 5.  \n> **Master Codal Authority**: Central Civil Services (CCA) Rules, 1965 (Rules 1 to 35) & **Article 311** of the Constitution.\n\n---\n\n## ⚖️ Sub-topic 1: Constitutional Safeguards (Article 311) & Classification of Posts\n### Article 311 Bedrock Protections\n1. **Article 311(1)**: No member of a civil service of the Union/State shall be **dismissed or removed** by an authority **subordinate** to that by which they were appointed.\n2. **Article 311(2)**: No dismissal, removal, or reduction in rank except after an **inquiry** in which they are informed of the charges and given a **reasonable opportunity of being heard** in respect of those charges.\n   - **Three Constitutional Exceptions (`Art. 311(2) Second Proviso`)**: (a) Conviction on a criminal charge, (b) Disciplinary Authority records in writing that holding an inquiry is **not reasonably practicable**, (c) President/Governor is satisfied it is not expedient in the interest of **security of the State**.\n\n### Classification of Civil Services (Rule 6)\nCentral Civil Services/Posts are classified into **Group A**, **Group B**, and **Group C** (erstwhile Group D merged into Group C under 6th CPC).\n\n---\n\n## ⏸️ Sub-topic 2: Suspension Rules & 90-Day Mandatory Review (Rule 10)\n1. **When Suspension May Be Ordered (`Rule 10(1)`)**:\n   - Disciplinary proceeding is **contemplated or pending**; OR\n   - Engaged in activities **prejudicial to the security of the State**; OR\n   - Case in respect of any criminal offence is under **investigation, inquiry, or trial**.\n2. **Deemed Suspension (`Rule 10(2)`)**: Automatically deemed suspended w.e.f. date of detention if detained in custody (police/judicial) for a period **exceeding 48 hours**, OR upon conviction for an offence resulting in imprisonment **> 48 hours**.\n3. **Mandatory 90-Day Review (`Rule 10(6)–(7)`)**:\n   - An order of suspension **shall NOT be valid after 90 days** unless it is **reviewed and extended** by a **Suspension Review Committee** **before the expiry of 90 days**!\n   - Each extension cannot exceed **180 days at a time**.\n   - *(Exam Trap: For **Deemed Suspension** when the employee is in custody, the 90-day clock starts from the **date of release from detention / intimation to office**!)*\n\n---\n\n## 🔨 Sub-topic 3: Minor vs. Major Penalties (Rule 11)\n| Minor Penalties (`Rule 11(i)–(iv)`) | Major Penalties (`Rule 11(v)–(ix)`) |\n| :--- | :--- |\n| **(i) Censure** (formal written reprimand entered in APAR/dossier). | **(v) Reduction to a lower stage** in time-scale for a specified period (order must state whether increments earned during reduction & whether it postpones future increments). |\n| **(ii) Withholding of promotion** for a specified period. | **(vi) Reduction to lower time-scale, grade, post, or service** (ordinarily a bar to promotion). |\n| **(iii) Recovery from pay** of whole/part of any pecuniary loss caused to Government by **negligence or breach of orders**. | **(vii) Compulsory Retirement** *(entitled to pension/gratuity unless reduced up to 1/3rd by competent authority under **Rule 40 CCS Pension**)*. |\n| **(iii-a) Reduction to a lower stage by ONE stage** for **<= 3 years**, **without cumulative effect** & **not adversely affecting pension**. | **(viii) Removal from service** *(does **NOT** disqualify for future Government employment)*. |\n| **(iv) Withholding of increments of pay** (without cumulative effect). | **(ix) Dismissal from service** *(**DISQUALIFIES** for future Government employment)*. |\n\n- **What Are NOT Penalties (`Rule 11 Explanation`)**: Issue of **Warning / Recordable Warning**, **Suspension**, **Termination during probation**, **Non-promotion on merit**, and **Premature Retirement under FR 56(j)** are **NOT penalties**!\n\n---\n\n## 📋 Sub-topic 4: Inquiry Procedures (Rules 14–16), Appeals & Revision (Rules 23–29)\n1. **Rule 16 — Minor Penalty Procedure**: Issue Memorandum of Imputations → **10 days** for written statement → DA passes reasoned speaking order. *(Oral inquiry under Rule 14 is mandatory if withholding increment > 3 years, with cumulative effect, or likely to affect pension!)*\n2. **Rule 14 — Major Penalty Procedure**:\n   - **Charge-Sheet (`Rule 14(3)`)**: Articles of Charge + Statement of Imputations + List of Documents + List of Witnesses → **15 days** to file Written Statement of Defence.\n   - **Appointment of IO & PO**: Inquiry Officer (IO) + Presenting Officer (PO); charged officer entitled to a **Defence Assistant** (serving/retired Govt servant).\n   - **Ex-parte Inquiry**: Permitted if charged officer deliberately fails to appear despite notice.\n   - **Rule 14(24) Target**: Inquiry should ordinarily be completed within **6 months** from date of appointment of IO (extendable by max 6 months at a time for recorded reasons).\n   - **Rule 15 — Action on IO Report & Disagreement Note**: If DA **disagrees** with IO's favourable finding on any article of charge, DA **must record tentative reasons for disagreement (Disagreement Note)** and supply it with the IO Report to the charged officer (**15 days** for representation) before imposing any penalty!\n3. **Consultation with UPSC**: Mandatory before passing Presidential penalty orders for Group A/other specified cases.\n4. **Rule 25 (Appeal) & Rule 29 (Revision)**:\n   - **Appeal Limitation**: **45 days** from receipt of penalty order.\n   - **Revision**: Within **6 months** (for Appellate/Head of Dept; **no time limit** for President).\n\n---\n\n## 📋 Sub-topic 5: SAS Case-Study Scenarios on CCS (CCA) Rules, 1965\n### Case Study 1 (Disagreement Note & Subordinate Dismissal)\n- *Facts*: An AAO was appointed by the **Accountant General (AG)**. Following a Rule 14 inquiry, the Inquiry Officer held **Article I Not Proved**. The **Senior Deputy Accountant General (Sr. DAG)**—without issuing any Disagreement Note—passed an order of **Removal from Service**.\n- *Audit Answer*: Order is **void ab initio** on two constitutional/statutory grounds: (1) Under **Article 311(1)**, an authority **subordinate** to the Appointing Authority (Sr. DAG is subordinate to AG) **cannot** pass an order of Removal/Dismissal; (2) Under **Rule 15(2)**, if the Disciplinary Authority disagrees with the IO's favourable finding, it **must** record tentative reasons in a **Disagreement Note** and give the charged officer **15 days** to represent before imposing penalty.\n\n### Case Study 2 (48-Hour Detention & Appeal Limitation)\n- *Facts*: An official was arrested on `1st May 10:00 AM` and released on bail on `3rd May 04:00 PM` (`54 hours` in custody). What is his status, and within how many days can he appeal a subsequent penalty?\n- *Audit Answer*: Detained **> 48 hours** → **Deemed Suspended w.e.f. `1st May`** under **Rule 10(2)** (requires Review Committee extension within **90 days** of release/intimation). Appeal against any penalty must be filed within **45 days** (`Rule 25`).",
+            "content": "",
             "gist": [
               "Article 311: Dismissal/removal cannot be by authority subordinate to Appointing Authority; inquiry & hearing mandatory.",
               "Rule 10(2) Deemed Suspension: Custody > 48 hours; Rule 10(7): Suspension invalid after 90 days unless extended by Review Committee.",
@@ -2276,13 +2397,80 @@ window.SAS_CURRICULUM = [
                 "def": "Rule 11 defines 5 Minor penalties (censure, recovery, withholding increment) and 5 Major penalties (demotion, compulsory"
               }
             ],
-            "sourceDoc": "CCS (CCA) Rules, 1965 (Rules 1-35)"
+            "sourceDoc": "CCS (CCA) Rules, 1965 (Rules 1-35)",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "PART I —GENERAL",
+                "file": "data/chapters/pc4_s1_c9_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "PART II – CLASSIFICATION",
+                "file": "data/chapters/pc4_s1_c9_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "PART III – APPOINTING AUTHORITY",
+                "file": "data/chapters/pc4_s1_c9_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "PART IV – SUSPENSION",
+                "file": "data/chapters/pc4_s1_c9_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "PART V – PENALTIES AND DISCIPLINARY AUHTORITIES",
+                "file": "data/chapters/pc4_s1_c9_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "PART VI – PROCEDURE FOR IMPOSING PENALTIES",
+                "file": "data/chapters/pc4_s1_c9_ch6.json"
+              },
+              {
+                "id": "ch7",
+                "label": "PART VII – APPEALS",
+                "file": "data/chapters/pc4_s1_c9_ch7.json"
+              },
+              {
+                "id": "ch8",
+                "label": "PART VIII—REVISION AND REVIEW",
+                "file": "data/chapters/pc4_s1_c9_ch8.json"
+              },
+              {
+                "id": "ch9",
+                "label": "PART IX – MISCELLANEOUS",
+                "file": "data/chapters/pc4_s1_c9_ch9.json"
+              },
+              {
+                "id": "ch10",
+                "label": "PART II – Central Civil Services, Group ‘B’",
+                "file": "data/chapters/pc4_s1_c9_ch10.json"
+              },
+              {
+                "id": "ch11",
+                "label": "PART III – Central Civil Services, Group ‘C’",
+                "file": "data/chapters/pc4_s1_c9_ch11.json"
+              },
+              {
+                "id": "ch12",
+                "label": "PART IV – Central Civil Services, Group ‘D’",
+                "file": "data/chapters/pc4_s1_c9_ch12.json"
+              },
+              {
+                "id": "ch13",
+                "label": "PART V – Civil Posts in Defence Services",
+                "file": "data/chapters/pc4_s1_c9_ch13.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c10",
             "chapterNum": 10,
             "title": "6. Central Civil Services (Conduct) Rules",
-            "content": "# 📖 CCS (Conduct) Rules, 1964 — Complete Rule-by-Rule Guide\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 6.  \n> **Master Codal Authority**: Central Civil Services (Conduct) Rules, 1964 (Rules 1 to 25).\n\n---\n\n## 🛡️ Sub-topic 1: Core Integrity, Courtesy, POSH & Political Neutrality (Rules 3–7)\n### The Aspirant's Core Concept\n- **Rule 3(1) — Bedrock Duties**: Every Government servant shall at all times:\n  1. Maintain **absolute integrity**;\n  2. Maintain **devotion to duty**; and\n  3. Do **nothing which is unbecoming of a Government servant**.\n  *(Rule 3 also mandates **political neutrality**, **accountability**, **courtesy**, **responsiveness to public**, **high ethical standards**, and **avoiding conflict of interest**.)*\n- **Rule 3-A — Promptness & Courtesy**: No dilatory tactics; must act courteously with citizens and MPs/MLAs.\n- **Rule 3-B — Observance of Government Policies**: Must act in accordance with Government policies regarding age of marriage, preservation of environment, protection of wildlife, and cultural heritage.\n- **Rule 3-C — Prohibition of Sexual Harassment (POSH)**: Strictly prohibits sexual harassment of any woman at workplace. Complaint inquired into by **Internal Complaints Committee (ICC)**, whose report is treated as the **Inquiry Report under Rule 14 of CCS (CCA) Rules**!\n- **Rule 4 — Employment of Near Relatives**: Group A officers must **not** use official position to secure employment for family members in any company/firm having official dealings; must obtain **prior sanction** if son/daughter/dependent accepts employment in a firm having official dealings with their office.\n- **Rule 5 — Politics & Elections**: Prohibited from being a member of any political party, canvassing, or assisting in election campaigns (may only exercise right to vote silently).\n- **Rule 7 — Demonstrations & Strikes**: Strictly prohibited from participating in any **strike** (including *mass casual leave*, *pen-down*, *tool-down*, *go-slow*, or *gherao*) or demonstration prejudicial to public order or sovereignty.\n\n---\n\n## 🎁 Sub-topic 2: Gifts, Dowry, Speculation & Property Returns (Rules 13–18)\n### High-Frequency Monetary Limits & Deadlines (Exam Must-Memorize!)\n| Rule | Subject | Exact Monetary Ceiling & Reporting Mandate |\n| :--- | :--- | :--- |\n| **Rule 13 — Gifts (Near Relatives / Personal Friends)** | Weddings, anniversaries, funerals, religious functions | Must **report to Government** if value exceeds: **₹25,000** (Group A & B), **₹15,000** (Group C). |\n| **Rule 13 — Gifts (Other Persons)** | Casual acquaintances (NO official dealings) | Must **report to Government** if value exceeds: **₹5,000** (Group A & B), **₹2,000** (Group C). **ZERO gifts** may be accepted from anyone having **official dealings**! |\n| **Rule 13 — Foreign Dignitaries** | Gifts received while on official tour abroad | May retain up to **₹5,000** (or prescribed MEA limit); excess deposited in **Toshakhana** (or purchased by paying difference). |\n| **Rule 13-A — Dowry** | Giving, taking, or abetting dowry | **Strictly prohibited** (constitutes grave misconduct). |\n| **Rule 16 — Speculation & Investments** | Stock market / shares / debentures | **Frequent buying/selling (speculation)** is **strictly prohibited**. Genuine long-term investment allowed; must report annually if total share/debenture transactions exceed **6 months' Basic Pay** in a calendar year. |\n| **Rule 18(2) — Immovable Property** | Land, House, Flat (acquire or dispose) | **Prior intimation** required for every transaction (**prior sanction** if dealing with a person having official dealings). Group A & B officers must file **Annual Immovable Property Return (IPR)** by **31st January**! |\n| **Rule 18(3) — Movable Property** | Car, Bike, Jewellery, Shares, Insurance, Loans | Report within **1 month** if transaction value exceeds **2 months' Basic Pay**! *(Prior sanction required if with person having official dealings).* |\n\n---\n\n## 🚫 Sub-topic 3: Communication, Trade, Bigamy, Alcohol & Child Labour (Rules 8–22A)\n- **Rule 8 & 9 — Connection with Press/Media & Criticism of Govt**: Cannot own/edit a newspaper or make public statements/social-media posts criticizing Government policy without prior sanction.\n- **Rule 11 — Unauthorised Communication**: Cannot share official documents or information with unauthorized persons (subject to **RTI Act, 2005**).\n- **Rule 15 — Private Trade or Employment**: Cannot engage in private trade, business, or outside employment without **previous sanction**; must report if any family member runs a business having official dealings with the officer's office.\n- **Rule 19 — Vindication of Official Acts**: Cannot go to Court or Press to vindicate official acts without **prior sanction** (deemed granted if no reply within **3 months**).\n- **Rule 21 — Bigamy**: Cannot contract a second marriage while first spouse is living without Government permission (even if permissible under personal law).\n- **Rule 22 — Intoxicating Drinks & Drugs**: Prohibited while on duty, in public places, or appearing in a state of intoxication in public.\n- **Rule 22-A — Prohibition of Child Labour**: Strictly prohibited from employing any child **below 14 years** of age for domestic or other work.\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenarios on CCS (Conduct) Rules, 1964\n### Case Study 1 (Gifts, Movable Property & Annual IPR)\n- *Facts*: A Group B officer (`Basic Pay ₹56,900`) received a `₹30,000` gold chain from his uncle on his wedding, accepted a `₹3,000` Diwali hamper from a vendor whose bills he passes, bought a used car for `₹1,50,000` without reporting it, and failed to file his IPR by `31st January`.\n- *Audit Answer*:\n  1. **Rule 13 (Wedding Gift from Near Relative)**: Value `₹30,000 > ₹25,000` (Group A/B limit) → **Must report to Government**!\n  2. **Rule 13 (Vendor Gift)**: **ZERO gifts** may be accepted from anyone having **official dealings** (even `₹3,000` is misconduct!).\n  3. **Rule 18(3) (Movable Property)**: `₹1,50,000 > 2 months' Basic Pay (₹1,13,800)` → **Must report within 1 month**!\n  4. **Rule 18(2)**: Group A & B officers must file **Annual IPR by 31st January**.\n\n### Case Study 2 (Mass Casual Leave & POSH Complaint)\n- *Facts*: Staff took **mass casual leave** to protest an office order, and separately a woman employee filed a workplace sexual harassment complaint.\n- *Audit Answer*: Mass casual leave is treated as a **strike** prohibited under **Rule 7**; the sexual harassment complaint (`Rule 3-C`) is inquired into by the **Internal Complaints Committee (ICC)**, whose report acts as the **Rule 14 Inquiry Report**.",
+            "content": "",
             "gist": [
               "Rule 3(1): Absolute integrity, devotion to duty, and nothing unbecoming of a Government servant.",
               "Rule 5 & 7: Strictly prohibited from political activity, elections, and strikes (including mass CL / pen-down).",
@@ -2304,13 +2492,25 @@ window.SAS_CURRICULUM = [
                 "def": "Rule 3: Absolute integrity. Rule 7: Bar on strikes. Rule 9: Bar on government criticism. Rule 13: Gift limits. Rule 15: "
               }
             ],
-            "sourceDoc": "CCS (Conduct) Rules, 1964 (Rules 1-25)"
+            "sourceDoc": "CCS (Conduct) Rules, 1964 (Rules 1-25)",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "Rules 1-10: General Conduct, Integrity, Political Neutrality & Strikes",
+                "file": "data/chapters/pc4_s1_c10_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "Rules 11-25: Gifts, Dowry, Private Trade, Property & Legal Proceedings",
+                "file": "data/chapters/pc4_s1_c10_ch2.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c11",
             "chapterNum": 11,
             "title": "7. General Provident Fund (Central Services) Rules",
-            "content": "# 📖 General Provident Fund (Central Services) Rules, 1960 — Complete Guide\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 7.  \n> **Master Codal Authority**: General Provident Fund (Central Services) Rules, 1960 (applicable to pre-01.01.2004 appointees).\n\n---\n\n## 💰 Sub-topic 1: Eligibility, Nomination & Subscription Ceilings (Rules 4–10)\n### The Aspirant's Core Concept\n**GPF (CS) Rules, 1960** apply to Central Civil Government servants appointed **before 1st January 2004** (employees joining on/after 01.01.2004 are governed by **NPS**). GPF balances are held in trust under **Public Account Major Head `8009`**.\n\n### Key Rules on Subscription & Nomination\n1. **Compulsory Eligibility (`Rule 4`)**: Compulsory after **1 year of continuous service** for all pre-2004 permanent/temporary Government servants.\n2. **Nomination (`Rule 5`)**:\n   - Must be filed in prescribed form conferring right to receive GPF balance on death.\n   - **Family Restriction**: If the subscriber has a **family**, nomination **cannot be made in favour of a non-family member**. Acquiring a family later (e.g., marriage) **automatically invalidates** an earlier non-family nomination!\n3. **Subscription Limits (`Rule 8`)**:\n   - **Minimum Monthly Subscription**: **6% of emoluments** (Basic Pay).\n   - **Maximum Subscription**: Up to **100% of emoluments**, subject to a **strict statutory annual ceiling of ₹5,00,000 (₹5 lakh) per financial year**! *(Excess deductions above ₹5 lakh/yr are stopped/refunded).*\n   - **Alteration**: Subscriber may **increase** subscription up to **twice** and **reduce** up to **once** during a financial year.\n   - **Mandatory Stoppage**:\n     - Compulsorily stops **3 months prior to date of superannuation** (to facilitate error-free final settlement on retirement day!).\n     - **Strictly stopped during suspension** (`FR 53`).\n\n---\n\n## 📈 Sub-topic 2: Interest Calculation, Advances & Part-Final Withdrawals (Rules 11–16)\n### 1. Interest (`Rule 11`)\n- Interest is calculated on **monthly closing balances** at rates notified quarterly by Ministry of Finance and credited annually at the end of the FY.\n- **4th-of-Month Rule**: Subscriptions recovered from salary (or deposited directly on/before **4th of the month**) earn interest for that full month!\n- **Post-Retirement Interest**: Continues up to **6 months** after retirement/quit if delay in payment is **not due to subscriber's fault** (beyond 6 months with Accounts Officer / Head of Dept sanction).\n\n### 2. Refundable Advance (`Rule 12`) vs. Part-Final Withdrawal (`Rule 15`)\n| Feature | Refundable Advance (`Rule 12`) | Part-Final Withdrawal (`Rule 15`) |\n| :--- | :--- | :--- |\n| **Eligibility** | Any time after joining GPF. | **Minimum 10 years of service** (or within **10 years before retirement**). |\n| **Permissible Purposes** | Illness, higher education, marriage/ceremonies, pilgrimage, **purchase of consumer durables** (TV/AC/laptop). | Illness, **housing/site purchase**, higher education, marriage, **motor vehicle purchase/repair**, **within 2 yrs of retirement (no reason needed!)**. |\n| **Maximum Limit** | **12 months' pay** OR **75% of GPF balance**, whichever is **less**. | Up to **75% of GPF balance** (up to **90% of balance** once within **2 years before superannuation**!). |\n| **Recovery** | Recovered in max **60 equal monthly installments** (no interest charged on advance, though lost interest!). | **Non-refundable** (never repaid to GPF). |\n| **Sanction Time Limit** | **15 days** normally (**7 days** in medical emergency). | **15 days** normally (**7 days** in medical emergency). |\n\n---\n\n## 🛡️ Sub-topic 3: Final Payment & Deposit Linked Insurance Scheme (Rule 33-B)\n- **Final Payment (`Rules 31–34`)**: On retirement, resignation, or death, the entire GPF balance + up-to-date interest is paid immediately to the subscriber or valid nominee without requiring a succession certificate.\n- **Deposit Linked Insurance Scheme (`DLIS — Rule 33-B`)**:\n  - If a subscriber **dies while in service** after completing at least **5 years** of service, an **additional tax-free insurance amount** equal to the **average balance in GPF during the preceding 36 months** is paid to the nominee/family, subject to a **maximum of ₹60,000** (provided prescribed minimum average balance was maintained).\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenarios on GPF (CS) Rules, 1960\n### Case Study 1 (₹5 Lakh Annual Cap, Final 3-Month Stoppage & DLIS)\n- *Facts*: A pre-2004 subscriber (`Basic Pay ₹90,000`) subscribed `₹50,000/month` (`₹6,00,000/year`) to GPF in FY 2024-25 and continued deductions in his **last 2 months** before retiring on `31st March 2025`.\n- *Audit Answer*:\n  1. Violates **Rule 8 Amendment**: Annual GPF subscription **cannot exceed ₹5,00,000 per FY**—deductions should have stopped once cumulative deposits hit `₹5 lakh`!\n  2. Violates **Rule 8 / Final Settlement Rule**: GPF subscription **compulsorily stops 3 months prior to superannuation** (`Jan, Feb, Mar 2025` deductions should not have been made).\n\n### Case Study 2 (Advance vs. Withdrawal & DLIS)\n- *Facts*: A subscriber with `12 years` service and `₹12 lakh` GPF balance (`Basic Pay ₹50,000`) wants a Refundable Advance (`Rule 12`) vs Part-Final Withdrawal (`Rule 15`) for daughter's marriage.\n- *Audit Answer*:\n  - **Refundable Advance (`Rule 12`)**: Max = `Min(12 × ₹50,000 = ₹6,00,000, 75% of ₹12L = ₹9,00,000)` = **₹6,00,000** (recoverable in max 60 installments).\n  - **Part-Final Withdrawal (`Rule 15`)**: Eligible (`>=10 yrs` service) for up to **75% of balance = ₹9,00,000** (non-refundable!).",
+            "content": "",
             "gist": [
               "Applicable to pre-01.01.2004 Central Govt appointees; accounted under Public Account Head 8009.",
               "Subscription (Rule 8): Min 6% of emoluments; Max ₹5,00,000 per FY; compulsorily stops 3 months before retirement & during suspension.",
@@ -2331,13 +2531,30 @@ window.SAS_CURRICULUM = [
                 "def": "GPF subscription: Min 6% max 100% of basic pay. Advances are repayable in 12-36 installments. Non-refundable withdrawals"
               }
             ],
-            "sourceDoc": "GPF (Central Services) Rules, 1960 (as amended)"
+            "sourceDoc": "GPF (Central Services) Rules, 1960 (as amended)",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "Rules 1-11: Constitution, Nominations & Subscriptions",
+                "file": "data/chapters/pc4_s1_c11_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "Rules 12-16B: Advances & Part-Final Withdrawals",
+                "file": "data/chapters/pc4_s1_c11_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "Rules 17-36: Final Payment, Death Cases & DLIS (Rules 33-33B)",
+                "file": "data/chapters/pc4_s1_c11_ch3.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c12",
             "chapterNum": 12,
             "title": "8. CCS Pension Rules 1972",
-            "content": "# 📖 CCS (Pension) Rules, 1972 & CCS (Pension) Rules, 2021 — Complete Guide\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 8.  \n> **Master Codal Authority**: CCS (Pension) Rules, 1972 (consolidated and replaced by **CCS (Pension) Rules, 2021** for pre-01.01.2004 appointees).\n\n---\n\n## 📜 Sub-topic 1: Qualifying Service, Emoluments & Classes of Pension\n### The Aspirant's Core Concept\nApplies to Central Civil Government servants appointed **on or before 31st December 2003**.\n- **Minimum Qualifying Service for Monthly Pension**: **10 years** (if `< 10 years`, only lump-sum **Service Gratuity** is payable—no monthly pension!).\n- **Rounding of Qualifying Service**: Fraction of a year `>= 3 months` counts as **1 completed 6-monthly period (SMP)**; `< 3 months` is ignored. *(Example: 28 yrs 4 months = 57 SMPs; 28 yrs 2 months = 56 SMPs.)*\n- **Emoluments for Pension**: **Last Basic Pay drawn** OR **average of last 10 months' Basic Pay**, whichever is **more beneficial** to the retiree.\n- **Monthly Basic Pension Formula**: `50% of Emoluments` *(Minimum **₹9,000/month**, Maximum **₹1,25,000/month** under 7th CPC)*.\n\n### Classes of Pension (Exam Classification)\n1. **Superannuation Pension**: On attaining age 60 (`FR 56(a)`).\n2. **Retiring Pension**: On premature/voluntary retirement (`FR 56(j)/(k)` or `Rule 43` after 20 yrs).\n3. **Invalid Pension**: On permanent mental/bodily incapacity (`Rule 39`—even `< 10 yrs` service gets 50% of emoluments if permanently incapacitated!).\n4. **Compensation Pension**: On abolition of permanent post where no alternative post is offered.\n5. **Compulsory Retirement Pension (`Rule 40`)**: Not less than **2/3rd** and not more than **full** pension/gratuity admissible on date of compulsory retirement.\n6. **Compassionate Allowance (`Rule 41`)**: Discretionary grant to a dismissed/removed servant in deserving hardship cases—**cannot exceed 2/3rd** of pension/gratuity!\n\n### Additional Quantum of Pension (Old Age)\n- **80 to <85 yrs**: `+20%` | **85 to <90 yrs**: `+30%` | **90 to <95 yrs**: `+40%` | **95 to <100 yrs**: `+50%` | **100+ yrs**: `+100%`.\n\n---\n\n## 💰 Sub-topic 2: Gratuity, Commutation & Family Pension (Worked Formulas)\n1. **Retirement Gratuity (`Rule 45`)**:\n   - `Formula = (Last Basic Pay + DA) × Completed 6-Monthly Periods (max 66) ÷ 4`\n   - Maximum **16.5 times** `(Basic Pay + DA)`, subject to **statutory ceiling of ₹20 lakh** (**enhanced to ₹25 lakh** w.e.f. `01.01.2024` when DA reached 50%!).\n   - *Worked Example*: Last Pay = `₹90,000`, DA = `50% (₹45,000)` → Emoluments = `₹1,35,000`. Service = 33 yrs (`66 SMPs`). Raw = `1,35,000 × 66 / 4 = ₹22,27,500` → Paid **₹22,27,500** (within ₹25 lakh cap!).\n2. **Death Gratuity (Multipliers by Service)**:\n   - `< 1 yr`: **2×** | `1 to <5 yrs`: **6×** | `5 to <11 yrs`: **12×** | `11 to <20 yrs`: **20×** | `>= 20 yrs`: **1/2 emoluments per SMP** (max **33×**, capped at ₹20/25 lakh).\n3. **Commutation of Pension (`CCS Commutation Rules, 1981`)**:\n   - Up to **40% of Basic Pension** may be commuted for lump sum: `40% × Basic Pension × 12 × Commutation Factor` *(e.g. `8.194` at age next birthday 61)*.\n   - **Restoration**: Commuted portion is **restored after 15 years** from the date of commutation payment!\n4. **Family Pension (`Rule 50`)**:\n   - **Normal Rate**: **30% of Last Pay Drawn** (min ₹9,000/month).\n   - **Enhanced Rate**: **50% of Last Pay Drawn** for **10 years** on death in service (**no 7-year minimum service requirement**!); on death after retirement, **7 years** or up to **age 67**, whichever is earlier.\n\n---\n\n## ⚖️ Sub-topic 3: Withholding Pension & Post-Retirement Restrictions (`Rule 8` / Old `Rule 9`)\n- **Rule 8 (Old Rule 9) — Exclusive Power of the President**: **Only the President** can withhold or withdraw pension or gratuity (wholly or partly, permanently or for a specified period) if the pensioner is found guilty of **grave misconduct or negligence** in departmental or judicial proceedings.\n- **The 4-Year Limitation Rule**: Departmental proceedings **cannot be instituted** after retirement in respect of an event that occurred **more than 4 years** before such institution, and always require **prior Presidential sanction**.\n- **Provisional Pension (`Rule 8(4)` / `Rule 62`)**: Paid at **100% of admissible pension** during pending departmental/judicial proceedings; **Gratuity is withheld** until final conclusion!\n- **Commercial Employment (`Rule 9` / Old `Rule 10`)**: Group A officers cannot accept commercial employment within **1 year** of retirement without prior Government permission.\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenarios on CCS (Pension) Rules\n### Case Study 1 (Gratuity, Commutation & Family Pension Calculation)\n- *Facts*: A pre-2004 officer retires on `31st May 2025` at age 60 with `Last Basic Pay = ₹1,00,000`, `DA = 50% (₹50,000)`, and **31 years 4 months** of qualifying service. Calculate his Basic Pension, Max Commuted Value (`factor 8.194`), Retirement Gratuity, and Normal Family Pension.\n- *Solution*:\n  1. **Qualifying Service (`SMPs`)**: `31 yrs 4 months` → `4 months >= 3 months` rounds up to **63 SMPs** (`31.5 yrs`).\n  2. **Basic Pension**: `50% × ₹1,00,000` = **₹50,000/month** (`+50%` DR).\n  3. **Max Commutation (`40%`)**: `40% × ₹50,000 = ₹20,000/month` commuted. Lump sum = `20,000 × 12 × 8.194 = ₹19,66,560`. Reduced pension = `₹30,000/month` (+ DR on full `₹50,000`!); restored after **15 years**.\n  4. **Retirement Gratuity (`Rule 45`)**: `(1,00,000 + 50,000) × 63 ÷ 4 = ₹23,62,500` (within **₹25 lakh** cap!).\n  5. **Normal Family Pension (`Rule 50`)**: `30% × ₹1,00,000` = **₹30,000/month** (Enhanced = `₹50,000/month` up to age 67 / 7 yrs).\n\n### Case Study 2 (4-Year Rule & Provisional Pension)\n- *Facts*: 5 years after retirement, the HoD issued a chargesheet to a pensioner for a store loss that occurred 5.5 years ago and stopped his pension.\n- *Audit Answer*: **Illegal** on two counts under **Rule 8 (old Rule 9)**: (1) **Only the President** (not HoD) can institute post-retirement proceedings or withhold pension, and (2) proceedings **cannot be instituted** for an event **> 4 years old** prior to institution!",
+            "content": "",
             "gist": [
               "Applies to pre-01.01.2004 appointees; minimum 10 years qualifying service for pension (else Service Gratuity).",
               "Basic Pension = 50% of Last Pay or 10-month average (whichever is higher); Min ₹9,000, Max ₹1,25,000.",
@@ -2359,13 +2576,45 @@ window.SAS_CURRICULUM = [
                 "def": "Pension is 50% of last basic pay after 10 years qualifying service. Maximum DCRG is Rs 20 Lakh (Rs 25L at 50% DA). Commu"
               }
             ],
-            "sourceDoc": "CCS (Pension) Rules, 1972 & CCS (Pension) Rules, 2021"
+            "sourceDoc": "CCS (Pension) Rules, 1972 & CCS (Pension) Rules, 2021",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "Rules 1-12: Preliminary, General Conditions & Future Good Conduct",
+                "file": "data/chapters/pc4_s1_c12_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "Rules 13-31: Qualifying Service, Counting, Forfeiture & Interruption",
+                "file": "data/chapters/pc4_s1_c12_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "Rules 32-47: Emoluments, Average Emoluments & Classes of Pension",
+                "file": "data/chapters/pc4_s1_c12_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "Rules 48-55: Regulation of Pension, Retirement & Death Gratuity",
+                "file": "data/chapters/pc4_s1_c12_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "Rules 56-65: Family Pension 1964 & Determination of Pension",
+                "file": "data/chapters/pc4_s1_c12_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "Rules 66-89: Sanction, Payment, Relaxation & Miscellaneous",
+                "file": "data/chapters/pc4_s1_c12_ch6.json"
+              }
+            ]
           },
           {
             "id": "pc4_s1_c13",
             "chapterNum": 13,
             "title": "9. Defined Contribution Pension Scheme (New Pension Scheme)",
-            "content": "# 📖 Defined Contribution Pension Scheme (New Pension System — NPS)\n> **Syllabus Anchor**: Paper PC-4, Section I: *Service Rules and Regulations* — Chapter 9.  \n> **Master Codal Authority**: MoF Notification dated **22.12.2003**, **PFRDA Act, 2013**, and **CCS (Implementation of NPS) Rules, 2021**.\n\n---\n\n## 🏛️ Sub-topic 1: Architecture, PRAN & Contribution Mechanics\n### The Aspirant's Core Concept\n**NPS** is a **defined contribution** pension architecture mandatory for all Central Civil Government employees appointed **on or after 1st January 2004** (excluding Armed Forces), regulated by **PFRDA** (Pension Fund Regulatory and Development Authority).\n\n### Core Institutional & Accounting Framework\n- **PRAN**: Unique **12-digit Permanent Retirement Account Number** portable across ministries, States, and private jobs.\n- **Tier-I Account (Mandatory Retirement Account)**:\n  - **Employee Contribution**: **10% of `(Basic Pay + DA)`** deducted monthly from salary (eligible for tax deduction u/s 80CCD(1)).\n  - **Government (Employer) Contribution**: **14% of `(Basic Pay + DA)`** *(enhanced from 10% to 14% w.e.f. **1st April 2019**; tax-exempt u/s 80CCD(2))*.\n- **Tier-II Account (Optional Investment Account)**: Voluntary, liquid savings account with **no lock-in** and **zero Government contribution**.\n- **Accounting & Remittance**: Deductions + matching Govt contribution are credited to **Public Account Major Head `8342 — Other Deposits (NPS Tier-I)`**, uploaded via **Subscriber Contribution File (SCF)** to **CRA (Protean/NSDL, KFintech, CAMS)**, and remitted to **Trustee Bank** for investment by Pension Fund Managers (**LIC, SBI, UTI**).\n\n---\n\n## 💰 Sub-topic 2: Exit, Annuity, Partial Withdrawal & Worked Example (PFRDA Regulations)\n| Exit / Withdrawal Event | Corpus Split & Annuity Mandate |\n| :--- | :--- |\n| **Normal Superannuation (Age 60)** | Up to **60% of accumulated corpus** paid as **tax-free lump sum**; minimum **40% must purchase an Annuity** (monthly pension from Annuity Service Provider). *(**100% lump sum** allowed if total corpus **<= ₹5 lakh**).* |\n| **Premature Exit (Before 60 / VRS)** | Max **20% lump sum**; min **80% must go to Annuity** *(**100% lump sum** if total corpus **<= ₹2.5 lakh**).* |\n| **Death / Invalidation in Service** | Under **CCS (Implementation of NPS) Rules, 2021**, family receives **Old Pension Scheme (OPS) Family/Invalid Pension** if opted in **Form-1** (Govt NPS corpus reverts to Govt), OR **100% NPS corpus** to nominee! |\n| **Partial Withdrawal (During Service)** | Allowed after **3 years** of service, up to **25% of employee's own contributions** (max **3 times** in entire career) for higher education/marriage of children, house purchase/construction, critical illness treatment, or skill development. |\n\n### Worked Exit Calculation\n- Accumulated Corpus at age 60 = **₹80 lakh**.\n- Max Tax-Free Lump Sum (`60%`) = **₹48 lakh**.\n- Min Annuity Corpus (`40%`) = **₹32 lakh** (at ~6.5% annuity rate ≈ `₹17,333/month` pension).\n\n---\n\n## 🚨 Sub-topic 3: CCS (Implementation of NPS) Rules, 2021 & Audit Checks\n- **Option Form-1 (`Rule 10`)**: Every NPS employee **must** submit **Form-1** on joining service exercising option between **OPS Family Pension** vs **NPS Corpus** in case of death/invalidation in service (default protection favours OPS Family Pension!).\n- **Retirement & Death Gratuity**: Central Government extended **Retirement/Death Gratuity** (under CCS Pension Rules, up to **₹20 lakh / ₹25 lakh** at 50% DA) to **all NPS employees** w.e.f. 2016!\n- **Audit Traps**:\n  1. **Delayed Upload / Remittance**: Delay by DDO/PAO in uploading `10% + 14%` NPS contributions to Trustee Bank causes loss of compounding returns; attracts **compensatory interest** at GPF rate.\n  2. **Incorrect DA / Non-inclusion of NPA**: Failing to include **Non-Practising Allowance (NPA)** in `(Basic Pay + DA)` for medical officers' NPS deductions causes short contribution.\n\n---\n\n## 📋 Sub-topic 4: SAS Case-Study Scenarios on NPS & CCS (Implementation of NPS) Rules, 2021\n### Case Study 1 (Death in Service Under NPS — Form-1 Option)\n- *Facts*: An employee appointed in **2015** (under NPS, `PRAN` active, 9 years' service) **died in harness** in 2024. He had submitted **Option Form-1 (`Rule 10`)** opting for Old Pension System benefits in case of death. What are the entitlements of his widow?\n- *Audit Answer*: Under **CCS (Implementation of NPS) Rules, 2021**, the widow is entitled to: (1) **Enhanced Family Pension @ 50% of Last Pay Drawn for 10 years** (followed by 30%) under CCS (Pension) Rules (the **Government's 14% NPS corpus** reverts to Govt, while **employee's 10% share + returns** is handled as per rules), AND (2) **Death Gratuity** (`12×` emoluments for 5–11 yrs service, capped at ₹20/25 lakh)!\n\n### Case Study 2 (Premature Exit vs. Partial Withdrawal)\n- *Facts*: An NPS subscriber resigns/takes VRS at age 48 with a total corpus of `₹30 lakh` and asks for `60%` (`₹18 lakh`) tax-free lump sum.\n- *Audit Answer*: On **premature exit before age 60**, only **20% (`₹6 lakh`)** can be withdrawn as lump sum and **80% (`₹24 lakh`) must be used to purchase an Annuity** (`60/40` applies only on **normal superannuation at 60**!).",
+            "content": "",
             "gist": [
               "Mandatory for Central Civil Govt employees appointed on/after 01.01.2004; regulated by PFRDA.",
               "Tier-I Contribution: Employee 10% of (Basic Pay + DA) + Government 14% of (Basic Pay + DA) w.e.f. 01.04.2019.",
@@ -2387,7 +2636,14 @@ window.SAS_CURRICULUM = [
                 "def": "NPS applies from 01.01.2004. Tier-I: 10% employee + 14% government contribution. On retirement, min 40% goes to annuity,"
               }
             ],
-            "sourceDoc": "PFRDA Act 2013 & CCS (Implementation of NPS) Rules, 2021"
+            "sourceDoc": "PFRDA Act 2013 & CCS (Implementation of NPS) Rules, 2021",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "National Pension System (NPS): Contributions, Tier I/II & Exit Rules",
+                "file": "data/chapters/pc4_s1_c13_ch1.json"
+              }
+            ]
           }
         ]
       },
@@ -2408,7 +2664,7 @@ window.SAS_CURRICULUM = [
             "id": "pc4_s2_c1",
             "chapterNum": 1,
             "title": "1. Central Government Accounts (Receipts and Payment) Rules, 1983",
-            "content": "# 📖 Central Government Accounts (Receipts and Payments) Rules, 1983\n> **Syllabus Cross-Reference**: Paper PC-4, Section II (*General Financial Rules*, Weightage: 15%) — Topic 1: *Central Government Accounts (Receipts and Payment) Rules, 1983* (Case Study Based).  \n> **Master Codal Authority**: Central Government Accounts (Receipts and Payments) Rules, 1983 (made by the President under **Article 283(1)** of the Constitution; effective **1 June 1983**; Rules 1 to 189; Forms **GAR-1 to GAR-44**).\n\n---\n\n## 📜 Sub-topic 1: Part I — Preliminary, Applicability & General Principles (Rules 1–17)\n### 1. Short Title, Commencement & Applicability (Rules 1–2)\n- **Effective Date (`Rule 1(2)`)**: Came into force on **1st June 1983**.\n- **Scope (`Rule 1(3)`)**: Applies to **all transactions** (other than payment of pensionary benefits, which are governed by separate Treasury/CPAO schemes) pertaining to the **Central Government** and the Union Territories of Delhi and Andaman & Nicobar Islands.\n- **Key Definitions (`Rule 2`)**:\n  - **Accounts Officer**: Principal Accounts Officer (`PrAO`) or Pay and Accounts Officer (`PAO`) functioning under Departmentalisation of Accounts.\n  - **Accredited Bank**: A Public Sector Bank (or RBI) nominated to handle Government receipts and payments for a Ministry/Department.\n  - **Controller General of Accounts (CGA)**: Head of the accounting organisation in Ministry of Finance (DoE), responsible for establishing and maintaining a technically sound payment-cum-accounting system.\n  - **Drawing and Disbursing Officer (DDO)**: Head of Office or any other Gazetted Officer designated to draw bills and make payments on behalf of the Central Government.\n\n### 2. Core Cash & Custody Rules (Rules 6–17)\n- **Rule 6(1) — Full & Prompt Deposit**: All moneys received by or tendered to Government officers on account of revenues, receipts, or dues of the Government **shall, without undue delay, be paid in full into the Accredited Bank** for inclusion in Government Account using pay-in-slip / challan.\n- **Rule 6(2) — Gross Budgeting / Bar on Departmental Appropriation**: Moneys received as Government revenues or receipts **must NOT be utilized to meet departmental expenditure** under any circumstance. *(Rare statutory exceptions exist only where expressly notified, e.g., Survey of India/AIR commission adjustments or MEA foreign missions without accredited bank branches).*\n- **Rule 10 & Rule 11 — Custody of Cash**:\n  - Cash and valuables held by a DDO/departmental officer must be kept in a **strong cash chest or almirah** (embedded in wall where necessary), secured by **two locks of different patterns** so the key of one does not fit the other. Keys must be held by **two separate responsible officers**; duplicate keys kept in sealed cover with a superior officer or bank.\n  - **Rule 16**: Mixing private cash or unofficial staff welfare funds with Government cash in the official chest is **strictly prohibited**.\n- **Rule 12 — Verification of Cash Balance**:\n  - The Head of Office / DDO must physically count the cash balance **at the close of each month** and record a **signed, dated certificate** in the Cash Book.\n  - **Surprise physical verification** must also be conducted periodically to prevent *\"teeming and lading\"* (rolling cash shortages).\n- **Rule 13 — Cash Book (`GAR-1` / `GAR-3` / `GAR-4`)**:\n  - All monetary transactions must be entered **daily** in chronological order; Cash Book must be **closed, balanced, and initialed/attested daily by the DDO**.\n  - **No Erasures or Overwriting**: Any mistake must be scored through with a **single red-ink line**, the correct figure written above, and **attested with initials and date** by the DDO.\n  - **Exception (Local Cheques/DDs in favour of PAO)**: Crossed local cheques/DDs drawn in favour of PAO accepted by non-cheque-drawing DDOs need not enter the Cash Book—they are entered in the **Register of Valuables (`GAR-5`)** and remitted to the Accredited Bank with challans.\n\n---\n\n## 💵 Sub-topic 2: Part II — Receipt of Government Revenues & Crediting into Account (Rules 18–27)\n### 1. Acceptable Modes of Receipt (Rule 18–20)\n- Government dues may be realized in **legal tender cash**, **crossed local cheques/bank drafts** drawn on a scheduled bank, **money orders**, **postal orders**, or **electronic/e-Receipts (Bharatkosh / NTRP)**.\n- **Realization Rule**: Cheques/DDs are treated as valid payment **only upon actual realization** by the bank (date of tender counts as date of payment *provided* the cheque is honoured on presentation!).\n- **Dishonoured Cheques (`Rule 20`)**: If a cheque/DD is dishonoured, the bank returns it with a memo; the DDO must immediately reverse the entry, issue a notice demanding cash payment, and **retain the original challan** (never return the challan to the tenderer!).\n\n### 2. Official Money Receipts (`GAR-6` — Rule 22) & Challans (`GAR-7` — Rule 26)\n- **Money Receipt (`GAR-6`)**:\n  - Must be issued in **duplicate** (using double-sided carbon) for every cash/cheque/DD received, written in **both words and figures**, and signed in full over the *\"Cash Received / Received Payment\"* stamp by an authorized officer.\n  - Unused receipt books must be recorded in a **Stock Register** and kept under lock and key.\n  - *(Exception: Field staff of National Savings Organisation selling savings boxes; or recoveries effected by deduction from a bill unless specially requested).*\n- **Challan (`GAR-7` — Rule 26)**:\n  - Presented in **duplicate, triplicate, or quadruplicate** (as specified) when depositing money into the Accredited Bank/RBI.\n  - Must clearly state: (i) nature of payment, (ii) **exact Major/Minor/Sub/Detailed Head of Account**, (iii) **PAO Code** & **DDO Code**, and (iv) name/address of remitter.\n  - **Nil Claims (`Rule 25`)**: Bills with zero net cash payment (where gross claim equals deductions) must bear *\"Nil Payment\"* superscription.\n\n---\n\n## 🧾 Sub-topic 3: Part III (Sections I & II) — Claims, Bills, Cheques & Pay/TA Bills (Rules 28–95)\n### 1. Mode of Withdrawal & General Rules for Claims (Rules 28–43)\n- **Rule 28 — No Withdrawal Without Bill**: No money may be withdrawn from Government Account except on presentation of a formal **bill** in the prescribed GAR form.\n- **Rule 31 — Permanent Advance / Imprest**: Granted under **GFR Rule 322** for petty emergent payments; recouped periodically via Contingent Bill (`GAR-29`) and acknowledged annually on **15th April**.\n- **Rule 32 & Rule 42 — Arrear / Time-Barred Claims**:\n  - Claims (other than pay/allowances/TA) **not preferred within 2 years** of becoming due attract **GFR Rule 295** and require **pre-check by the PAO** and sanction of the **Head of Department / Competent Authority**.\n  - Arrear pay/allowance claims delayed **> 2 years** require **sanction of HOD/Ministry** and **pre-check by PAO** (even for Cheque-Drawing DDOs!).\n- **Rule 34 — Specimen Signatures & Delegation During Absence**:\n  - Head of Office may authorize another Gazetted Officer to sign bills/cheques during temporary absence (notifying specimen signature to PAO/Bank); upon return, the Head of Office **must verify all bills passed and cheques drawn during absence** and record a certificate in the Cash Book!\n\n### 2. Cheque Book Supply, Validity & Lost Cheques (Rules 38–55, 89–90)\n- **Supply (`Rule 38`)**: Obtained from **Central Stamp Stores, Nasik Road** (or Accredited Bank) via PrAO; branch bank must be notified of the serial numbers of every new cheque book (**Rule 39**).\n- **Cheque Validity (`Rule 89`)**: A Government cheque is valid for **3 months** from the date of issue. After 3 months, it becomes stale/time-barred and must be cancelled/written back or revalidated per rules.\n- **Register of Cheques Issued (`GAR-33`)**: Every cheque issued is recorded immediately; cancelled/spoilt cheques are marked **\"CANCELLED\"** across the face, signature portion defaced, and retained with the counterfoil.\n- **Lost Cheques (`Rule 90`)**: Fresh cheque issued only after: (i) issuing **Stop Payment** notice and receiving bank acknowledgement, (ii) obtaining **Non-Payment Certificate** from the Accredited Bank, and (iii) obtaining **Indemnity Bond (`GAR-12`)** from private parties (waived for Govt departments/wholly-owned PSUs/banks).\n\n### 3. Pay, Allowances & TA Bills (Rules 64–95)\n- **First Appointment (`Rule 66`)**: First pay bill of a fresh entrant must attach Appointing Authority's certificate of **Medical Certificate of Fitness (`FR 10`)** and character verification.\n- **Transfer (`Rule 67 / Rule 4(4)`)**: First pay bill after transfer requires **Last Pay Certificate (`LPC` — `GAR-2`)** from the previous DDO.\n- **Forms**: Pay Bill (`GAR-13` / `GAR-14`), **Absentee Statement (`GAR-15`)**, **Increment Certificate (`GAR-18`)**, Tour TA (`GAR-14A`), Transfer TA (`GAR-14B`), LTC (`GAR-14C`).\n- **Undisbursed Pay (`Rule 92` / `GAR-25`)**: Undisbursed pay and allowances **cannot be retained beyond 3 months**; must be refunded by **short drawal** in the next pay bill or credited via Challan (`GAR-7`).\n\n---\n\n## 📋 Sub-topic 4: Part IV — Contingent & Miscellaneous Expenditure (Rules 96–130)\n### Classification of Contingencies (Rule 97)\n1. **Contract Contingencies**: Fixed annual lump-sum grant for routine expenses; no sub-vouchers needed above contract terms.\n2. **Scale-Regulated Contingencies**: Governed by fixed scales (e.g., livery/uniforms).\n3. **Special Contingencies**: Require **prior sanction** of higher authority (Head of Dept / Ministry).\n4. **Countersigned Contingencies**: Require **countersignature by Controlling Officer** after payment (or before payment).\n5. **Fully Vouched Contingencies (`GAR-29`)**: Incurred by DDO on own authority; sub-vouchers above monetary threshold attached to bill, smaller sub-vouchers retained by DDO and **cancelled/defaced (`PAID & CANCELLED`)**.\n\n### Abstract Contingent (`GAR-30`) vs. Detailed Countersigned Contingent (`GAR-31`) Bills (Rules 115–120)\n- **Abstract Contingent (AC) Bill (`GAR-30`)**: Drawn **only for urgent/special advances** where actual payee receipts cannot be obtained before payment.\n- **Mandatory Regularization (`GAR-31`)**: Every AC Bill **must be regularized** by submitting a **Detailed Countersigned Contingent (DCC) Bill (`GAR-31`)** with all supporting sub-vouchers to the PAO within **1 month (30 days)** / prescribed period. Pending AC Bills are a **major audit objection** and bar fresh AC advances!\n- **Pass Order (`GAR-36` — Rules 107–115)**: Every passed voucher bears a **Pay Order** signed in ink specifying exact net amount in **words and figures**.\n\n---\n\n## ⏳ Sub-topic 5: Part V — Grants-in-Aid, Loans, Deposits, Refunds & March Rush (Rules 131–189)\n- **Grants-in-Aid (`GAR-32` — Rules 131–137)**: Drawn on `GAR-32` with sanction order and Utilization Certificate compliance check (**GFR Rule 238**).\n- **Refund of Revenue (`GAR-35` — Rules 149–154)**: Requires verification of **original credit** in Treasury/PAO records and certificate on original challan/counterfoil that **no previous refund** was granted.\n- **Deposits (`GAR-40–43`)**: Security Deposits, Earnest Money, and Court/Revenue Deposits maintained in **Deposit Register**; **Lapsed Deposits** (>3 complete account years) credited to Revenue (`0075`).\n- **Prohibition on Year-End Rush of Expenditure (`Rule 80` / `GFR Rule 62`)**: Drawing funds at the end of March (e.g., 29–31 March) merely to **prevent lapse of budget grant** and parking them in bank accounts, Demand Drafts, Civil Deposits, or the office chest is **strictly prohibited**.\n\n---\n\n## 🚨 Sub-topic 6: SAS Case-Study Scenarios (Exam Practice)\n### Case Study 1: Unadjusted AC Bill & March Parking\n- *Facts*: On `30 March 2024`, a DDO drew `₹14.50 lakh` on `GAR-30` (AC Bill) for IT hardware, converted it into a Demand Draft kept in the safe until `September 2024`, and submitted no `GAR-31` (DCC Bill).\n- *Audit Answer*: Cite **(1) Rule 80 & GFR Rule 62** (anti-dated drawal / parking funds to avoid lapse of grant), **(2) Rule 117** (non-submission of `GAR-31` DCC Bill within 1 month), and **(3) Rule 12–13** (cash/valuable verification & `GAR-5` Register of Valuables). Recommend immediate surrender/refund of unspent balance with penal fixation of responsibility.\n\n### Case Study 2: Dishonoured Cheque & Lost Cheque\n- *Facts*: A contractor tendered a cheque of `₹1.20 lakh` for earnest money (`Rule 18`). The bank returned it dishonoured, and the DDO returned the `GAR-7` challan to the contractor. Separately, a `GAR-13` payee lost a `Category A` cheque issued `4 months` ago and requested a duplicate.\n- *Audit Answer*: Under **Rule 20 Note**, the DDO **must retain and destroy** the `GAR-7` challan—never return it to the tenderer. For the lost cheque, under **Rule 89**, a cheque older than **3 months** is **stale/expired**; under **Rule 90**, obtain bank Non-Payment Certificate + `GAR-12` Indemnity Bond before issuing a fresh cheque.",
+            "content": "",
             "gist": [
               "Framed under Article 283(1); administered by CGA under the Departmentalized Accounting System.",
               "GAR-1 Cash Book (Rule 13): Daily entry, daily balance & attestation by DDO; no erasures—red-ink corrections attested.",
@@ -2442,13 +2698,55 @@ window.SAS_CURRICULUM = [
               "Sub-topic 3: Pay Bills (GAR-13), Contingent Bills (GAR-29/30/31) & Pass Orders (GAR-36)",
               "Sub-topic 4: Cheques Validity (Rule 89), Lost Cheques & Permanent Advance",
               "Sub-topic 5: Time-Barred Claims (Rule 42), March Rush Prohibition (Rule 80) & Audit Traps"
+            ],
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "PREFACE",
+                "file": "data/chapters/pc4_s2_c1_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "PREAMBLE",
+                "file": "data/chapters/pc4_s2_c1_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "PART I PRELIMINARY AND GENERAL PRINCIPLES",
+                "file": "data/chapters/pc4_s2_c1_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "PART II RECEIPT OF GOVERNMENT REVENUES, DUES, ETC. AND CREDITING THEM INTO THE GOVERNMENT ACCOUNT",
+                "file": "data/chapters/pc4_s2_c1_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "PART III WITHDRAWAL FROM THE GOVERNMENT ACCOUNT",
+                "file": "data/chapters/pc4_s2_c1_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "Part-IV PUBLIC DEBT PROVIDENT, ETC. FUNDS, DEPOSITS, ETC.",
+                "file": "data/chapters/pc4_s2_c1_ch6.json"
+              },
+              {
+                "id": "ch7",
+                "label": "Appendices",
+                "file": "data/chapters/pc4_s2_c1_ch7.json"
+              },
+              {
+                "id": "ch8",
+                "label": "Forms",
+                "file": "data/chapters/pc4_s2_c1_ch8.json"
+              }
             ]
           },
           {
             "id": "pc4_s2_c2",
             "chapterNum": 2,
             "title": "2. General Financial Rules, 2017 (Chapters 1, 2, 3, 4, 5, 7, 9, 10, 11 & 12)",
-            "content": "# 📖 General Financial Rules (GFR), 2017 — Comprehensive Chapter-by-Chapter Guide\n> **Syllabus Cross-Reference**: Paper PC-4, Section II (*General Financial Rules*, Weightage: 15%) — Topic 2: *General Financial Rules, 2017 (Chapters 1, 2, 3, 4, 5, 7, 9, 10, 11 & 12)* (Case Study Based).  \n> **Master Codal Authority**: General Financial Rules, 2017 (Ministry of Finance, Department of Expenditure; **Rules 1 to 324** & **Forms GFR-1 to GFR-33**).\n\n---\n\n## 📘 Sub-topic 1: Chapter 1 — Introductory (Rules 1–6)\n- **Rule 1 — Short Title & Applicability**: Applicable to all **Central Government Ministries/Departments, attached and subordinate bodies**, and **deemed applicable to Autonomous Bodies** except to the extent their Government-approved bye-laws provide separate financial rules.\n- **Rule 2 — Key Definitions**: Defines *Accounts Officer* (PAO Head), *Competent Authority*, *Controlling Officer*, *DDO*, *Financial Year* (`1 April – 31 March`), *Non-Recurring Expenditure* (one-time) vs *Recurring Expenditure* (continuing/periodical), *Primary Unit of Appropriation* (`Rule 8 DFPR`), and *Public Works*.\n- **Rule 3–6 — Inter-Departmental Consultation & Power to Relax**: No order affecting finances or another Department's rules may be issued without concurrence; **Department of Expenditure (MoF)** is the sole authority to interpret/relax GFRs (**Rule 6**).\n\n---\n\n## ⚖️ Sub-topic 2: Chapter 2 — General System of Financial Management (Rules 7–41)\n### 1. Receipt, Custody & Remission of Revenue (Rules 7–20)\n- **Rule 7 & Rule 8**: All Government dues/moneys must be brought into Government Account without delay (**Consolidated Fund** under Art. 266(1) or **Public Account** under Art. 266(2)/284).\n- **Rule 16**: Refunds of fines/revenue must be checked to ensure **no double refund**.\n- **Rule 18 — Remission of Revenue**: A claim to revenue **shall not be remitted or abandoned** save with sanction of competent authority.\n\n### 2. Rule 21 — Standards of Financial Propriety *(Cornerstone of Audit)*\nEvery officer incurring or authorizing expenditure must exercise the **same vigilance as a person of ordinary prudence exercises over their own money**:\n1. Expenditure must **not be *prima facie* more than the occasion demands**.\n2. No authority shall exercise sanctioning powers to pass an order **directly or indirectly for its own advantage**.\n3. Public moneys must **not be used for the benefit of a particular person or section**, unless enforceable in a Court of Law or supported by recognized policy/custom.\n4. Allowances (like TA) must **not become a source of profit** to the recipient.\n\n### 3. Sanctions, Lapse of Sanctions & Communication (Rules 25–32)\n- **Rule 25**: Every sanction must specify the **Grant/Appropriation** and whether met by valid appropriation/re-appropriation.\n- **Rule 27–29**: Sanctions must state amounts in **both words and figures**, be endorsed to **Accounts Officer (PAO)**, and take effect from date of issue unless specified otherwise.\n- **Rule 30 — Lapse of Sanction**: A sanction for any fresh charge **lapses after 12 months (1 year)** if no payment (or firm indent/order in store purchase) has been made within 1 year!\n- **Rule 31 — Non-Lapsing Exception**: Sanctions for additions to permanent establishment under a general scheme or post allowances **do NOT lapse** even if not drawn within 1 year.\n\n### 4. Defalcations, Losses & Write-Off (Rules 33–41)\n- **Rule 33(1) — Reporting Threshold**: Any loss of public money, departmental revenue, or stamps/stores **exceeding ₹50,000** (or any loss involving **suspected fraud, theft, embezzlement, or serious irregularity**, regardless of value) must be reported **immediately** to: (i) **Next Higher Authority**, (ii) **PAO**, and (iii) **Statutory Audit (CAG)**.\n- **Rule 34 — Police Reporting**: Losses **> ₹50,000** due to suspected fire, theft, or fraud **must invariably be reported to the Police** for investigation and a formal investigation report obtained.\n- **Rule 37–38 — Responsibility & Write-Off**: Personal liability must be enforced against errant officials before considering write-off of irrecoverable losses (`Form GFR-18`).\n\n---\n\n## 📊 Sub-topic 3: Chapter 3 — Budget Formulation and Implementation (Rules 42–70)\n### 1. Budget Cycle & Parliamentary Control (Rules 42–55)\n- **Rule 42–43**: Financial Year = `1 April – 31 March`. Annual Financial Statement (**Article 112**) laid before Parliament before commencement of FY; **Outcome Budget (`Rule 54`)** links outlays to measurable physical outputs.\n- **Rule 49 — e-Receipts (NTRP / Bharatkosh)**: Ministries must migrate non-tax revenues/fees to online e-Receipts for immediate credit.\n- **Rule 52 — Vote on Account & No Expenditure Without Grant**: No disbursement without sanctioned Grant (or Vote on Account under Art. 116 / Contingency Fund advance under Art. 267). Note: **Vote on Account funds CANNOT be spent on a New Service!**\n\n### 2. Expenditure Control, Reconciliation & Year-End Discipline (Rules 56–70)\n- **Rule 57 — Register `GFR-5` & Monthly Reconciliation**:\n  - Every DDO maintains **Expenditure Control Register (`Form GFR-5`)** and sends monthly copy on **3rd of each month** to Controlling Officer.\n  - PAO furnishes monthly extract of expenditure; **DDO must reconcile `GFR-5` with PAO figures monthly** to catch misclassifications or excess expenditure!\n- **Rule 58 — Liability Register (`Form GFR-3` & `GFR-3A`)**: Controlling Officer maintains `GFR-3` and obtains monthly liability statements in **`GFR-3A` starting from October** every FY!\n- **Rule 62 — Rush of Expenditure Prohibited**: Rush of expenditure, particularly in the **closing months (especially March)** of the FY, is a **breach of financial propriety** and is **strictly prohibited**.\n- **Rule 64 — Surrender of Savings**: Anticipated savings must be surrendered **immediately when foreseen** and **before close of FY**—never retained till 31st March.\n- **Rule 65 — Re-appropriation**: Governed by **Rule 10 DFPR** (only within same Grant & same Section; never Voted ↔ Charged, Revenue ↔ Capital, or New Service/NIS).\n- **Rule 70 — Duties of Chief Accounting Authority (Secretary)**: Responsible for financial propriety, achieving outcome targets, internal audit, and **appearing before the Public Accounts Committee (PAC)**.\n\n---\n\n## 🏛️ Sub-topic 4: Chapter 4 — Government Accounts (Rules 71–129)\n- **Rule 71 — Annual Accounts**: Prepared by **CGA**, certified by **CAG**, and laid before Parliament under **Article 151(1)** (preferably within **6 months** of FY close).\n- **Rule 73 — Cash Basis**: Government accounts record actual cash receipts and disbursements during the FY (book adjustments permitted only where authorized by rules/orders).\n- **Rule 78 — Six-Tier Classification**: `Major Head (4)` → `Sub-Major (2)` → `Minor (3)` → `Sub-Head (2)` → `Detailed (2)` → `Object Head (2)` aligned with **LMMH**.\n- **Rule 82–84 — Capital vs. Revenue**: Capital creates concrete assets of permanent material character or reduces recurring liabilities; maintenance, repairs, and day-to-day establishment charges go to **Revenue**.\n- **Rule 85 — Banker to Government**: **RBI** maintains Central/State cash balances and conducts Government banking through Accredited PSBs.\n- **Rule 91–104 — Personal Deposit (PD) Accounts**: Cannot be opened without **MoF / CGA concurrence**; funds transferred from Consolidated Fund to PD Accounts **lapse at the end of the FY** unless exempted.\n- **Rule 105–129 — Proforma & Departmental Commercial Accounts**: Commercial undertakings maintain Proforma Trading, P&L, and Balance Sheet accounts alongside cash accounts.\n\n---\n\n## 🏗️ Sub-topic 5: Chapter 5 — Public Works (Rules 130–141)\n- **Rule 130 — Three Statutory Categories**:\n  1. **Original Works**: New constructions, site preparation, additions/alterations, special repairs to newly purchased or abandoned buildings.\n  2. **Minor Works**: Works adding **capital value** to existing assets without creating new assets.\n  3. **Repair Works**: Routine/special maintenance to keep existing buildings/assets in running order.\n- **Rule 132–134 — Execution Agency**: Works not allotted to a specific Ministry go to **CPWD**; Ministries may execute repair/minor works directly within delegated limits (**₹30 lakh** or revised DoE ceiling) or assign major works to **Public Works Organisations (PWOs)**.\n- **Rule 136 — Mandatory Three-Step Pre-condition**: No work may commence without **(i) Administrative Approval (AA)**, **(ii) Technical Sanction (TS)**, and **(iii) Budget Provision / Expenditure Sanction**.\n  - **Rule 136(2) Emergency Exception**: Urgent work for safety of life/property may start on officer's personal responsibility with immediate intimation to Accounts Officer and ex-post-facto sanction.\n  - **Rule 136(3)**: Any non-contingent project expansion while work is in progress requires **fresh approval**.\n- **Rule 139–141 — Revised Estimates & Completion Report**: Excess > **5%** over sanctioned estimate requires **Revised Estimate**; Completion Certificate & Completion Report required on finishing.\n\n---\n\n## 📦 Sub-topic 6: Chapter 7 — Inventory Management (Rules 207–223)\n*(Note: Chapter 6 covers Procurement of Goods & Services — Rules 142–206, including Rule 144 Principles, Rule 148 No Splitting, Rule 149 Mandatory GeM, Rule 154/155 Purchase Limits. Syllabus explicitly specifies Chapter 7 for Inventory.)*\n- **Rule 210–212 — Stock Registers**: Maintain separate registers for **Fixed Assets / Non-Consumables (`Form GFR-22`)** and **Consumables (`Form GFR-23`)**, plus Library Books (`Form GFR-18`).\n- **Rule 213 — Mandatory Annual Physical Verification**:\n  - Physical verification of **all stores** (fixed assets & consumables) must be done **at least once every year** by an officer **independent of the store-keeper**.\n  - Discrepancies (shortages/excesses) must be investigated and adjusted under competent sanction.\n- **Rule 214 — Buffer / Dead Stock**: Review slow-moving/obsolete items periodically to avoid capital lock-up.\n- **Rules 217–221 — Disposal of Surplus / Unserviceable Stores**:\n  - Survey Committee records condition in **Survey Report (`Form GFR-10`)**; reserve price fixed; disposed via **public auction / e-auction (MSTC / GeM)**.\n  - **E-Waste**: Disposed of strictly through **CPCB/SPCB-authorized recyclers/dismantlers** under E-Waste Management Rules.\n\n---\n\n## 🤝 Sub-topic 7: Chapter 9 — Grants-in-Aid & Loans (Rules 228–263)\n### 1. Grants-in-Aid Rules (Rules 228–245)\n- **Rule 228–230**: Eligible institutions (NGOs must have **NITI Aayog NGO-Darpan ID**); sanction must state recurring/non-recurring nature, physical/financial targets, and **CAG audit access (Sec. 14/15 DPC Act)**.\n- **Rule 230(8) — Unspent Balance & Interest**: Any **unspent balance** of grant and **interest earned** thereon must be **refunded to the Consolidated Fund** (under **SNA / CNA**, funds remain in Treasury/RBI until actual payment!).\n- **Rule 238(1) — Utilization Certificate (`GFR 12-A` / `12-C`)**: Due within **12 months** from closure of the FY (`GFR 12-A` for Autonomous Bodies/NGOs; `GFR 12-C` for State Govts).\n- **Rule 238(3) — Reimbursement Exception**: UC **not required** if grant is released purely as **reimbursement** of expenditure already incurred against duly audited accounts.\n- **Rule 238(4)**: Central Autonomous Organisation UCs must be signed by **CEO/Head + CFO** and backed by audited annual accounts.\n- **Rule 239**: **No subsequent grant** may be released if earlier UCs are overdue.\n\n### 2. Loans to States, PSUs & Individuals (Rules 246–263)\n- Sanctioned only with **Ministry of Finance** approval; **PAO** maintains detailed Loan Registers; **Penal Interest** (not < `2.75%` above normal rate) enforced on default in principal/interest repayment; annual **Statement of Defaults** sent to Budget Division.\n\n---\n\n## 🌐 Sub-topic 8: Chapters 10, 11 & 12 — EAPs, Guarantees & Miscellaneous (Rules 264–324)\n1. **Chapter 10 — Budgeting & Accounting of Externally Aided Projects (Rules 264–274)**:\n   - Assistance from World Bank, ADB, JICA, etc. routed via **DEA / CAAA (Controller of Aid Accounts and Audit)**. Even **Direct-to-Project** payments by foreign donors must be budgeted and accounted for in the Consolidated Fund.\n2. **Chapter 11 — Government Guarantees (Rules 275–283)**:\n   - Given under **Article 292** within **FRBM Act** ceiling (**0.5% of GDP**).\n   - **Rule 276(iv)**: Covers **principal and normal interest ONLY** (exchange-rate risk excluded).\n   - **Rule 277(v) (`Form GFR-26`)**: Annual guarantee data submitted to MoF.\n   - **Rule 279(1) & Appendix-12**: Mandatory Guarantee Fee (`Category A`: `0.5%` ≤5 yrs / `0.6%` >5 yrs; `Category B`: `0.7%` / `0.9%`).\n3. **Chapter 12 — Miscellaneous Subjects (Rules 284–324)**:\n   - **Rules 288–291 — Service Book**: Duplicate copies (office + employee); annual verification.\n   - **Rule 295 — Time-Barred Claims**: Claims > **2 years** require **pre-check by PAO** and HOD sanction.\n   - **Rule 306 — Security Deposits**: Cash/store custodians furnish security or **Fidelity Guarantee Policy (`Form GFR-17`)**; IA&AD/Ministry may exempt short-term officiating staff.\n   - **Rule 322 — Permanent Advance**: Held by DDO; acknowledged annually on **15th April**.\n\n---\n\n## 🚨 Sub-topic 9: SAS Case-Study Scenarios\n### Case Study 1: Lapse of Sanction, Unverified Stores & Missing UC\n- *Facts*: A Ministry sanctioned `₹18 lakh` on `10 Jan 2023` for lab equipment, placed no order until `15 Feb 2024`, did not verify stores for 2 years, and released a 2nd-year grant of `₹25 lakh` to an NGO whose 2022-23 UC was still pending.\n- *Audit Answer*: Cite **(1) Rule 30** (sanction lapsed after **12 months** on `09 Jan 2024`—order placed on `15 Feb 2024` is without valid sanction!), **(2) Rule 213** (failure to conduct **annual independent physical verification**), and **(3) Rules 238(1) & 239** (releasing fresh grant despite overdue **GFR 12-A** UC beyond 12 months).",
+            "content": "",
             "gist": [
               "Rule 21 (Standards of Financial Propriety): Vigilance of ordinary prudence; no self-advantage; no personal/sectional favour.",
               "Rules 33-38: Losses > ₹50,000 or involving fraud/theft must be reported immediately to higher authority, PAO & CAG.",
@@ -2483,13 +2781,65 @@ window.SAS_CURRICULUM = [
               "Sub-topic 4: Chapter 7 — Inventory Management, Annual Verification & Disposal (Rules 207-223)",
               "Sub-topic 5: Chapter 9 — Grants-in-Aid, UCs (GFR 12-A) & Loans (Rules 228-263)",
               "Sub-topic 6: Chapters 10-12 — EAPs, Guarantees (Rule 279) & Misc Controls (Rules 264-324)"
+            ],
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "Ch.-1 - INTRODUCTION",
+                "file": "data/chapters/pc4_s2_c2_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "Ch.-2 - GENERAL SYSTEM OF FINANCIAL MANAGEMENT",
+                "file": "data/chapters/pc4_s2_c2_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "Ch.-3 - BUDGET FORMULATION AND IMPLEMENTATION",
+                "file": "data/chapters/pc4_s2_c2_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "Ch.-4 - GOVERNMENT ACCOUNTS",
+                "file": "data/chapters/pc4_s2_c2_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "Ch.-5 WORKS",
+                "file": "data/chapters/pc4_s2_c2_ch5.json"
+              },
+              {
+                "id": "ch7",
+                "label": "Ch.7 - INVENTORY MANAGEMENT",
+                "file": "data/chapters/pc4_s2_c2_ch7.json"
+              },
+              {
+                "id": "ch9",
+                "label": "Ch.-9 - GRANTS-IN-AID AND LOANS",
+                "file": "data/chapters/pc4_s2_c2_ch9.json"
+              },
+              {
+                "id": "ch10",
+                "label": "Ch.-10 - BUDGETING AND ACCOUNTING OF",
+                "file": "data/chapters/pc4_s2_c2_ch10.json"
+              },
+              {
+                "id": "ch11",
+                "label": "Ch.-11 - GOVERNMENT GUARANTEES",
+                "file": "data/chapters/pc4_s2_c2_ch11.json"
+              },
+              {
+                "id": "ch12",
+                "label": "Ch.-12 - MISCELLANEOUS SUBJECTS",
+                "file": "data/chapters/pc4_s2_c2_ch12.json"
+              }
             ]
           },
           {
             "id": "pc4_s2_c3",
             "chapterNum": 3,
             "title": "3. Delegation of Financial Powers Rules 1978",
-            "content": "# 📖 Delegation of Financial Powers Rules (DFPR 1978 & DFPR 2024)\n> **Syllabus Cross-Reference**: Paper PC-4, Section II (*General Financial Rules*, Weightage: 15%) — Topic 3: *Delegation of Financial Powers Rules 1978* (read with updated **DFPR 2024**).  \n> **Master Codal Authority**: DFPR 1978 (issued under **Article 77(3)** of the Constitution) and **DFPR 2024** (effective **1st April 2024**, Ministry of Finance, DoE; Rules 1–21, Annexures I–II, Appendices I–III).\n\n---\n\n## 📜 Sub-topic 1: Constitutional Basis, Definitions & 1978 ↔ 2024 Concordance (Rules 1–7)\n### The Aspirant's Core Concept\nUnder **Article 77(3)** of the Constitution, all executive action of the Government of India is expressed in the name of the President. **DFPR** defines exactly **who** (Ministry/Department, Administrator, Head of Department, Head of Office) can sanction **how much** expenditure and under **what conditions**.\n\n### Complete Rule-by-Rule Concordance (DFPR 1978 → DFPR 2024)\n| Subject | DFPR 1978 | DFPR 2024 | Statutory Rule & Audit Significance |\n| :--- | :--- | :--- | :--- |\n| **Short Title & Commencement** | Rule 1 | **Rule 1** | DFPR 2024 came into force w.e.f. **1st April 2024**. |\n| **Power to Relax** | Rule 2 | **Rule 2** | Only **Ministry of Finance (DoE)** can relax DFPR rules. |\n| **Definitions** | Rule 3 | **Rule 3** | Defines *Department*, *Administrator*, *HoD*, *HoO*, *Finance Ministry* (DoE / Integrated Financial Adviser where IFD scheme applies), *Recurring* vs *Non-recurring* expenditure. |\n| **Provision of Funds** | — | **Rule 4** | Authorised amounts become available **only after Appropriation Bill is passed by Parliament and assented to by President**. |\n| **General Limitation on Sanction** | **Rule 4** | **Rule 5** | Dual mandatory test: (1) Valid **Budget Grant/Appropriation** exists, **AND** (2) Authority holds **delegated power** under DFPR. |\n| **Residuary Financial Powers** | **Rule 5** | **Rule 6** | Any financial power **not specifically delegated** vests exclusively in **Ministry of Finance (DoE)**. |\n| **Effect of Sanction** | **Rule 6** | **Rule 7** | Sanctions operate from **date of issue** (unless stated otherwise); retrospective financial sanctions require MoF concurrence unless authorized. |\n\n---\n\n## 🔀 Sub-topic 2: Object Heads (Rule 8 / Annexure-I) & Re-appropriation Rules (Rule 10 / Appendix-I)\n### 1. Rule 8 — Primary Units of Appropriation (Object Heads)\nUnder **Rule 8** and **Annexure-I of DFPR 2024**, all expenditure is booked under standardized **Object Heads** grouped by Object Classes:\n- **Compensation to Employees**: `01 Salaries` (Pay, Honorarium, Stipend to Interns), `02 Wages`, `05 Rewards`, `06 Medical Treatment`, `07 Allowances`, `08 Leave Travel Concession`.\n- **Social Security**: `04 Pensionary Charges`.\n- **Goods & Services**: `11 Domestic Travel Expenses (DTE)`, `12 Foreign Travel Expenses (FTE)`, `13 Office Expenses (OE)`, `14 Rent, Rates & Taxes`, `16 Printing & Publication`, `21 Materials & Supplies`, `24 Fuels & Lubricants`, `26 Advertising & Publicity`, `27 Minor Civil & Electric Works`, `28 Professional Services`.\n- **Grants & Subsidies**: `31 Grants-in-Aid General`, `35 Grants for Creation of Capital Assets`, `36 Grants-in-Aid Salaries`, `33 Subsidies`.\n- **Capital Expenditure**: `51 Motor Vehicles`, `52 Machinery & Equipment`, `53 Major Works`, `54 Investments`, `55 Loans & Advances`.\n\n### 2. Rule 10 — Appropriation, Re-appropriation & Five Absolute Bars\n| Permissible Re-appropriation | Strictly Prohibited (Even by MoF!) |\n| :--- | :--- |\n| Between **Object Heads / Primary Units** within the **same Grant and same Section** (Revenue or Capital) by Department/HoD within delegated limits. | **1. Voted ↔ Charged**: Strictly **prohibited** (Art. 112(3)). |\n| From genuine anticipated savings in one sub-head to cover excess in another **within the same Section**. | **2. Revenue ↔ Capital**: Strictly **prohibited** across sections. |\n| — | **3. Grant A → Grant B**: Strictly **prohibited** across separate Demands for Grants. |\n| — | **4. New Service / New Instrument of Service (NS / NIS)**: Strictly barred **without prior Parliamentary approval** (Supplementary Grant; governed by **Appendix-I MoF OM No. F.1(22)-B(AC)/2022 dated 23.02.2024**!). |\n| — | **5. Post-Closure / Paper Re-appropriation**: Prohibited after close of financial year. |\n\n---\n\n## ✍️ Sub-topic 3: Subordinate Authorities, Post Creation, Contingencies & Write-Offs (Rules 11–21)\n1. **Powers of Departments & Subordinate Authorities (DFPR 2024 Rule 12 & Annexure-II)**:\n   - Departments of Govt of India enjoy **full powers** for incurring Revenue & Capital expenditure for sanctioned schemes (with **IFD concurrence** where required).\n   - Departments may sub-delegate powers to **HoDs** and **HoOs**; all sanctions must be issued in the **name of the President** and authenticated under **Article 77** (**Annexure-II**).\n2. **Creation of Posts (DFPR 1978 Rule 11 / DoE OMs)**:\n   - Ministries/HoDs **cannot create permanent or temporary posts** without explicit **Department of Expenditure (MoF)** approval.\n3. **Contingent, Miscellaneous & Vehicle Condemnation (Rules 13–14)**:\n   - **Recurring vs. Non-Recurring**: Tighter monetary limits apply to recurring commitments; unusual/miscellaneous expenditure requires **IFD/MoF** approval.\n   - **Condemned Vehicles (`DFPR 2024 Rule 14 Note`)**: Condemned vehicles **must be disposed of within 3 months** from placing the fresh replacement order!\n4. **Write-Off of Losses & Excess Payment Waiver (`DFPR 2024 Rule 15 & Appendix-II`)**:\n   - **Losses due to Theft/Fraud/Negligence**: Tighter delegation; **cannot be written off** without fixing responsibility and taking disciplinary/recovery action.\n   - **Waiver of Excess Payments to Employees (`Appendix-II`)**: Strictly governed by **DoPT OM dated 2nd March 2016** (*Rafiq Masih* Supreme Court guidelines: Group C/D, retired/retiring within 1 yr, excess > 5 yrs old, etc.).\n5. **Communication of Sanctions to Audit (`Rule 20`)**: Every financial sanction **must be endorsed to the PAO / Audit Officer**.\n\n---\n\n## 🚨 Sub-topic 4: SAS Case-Study Scenarios\n### Case Study 1: Cross-Section Re-appropriation & New Service\n- *Facts*: A Department saved `₹80 lakh` under `01 Salaries` (Revenue) and re-appropriated it to `53 Major Works` (Capital) to start construction of a new regional training complex not mentioned in the Budget.\n- *Audit Answer*: Double violation of **Rule 10 of DFPR**: (1) **Revenue → Capital** re-appropriation is strictly prohibited, and (2) starting an unbudgeted capital project constitutes a **New Service / NIS** (`Appendix-I`), requiring **prior Parliamentary approval** via Supplementary Grant.\n\n### Case Study 2: Vehicle Disposal & Uncommunicated Sanction\n- *Facts*: An HoD ordered a replacement staff car in `January`, did not dispose of the condemned car until `October`, and failed to endorse the sanction order to the PAO.\n- *Audit Answer*: Violation of **DFPR 2024 Rule 14 Note** (condemned vehicle must be disposed of within **3 months** of placing replacement order) and **Rule 20** (mandatory communication of sanctions to Audit/PAO).",
+            "content": "",
             "gist": [
               "Issued under Article 77(3) of the Constitution; DFPR 1978 modernized into DFPR 2024 effective 1st April 2024.",
               "Rule 4/5: Sanction requires both Budget Appropriation AND delegated DFPR power; residuary powers vest in Ministry of Finance (Rule 6).",
@@ -2521,6 +2871,23 @@ window.SAS_CURRICULUM = [
               "Sub-topic 2: Primary Units of Appropriation (Rule 8) & Re-appropriation Prohibitions (Rule 10)",
               "Sub-topic 3: Subordinate Authorities, Post Creation, Contingencies & Loss Write-Offs",
               "Sub-topic 4: Audit Verification & Common Re-appropriation Traps"
+            ],
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "Rules 1-10: Short Title, Definitions & General Limitations",
+                "file": "data/chapters/pc4_s2_c3_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "Rules 11-18: Creation of Posts, Re-appropriation & Contingent Expenditure",
+                "file": "data/chapters/pc4_s2_c3_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "Rules 19-28 & Appendices I-III: Contracts, Write-off of Losses & Schedules",
+                "file": "data/chapters/pc4_s2_c3_ch3.json"
+              }
             ]
           }
         ]
@@ -2547,7 +2914,7 @@ window.SAS_CURRICULUM = [
             "id": "pc4_s3_c1",
             "chapterNum": 1,
             "title": "1. Government Accounting Rules, 1990 - Chapter on General outline of the system of Accounts",
-            "content": "# 📖 Government Accounting Rules (GAR), 1990 — Complete Chapter-Wise Guide\n> **Syllabus Cross-Reference**: Paper PC-4, Section III (*Civil Accounts & CPWA Code*) — Topic 1: *Government Accounting Rules, 1990 - Chapter on General outline of the system of Accounts*.  \n> **Master Codal Authority**: Government Accounting Rules, 1990 (prescribed by the President under **Article 150** of the Constitution on advice of CAG; Chapters 1 to 7).\n\n---\n\n## 📜 Sub-topic 1: Chapter 1 — Introductory & Constitutional Mandate (Rules 1–6)\n- **Article 150 Authority**: The form of accounts of the Union and of the States is prescribed by the President on the advice of the **Comptroller and Auditor General of India (CAG)**; **CGA** exercises operational custody on behalf of the President.\n- **Rule 4 — Subsidiary Instructions**: Detailed subsidiary accounting rules (like CAM, Account Code for AG, CPWA) must conform to the basic principles of GAR 1990.\n- **Definitions (`Rule 2`)**: *Accounts Officer* (AG / PAO / PrAO), *Consolidated Fund*, *Contingency Fund*, *Public Account*, *Government* (Central or State), *Treasury*.\n\n---\n\n## 🏛️ Sub-topic 2: Chapter 2 — General Outlines of the System of Accounts (Rules 7–39)\n### 1. The Three Constitutional Divisions (Rules 7–9)\n| Part | Constitutional Article | Sources & Nature of Transactions | Parliamentary Control |\n| :--- | :--- | :--- | :--- |\n| **Part I: Consolidated Fund** | **Art. 266(1)** | All revenues, loans raised, and loan recoveries (`Revenue` + `Capital` + `Public Debt/Loans`). | **Appropriation Act** (`Art. 114 / 204`) mandatory before withdrawal. |\n| **Part II: Contingency Fund** | **Art. 267** | Fixed imprest at disposal of President/Governor for unforeseen urgent expenditure. | Recouped later via Supplementary Grant from Consolidated Fund. |\n| **Part III: Public Account** | **Art. 266(2)** | Trust/banking moneys: **Provident Funds (`8009`)**, Reserve Funds, **Deposits (`8443`)**, **Suspense (`8658`)**, **Remittances (`8782`)**. | Governed by rules; **no Appropriation Act** needed. |\n\n### 2. Cash Basis & Period of Accounts (Rules 21–25)\n- **Rule 21 — Cash Basis**: With the exception of authorized book adjustments, Government accounts represent **actual cash receipts and disbursements during the financial year (`1st April to 31st March`)**, not accruals or dues!\n- **Rule 23 — March Supplementary**: Book adjustments (**Transfer Entries**) for March inter-departmental/inter-governmental transactions are admitted in the **March Supplementary Account** before annual closing.\n- **Rule 24 — Currency**: Maintained in **Indian Rupees**; foreign currency transactions converted at official/accounting exchange rates (**gain/loss booked to `0075` / `2075` or concerned Capital head**).\n\n### 3. Six-Tier Classification & Sectoral Structure (Rules 26–29)\n- **Rule 26**: `Major Head (4 digits: Function)` → `Sub-Major Head (2: Sub-function)` → `Minor Head (3: Programme)` → `Sub-Head (2: Scheme)` → `Detailed Head (2)` → `Object Head (2: Primary Unit)`.\n- **Rule 29 — Charged vs. Voted**: **Charged** expenditure (`Art. 112(3) / 202(3)`) is non-votable and must be shown distinctly (**in italics** in annual accounts) from **Voted** expenditure.\n\n### 4. Capital vs. Revenue Expenditure Criteria (Rules 30–35)\n- **Rule 30 — Capital Expenditure**: Incurred for acquiring/increasing **concrete assets of a material and permanent character** OR **reducing recurring liabilities**.\n- **Rule 33 — Revenue Expenditure**: Recurring administrative, maintenance, repair, interest, and grant expenses.\n- **Rule 30 Note (Grants-in-Aid)**: Grants to local bodies, autonomous bodies, or States are classified as **Revenue expenditure** in the grantor's books even if used by the grantee to build capital assets!\n\n---\n\n## 🔄 Sub-topic 3: Chapters 3–7 — Inter-Govt Adjustments, Recoveries, Losses & Commercial Accounts\n1. **Chapter 3–4 — Inter-Departmental & Inter-Governmental Adjustments (Rules 40–50)**:\n   - Central Ministries settle inter-departmental claims via **Category C cheques** or book adjustments; Union–State and Inter-State transactions settle via **RBI CAS Nagpur (`8786` / `8793`)** or **cheque/draft**. Petty adjustments below prescribed limits are **waived**.\n2. **Chapter 5 — Classification of Recoveries of Expenditure (Rules 51–56)**:\n   - **Same Financial Year**: Treated as **reduction of expenditure** under the concerned expenditure head (or Minor Head `911`).\n   - **Subsequent Financial Year**: Credited as **Miscellaneous Revenue Receipt** (`0075` / functional receipt head)—*cannot* reduce current year's expenditure!\n3. **Chapter 6 — Classification of Losses (Rules 57–61)**:\n   - **Cash Losses**: Written off under competent sanction and booked as expenditure (`2075` / departmental head).\n   - **Store / Building Losses**: **No cash adjustment** if already charged off at purchase; **adjusted only if held on Stock / Suspense** (`Credit Stock, Debit Works/Loss`).\n4. **Chapter 7 — Commercial Undertakings (Rules 62–65)**:\n   - Departmental commercial undertakings maintain **Proforma Commercial Accounts** (Trading, P&L, Balance Sheet) outside cash accounts (adding **10%** supervision charges in PAO setups).\n\n---\n\n## 🚨 Sub-topic 4: SAS Case-Study Scenarios\n- **Case Study 1 (Recovery Across Financial Years)**: An overpayment of `₹45,000` made in `February 2024` (FY 2023-24) was recovered in `June 2024` (FY 2024-25) and credited by the DDO as a deduction under the current year's Salaries head (`2055`). **Audit Ruling**: Violates **GAR 1990 Chapter 5 (Rule 52)**—recoveries relating to a **previous financial year** must be credited as **Revenue Receipt** (Minor Head `911` / `0070` / `0075`), **NOT** as reduction of current year's expenditure!\n- **Case Study 2 (Capital vs. Grant)**: A State Govt released `₹5 crore` Grant-in-Aid to a Municipal Corporation for constructing a water plant and booked it under Capital Outlay `4215`. **Audit Ruling**: Violates **GAR Rule 30**—since the asset vests in the Municipality (not State Govt), it must be booked as **Revenue Expenditure (`2215` / `3604`)**.",
+            "content": "",
             "gist": [
               "GAR 1990 framed under Article 150 on advice of CAG; governs Union and State accounting forms.",
               "Three Funds: Consolidated Fund (Art. 266(1), Appropriation Act needed), Contingency Fund (Art. 267, imprest), Public Account (Art. 266(2), no Appropriation Act).",
@@ -2572,13 +2939,80 @@ window.SAS_CURRICULUM = [
                 "def": "GAR 1990 outlines the 6-tier classification code: Major Head (Function), Sub-Major, Minor Head (Program), Sub-Head (Sche"
               }
             ],
-            "sourceDoc": "Government Accounting Rules, 1990 (Chapters 1-7)"
+            "sourceDoc": "Government Accounting Rules, 1990 (Chapters 1-7)",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "Chapter 1 - INTRODUCTORY",
+                "file": "data/chapters/pc4_s3_c1_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "Chapter 2 - GENERAL OUTLINES OF THE SYSTEM OF ACCOUNTS",
+                "file": "data/chapters/pc4_s3_c1_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "Chapter 3 - BASIC STRUCTURE OF THE FORM OF ACCOUNTS",
+                "file": "data/chapters/pc4_s3_c1_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "Chapter 4 - Criteria for recovery of charges for services rendered or articles supplied by Government Departments",
+                "file": "data/chapters/pc4_s3_c1_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "Chapter 5 - Rules regarding classification of recoveries of Expenditure in Government Accounts",
+                "file": "data/chapters/pc4_s3_c1_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "Chapter 6 - Rules relating to classification of losses in Government Accounts",
+                "file": "data/chapters/pc4_s3_c1_ch6.json"
+              },
+              {
+                "id": "ch7",
+                "label": "Chapter 7 - Miscellaneous Rules",
+                "file": "data/chapters/pc4_s3_c1_ch7.json"
+              },
+              {
+                "id": "ch8",
+                "label": "Chapter 8 - Important General Orders Governing Classification",
+                "file": "data/chapters/pc4_s3_c1_ch8.json"
+              },
+              {
+                "id": "ch9",
+                "label": "APPENDIX I",
+                "file": "data/chapters/pc4_s3_c1_ch9.json"
+              },
+              {
+                "id": "ch10",
+                "label": "APPENDIX 2",
+                "file": "data/chapters/pc4_s3_c1_ch10.json"
+              },
+              {
+                "id": "ch11",
+                "label": "APPENDIX 3",
+                "file": "data/chapters/pc4_s3_c1_ch11.json"
+              },
+              {
+                "id": "ch12",
+                "label": "APPENDIX 4",
+                "file": "data/chapters/pc4_s3_c1_ch12.json"
+              },
+              {
+                "id": "ch13",
+                "label": "APPENDIX 5",
+                "file": "data/chapters/pc4_s3_c1_ch13.json"
+              }
+            ]
           },
           {
             "id": "pc4_s3_c2",
             "chapterNum": 2,
             "title": "2. Account Code for Accountant General",
-            "content": "# 📖 Account Code for Accountant General (First Edition) — Complete Chapter-Wise Guide\n> **Syllabus Cross-Reference**: Paper PC-4, Section III (*Civil Accounts & CPWA Code*) — Topic 2: *Account Code for Accountant General*.  \n> **Master Codal Authority**: *Account Code for Accountants General* (First Edition, issued by **CGA, Ministry of Finance** under **Article 150** on advice of CAG; replacing erstwhile Account Code Vol. IV after `01.04.1976` departmentalization).\n\n---\n\n## 📜 Sub-topic 1: Chapter 1 — Definitions & Compilation of Departmental Abstracts (Articles 1.1–1.19)\n### The Aspirant's Core Concept\nFollowing the **1-4-1976 Departmentalization of Union Civil Accounts**, media of **Exchange Accounts** were abolished and replaced by **cheque/draft settlement** for inter-Government transactions. The *Account Code for Accountants General* governs how **State Accountants General (A&E)** compile State & residual Central transactions from Treasuries, PW Divisions, and Forest Divisions.\n\n### Key Articles (Chapter 1)\n- **Article 1.1 — Core Definitions**:\n  - *Civil / State Accountant General*: Accounts Officer subordinate to CAG.\n  - *Debt Heads*: Heads recording Debt, Loans, Deposits, Reserve Funds, Advances, and Suspense Accounts.\n  - *Remittance Heads*: Heads recording cash/book remittances between Treasuries, Divisions, and Banks.\n- **Articles 1.2–1.15 — Departmental Classified Abstract**:\n  - Two sides: **Receipt Side** (Detail of Revenue + DDR receipts per Treasury) and **Payment Side** (Detail of Expenditure + DDR payments).\n  - **Monthly Proof Sheet (`Art. 1.15`)**: Aggregates Revenue, DDR receipts, **`Departmental Adjusting Account`** suspense, cash recoveries in reduction of expenditure, deductions from payment vouchers taken as receipts, and net CTLA adjustments—must agree **to the rupee** with certified Treasury totals!\n- **Articles 1.16–1.19 — Departmental Consolidated Abstract**: Aggregates all Treasuries monthly & progressively across the FY; reviewed monthly by AAO/AO.\n\n---\n\n## 🏗️ Sub-topic 2: Chapter 2 & Chapters 3–4 — Public Works, Forest & DDR Summaries\n- **Chapter 2 — Classified Abstracts & Summaries of PW and Forest Transactions (`Articles 2.1–2.7`)**:\n  - Compiles **Divisional Monthly Accounts (`CPWA Form 80`)** and **Forest Monthly Accounts (`FA-2`)** into **Works Audit Summaries**, **Treasury Audit Summaries of PW Transactions**, and **PW/Forest Classified Abstracts**.\n  - Reconciles `8782-102` (PW Remittances) and `8782-103` (Forest Remittances) with Treasury Lists of Payments.\n- **Chapters 3–4 — Broadsheets & DDR Control**:\n  - Every Debt, Deposit, Advance, and Suspense head closing to balance is watched via **Broadsheets** (`Opening + Receipts − Payments = Closing`) and reconciled monthly with the General Ledger.\n\n---\n\n## 🔄 Sub-topic 3: Chapter 5 — Inter-Government Transactions & Adjustments (Articles 5.1–5.9)\n### Two Procedures for Inter-Government Adjustments\n1. **First Procedure — Advices to RBI (Central Accounts Section, Nagpur) (`Articles 5.2–5.7`)**:\n   - Used for Union–State and Inter-State adjustments settled through **RBI CAS Nagpur**.\n   - AG maintains **Register of Adjustments and Advices** and clears the head **`8786` Adjusting Account between Central and State Governments** (and **`8793` Inter-State Suspense**).\n   - **March Transactions (`Art. 5.5`)**: Cut-off dates enforced in April so CAS Nagpur advices enter March Supplementary Accounts.\n2. **Constitutional Pensionary Adjustments (`Article 5.8`)**:\n   - Tracks pensionary charges recoverable from State Governments that are **charged in the first instance on the Consolidated Fund of India** under **Article 290** of the Constitution.\n3. **Second Procedure — Settlement by Cheque / Demand Draft (`Art. 5.9`)**: Used for inter-departmental / PW / Forest transactions settled directly in cash/cheque (**CSSA**).\n\n---\n\n## 📊 Sub-topic 4: Chapters 6, 7 & 8 — Consolidation, Transfer Entries, Journal & Ledger\n1. **Chapter 6 — Consolidation of Accounts (`Articles 6.1–6.15`)**:\n   - **Detail Book (`Art. 6.2`)** → **Checking (`Art. 6.5`)** → **Consolidated Abstract (`Art. 6.7`)** → **Abstract of Major Head Totals (`Art. 6.10`)** → **March Supplementary Adjustments (`Art. 6.12`)** → **Statement of Central Transactions (`Art. 6.13` — for Central section in AG books)** → **Rectification of Errors (`Art. 6.15`)**.\n2. **Chapter 7 — Transfer Entries (`Articles 7.1–7.12`)**:\n   - **Combined Transfer Ledger and Abstract (CTLA)** records all non-cash adjustments and misclassification corrections; closed monthly and balanced (`Total Debits = Total Credits`).\n3. **Chapter 8 — Journal & Ledger (`Articles 8.1–8.13`)**:\n   - Books opened annually with previous year's closing balances (`Art. 8.5`), monthly entries posted (`Art. 8.6`), closed (`Art. 8.9`), and verified via **Trial Balance Sheet (`Art. 8.13`)**.\n   - **Article 8.11**: Transfers year-end transit balances under `8782` Remittances between Treasuries & Currency Chests to **`8999` Cash Balance — Remittances in Transit**.\n\n---\n\n## 📑 Sub-topic 5: Chapter 9 & Appendices — Monthly & Annual Accounts (`Form A.C. 31`)\n- **Article 9.1 — Monthly Account to State Government (`Form A.C. 31`)**: Compiled from Consolidated Abstracts and sent to State Finance Dept with **AG's Cash Balance Certificate**.\n- **Article 9.2 — Annual Accounts (`Article 150` & `151(2)`)**:\n  - **Finance Accounts**: **Part I** (Summarised Statements) + **Part II** (Detailed Accounts & Other Statements: Section A Receipts & Expenditure; Section B Debt, Deposits, Remittances & Contingency Fund).\n  - **Appropriation Accounts**: Grant-wise comparison of Voted/Charged expenditure.\n  - **Central Section Material**: Submitted by each AG to **CGA** for Union Finance Accounts; CAG prepares **Combined Finance and Revenue Accounts (CFRA)**.\n- **Appendices**: Capital & Revenue Accounts of **Residential Buildings**, and **Administrative Accounts of Irrigation, Navigation, Embankment, Drainage, Electricity & Multipurpose River Projects**.\n\n---\n\n## 🚨 Sub-topic 6: SAS Case-Study Scenario\n- **Case Study (Unreconciled Proof Sheet & Transit Remittance)**: During March closing in AG (A&E), `Departmental Adjusting Account` showed an uncleared debit of `₹1.80 crore`, and `8782` Cash Remittances between Treasuries & Currency Chests carried `₹45 lakh` in transit.\n- **Audit Answer**: Under **Article 1.15**, `Departmental Adjusting Account` must be cleared before closing the Monthly Proof Sheet; under **Article 8.11**, the `₹45 lakh` transit balance is transferred to **`8999` Cash Balance — Remittances in Transit** for reconciliation with RBI.",
+            "content": "",
             "gist": [
               "AG (A&E) compiles State Monthly Civil Accounts from Treasuries, PW Divisions, and Forest Divisions.",
               "4-Stage Pipeline: Treasury Cash Account/Lists of Payments -> Detail Book -> Classified & Consolidated Abstract -> Journal & Ledger.",
@@ -2601,13 +3035,30 @@ window.SAS_CURRICULUM = [
                 "def": "Account Code for AG details receipt of treasury cash accounts, classified abstracts, consolidated abstracts, and generat"
               }
             ],
-            "sourceDoc": "CAG's Account Code for Accountant General"
+            "sourceDoc": "CAG's Account Code for Accountant General",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "Chapters 1-2: General Outlines, Functions & Treasury Accounts",
+                "file": "data/chapters/pc4_s3_c2_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "Chapters 5-7: Compilation, Transfer Entries, Loans & Remittances",
+                "file": "data/chapters/pc4_s3_c2_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "Chapters 8-9 & Appendices: Public Account, Deposits & Final Accounts",
+                "file": "data/chapters/pc4_s3_c2_ch3.json"
+              }
+            ]
           },
           {
             "id": "pc4_s3_c3",
             "chapterNum": 3,
             "title": "3. List of Major and Minor Heads of Accounts of Receipts and Disbursements of Central and State Governments (LMMH)",
-            "content": "# 📖 List of Major and Minor Heads of Accounts (LMMH) — Complete Codal Guide\n> **Syllabus Anchor**: Paper PC-4, Section III: *Civil Accounts & CPWA Code* — Chapter 3.  \n> **Master Codal Authority**: *List of Major and Minor Heads of Account of Union and States* (issued by **CGA, Ministry of Finance** on advice of CAG under **Article 150** of the Constitution).\n\n---\n\n## 🔢 Sub-topic 1: Constitutional Basis & 15-Digit Numeric Accounting Architecture\n### The Aspirant's Core Concept\nUnder **Article 150** of the Constitution, the President prescribes the form of accounts of the Union and States on the advice of the CAG; operationally, the **Controller General of Accounts (CGA)** in the **Department of Expenditure (Ministry of Finance)** maintains and updates the **LMMH**.\n\n### The 15-Digit Standard Transaction Code\nEvery transaction in Government accounts is identified by a **15-digit numeric code** across **6 tiers**:\n1. **Major Head (`4 digits`)** → Represents the **Function** of Government (e.g., `2202` General Education, `2016` Audit).\n2. **Sub-Major Head (`2 digits`)** → Represents the **Sub-function** (allotted **`00`** where no sub-major head exists).\n3. **Minor Head (`3 digits`)** → Represents the **Programme** undertaken to achieve the function's objective.\n4. **Sub-Head (`2 digits`)** → Represents the **Scheme / Activity** under the programme.\n5. **Detailed Head (`2 digits`)** → Represents the **Sub-scheme / Itemized control**.\n6. **Object Head (`2 digits`)** → Represents the **Primary Unit of Appropriation** (prescribed under **Rule 8 of DFPR**; e.g., `01 Salaries`, `13 Office Expenses`, `53 Major Works`).\n\n---\n\n## 🧮 Sub-topic 2: The 4-Digit Major Head Arithmetic & Complete Sectoral Grid\n### The +2000 / +4000 / +6000 Symmetry Rule\nLMMH uses a uniform arithmetic progression so that adding **`2000`** steps from **Revenue Receipt** → **Revenue Expenditure** → **Capital Outlay** → **Loans & Advances** for the exact same function!\n\n| Account Section | Major Head Range | Arithmetic Rule | Examples (`Function`) |\n| :--- | :--- | :--- | :--- |\n| **A. Tax Revenue Receipts** | `0005` – `0045` | Base | `0005` CGST, `0006` SGST, `0008` IGST, `0020` Corp. Tax, `0021` Income Tax |\n| **B. Non-Tax Revenue Receipts** | `0046` – `1475` | Base (`X`) | `0049` Interest, `0055` Police, `0071` Pension Contributions, `0202` Education, `0210` Medical, `1054` Roads |\n| **C. Grants-in-Aid Receipts** | `1601` – `1606` | Base | `1601` GIA from Central Govt, `1605` External Grant, `1606` Aid Material & Equipment |\n| **Revenue Expenditure (A–D)** | **`2011` – `3606`** | **`X + 2000`** | `2016` Audit, `2049` Interest, `2055` Police, `2071` Pensions, `2202` Education, `3054` Roads, `3601` GIA to States, `3604` PRIs |\n| **Capital Receipts** | **`4000`** | Single head | `4000` Misc. Capital Receipts (Disinvestment) |\n| **Capital Outlay (A–D)** | **`4046` – `5475`** | **`Rev. Exp + 2000`** | `4055` Police Capital, `4059` Public Works, `4202` Education Capital, `5054` Roads Capital |\n| **E. Public Debt** | **`6001` – `6005`** | Debt block | `6001` Internal Debt (Union), `6002` External Debt, `6003` Internal Debt (State), `6004` Loans from Centre |\n| **F. Loans & Advances** | **`6075` – `7615`** | **`Rev. Exp + 4000`** | `6202` Education Loans, `6801` Power Loans, `7601` Loans to States, `7610` Loans to Govt Servants (HBA) |\n| **G. Inter-State Settlement** | **`7810`** | Closed to Govt A/c | Settled annually to `8680` |\n| **H. Transfer to Contingency Fund** | **`7999`** | Closed to Govt A/c | Closed annually to `8680` |\n| **Contingency Fund** | **`8000`** | Single head | `8000` Contingency Fund (Art. 267) |\n\n---\n\n## 🏦 Sub-topic 3: Public Account Sectoral Classification (`8001`–`8999`)\n| Sector | Description | Major Head Range & Key Heads |\n| :--- | :--- | :--- |\n| **I. Small Savings, PF etc.** | Trust & Savings Funds | `8001–8008` NSSF; **`8009` State/General Provident Fund**; `8011` Insurance & Pension Fund; `8014` PLI |\n| **J. Reserve Funds** | Interest & Non-Interest Bearing | `8115–8121` (Interest-bearing: `8121` Price Stabilisation Fund); `8222–8235` (Non-interest: `8222` Sinking Fund, `8223` Famine Relief, `8224` Central Road Fund, `8235` Guarantee Redemption Fund / Rashtriya Swachhata Kosh) |\n| **K. Deposits & Advances** | Interest / Non-Interest & Advances | `8336–8342` (`8342` **NPS Tier-I**); **`8443` Civil Deposits** (`101` Revenue, `103` Security, `104` Court, `108` PW Deposit, `109` Forest Deposit); `8550` Civil Advances (`101` Forest, `102` Takavi) |\n| **L. Suspense & Misc.** | Temporary & Adjusting Heads | **`8658` Suspense** (`101` PAO, `107` CSSA, `108` PSB Suspense, `113` PF Suspense, `129` MPWSA); **`8670` Cheques & Bills**; **`8675` Deposits with RBI**; `8679` Foreign Govts; **`8680` Misc. Govt Account** |\n| **M. Remittances** | Inter-Office & Inter-Govt | **`8782` Cash Remittances** (`102` PW, `103` Forest); `8786` Adjusting A/c Centre-State; `8793` Inter-State Suspense |\n| **N. Cash Balance** | Closing Cash | **`8999` Cash Balance** (`101` Cash in Treasuries, `102` Deposits with RBI, `104/105` Remittances in Transit) |\n\n---\n\n## 🧩 Sub-topic 4: Standard Minor Heads & Power to Open New Heads\n### High-Frequency Standard Minor Heads (Exam Must-Memorize!)\n- `001` Direction and Administration | `003` Training | `050` Land | `051` Construction | `052` Machinery & Equipment\n- `190` Assistance to Public Sector and Other Undertakings\n- **`500`** Receipts Awaiting Transfer to other Minor Heads (RAT)\n- **`501`** Services and Service Fees\n- **`502`** Expenditure Awaiting Transfer (EAT) to other Heads/Departments\n- **`789`** Special Component Plan for Scheduled Castes (SCSP) | **`796`** Tribal Area Sub-Plan (TSP)\n- **`799`** Suspense *(opened ONLY under Major Heads where Public Works system of accounts is adopted!)*\n- **`800`** Other Receipts / Other Expenditure\n- **`900`** Deduct — Refunds *(in Non-Tax Revenue Receipt heads)* | **`911`** Deduct — Recoveries of Overpayments *(in Expenditure heads)*\n\n### Authority to Open / Modify Heads\n1. **Major & Sub-Major Heads**: Power vests exclusively in **CGA (Ministry of Finance)** on the advice of **CAG** (**Article 150**).\n2. **Object Heads**: Power to amend/modify/open vests in **Department of Expenditure (CGA)** in consultation with **CAG** (**Rule 8 DFPR**).\n3. **Sub-Heads & Detailed Heads**: Opened by Ministries/Departments or **Pr.AO** (for Public Account) in consultation with **Budget Division, Ministry of Finance** (and specified State Govts under delegated powers).",
+            "content": "",
             "gist": [
               "LMMH is issued by CGA on advice of CAG under Article 150 as the uniform chart of accounts.",
               "4-Digit Major Head Arithmetic: Receipts (0020-1999), Rev Exp (+2000: 2011-3999), Capital Outlay (+2000: 4046-5999), Loans (+4000: 6001-7999).",
@@ -2629,13 +3080,40 @@ window.SAS_CURRICULUM = [
                 "def": "LMMH coding: Receipts (0000/1000 series), Revenue Exp (2000/3000 series), Capital Exp (4000/5000 series - Add 2000), Pub"
               }
             ],
-            "sourceDoc": "List of Major and Minor Heads of Accounts (LMMH), CGA"
+            "sourceDoc": "List of Major and Minor Heads of Accounts (LMMH), CGA",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "Sector A & B: Tax Revenue & Non-Tax Revenue Heads (0005-1606)",
+                "file": "data/chapters/pc4_s3_c3_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "Revenue Expenditure: General Services (2011-2075)",
+                "file": "data/chapters/pc4_s3_c3_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "Revenue Expenditure: Social & Economic Services (2202-3606)",
+                "file": "data/chapters/pc4_s3_c3_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "Capital Receipts & Capital Outlay (4000-5475)",
+                "file": "data/chapters/pc4_s3_c3_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "Public Debt, Loans & Public Account (6001-8999)",
+                "file": "data/chapters/pc4_s3_c3_ch5.json"
+              }
+            ]
           },
           {
             "id": "pc4_s3_c4",
             "chapterNum": 4,
             "title": "4. Comptroller and Auditor General’s Manual of Standing Orders(A&E) Volume-I (Chapters 3,4,5,6,7,10,11,16,17,19 &20)",
-            "content": "# 📖 CAG's Manual of Standing Orders (A&E) Volume-I — Complete 11-Chapter Mastery\n> **Syllabus Cross-Reference**: Paper PC-4, Section III (*Civil Accounts & CPWA Code*) — Topic 4: *CAG's Manual of Standing Orders (A&E) Volume-I (Chapters 3, 4, 5, 6, 7, 10, 11, 16, 17, 19 & 20)*.  \n> **Master Codal Authority**: CAG's *Manual of Standing Orders (A&E) Volume-I* (all 11 prescribed syllabus chapters).\n\n---\n\n## 🏛️ Sub-topic 1: Chapter 3 — Treasury Accounts\n- **Bi-Monthly Payment Lists**: District Treasuries transmit **1st List of Payments** (1st–10th of month, due by 11th/12th) and **2nd List of Payments** (11th–month-end, due by 1st/2nd of next month) along with the **Monthly Cash Account** (showing receipts + opening/closing cash balances).\n- **Supporting Enclosures**: Original **Challans**, **Paid Vouchers**, **Bank Scrolls**, and deduction schedules (**GPF**, **Income Tax**, **PLI**, **HBA/Motor Advances**, **GIS**).\n- **Preliminary Scrutiny in AG (A&E)**: Verify completeness of schedules, **Treasury Officer's signature & seal**, arithmetic totals, and log missing vouchers in the **Wanting Voucher / Objection Register**.\n\n---\n\n## 📊 Sub-topic 2: Chapter 4 — Compilation of Accounts\n- **Voucher-Level Scrutiny & Posting**: Every voucher is checked for **valid sanction**, **correct 6-tier classification** (`Major → Object Head`), and **certificate of payment**, then posted into **Detail Books / VLC (Voucher Level Computerization)**.\n- **Classified & Consolidated Abstracts**: Compiled treasury-wise and consolidated progressively across the State to prepare the **Monthly Civil Account** (`Form A.C. 31`), submitted to the **State Finance Department by the 25th of the following month**.\n- **Departmental Reconciliation**: State Controlling Officers must reconcile departmental expenditure figures monthly with AG's compiled figures to prevent excess expenditure and misclassifications.\n\n---\n\n## 🔄 Sub-topic 3: Chapter 5 — Transfer Entries (TEs)\n- **Three Valid Uses of TEs**: (1) Rectifying **misclassifications**, (2) passing **book adjustments** where no cash passes (e.g., GPF annual interest, Lapsed Deposits, Recoveries), and (3) clearing **Suspense heads (`8658`)**.\n- **Time-Bar Rules**: Errors between two Revenue/Expenditure heads must be rectified **within the same FY** (before March Supplementary close); errors affecting **DDR heads** must be rectified **at any time**, however old or small!\n- **Control**: Entered sequentially in **TE Register** with full voucher/authority reference and **AAO/AO attestation**.\n\n---\n\n## 📒 Sub-topic 4: Chapter 6 — Broadsheets & General Ledger\n- **DDR Control Equation**: Every Debt, Deposit, Advance, Loan, and Suspense head closing to balance is tracked monthly in a **Broadsheet** verifying:\n  `Opening Balance + Monthly Receipts − Monthly Payments = Closing Balance`\n- **Ledger Reconciliation**: Broadsheet totals **must agree rupee-for-rupee with the General Ledger** monthly; arbitrary lump-sum adjustments to force agreement are **strictly prohibited**.\n\n---\n\n## 💸 Sub-topic 5: Chapter 7 — Remittances (`8782`, `8786`, `8793`)\n- **Categories Tracked**: Cash Remittances between **Treasuries & Currency Chests (`8782-101`)**, **Public Works Remittances (`8782-102`)**, **Forest Remittances (`8782-103`)**, **Adjusting Account between Centre & States (`8786`)**, and **Inter-State Suspense (`8793`)**.\n- **Pairing Rule**: Remittance debits and credits must pair off monthly in **Remittance Broadsheets**; persistent unlinked items indicate missing bank scrolls, stale cheques, or potential fraud.\n\n---\n\n## 👤 Sub-topic 6: Chapter 10 — Gazetted Entitlements (GE)\n*(Applicable in States where AG (A&E) maintains Gazetted Officers' entitlements)*:\n- Maintains **History of Services** & **Leave Accounts** of Gazetted Officers (including All India Services).\n- Issues **Pay Slips** on initial appointment, promotion, annual increment, or pay revision.\n- Issues **Leave Admissibility Certificates** and **Last Pay Certificates (LPC)** upon inter-State/inter-office transfer or deputation.\n\n---\n\n## 👴 Sub-topic 7: Chapter 11 — Pension Authorization\n- Receives pension papers (`Form 7` / Service Book) from Head of Office **6 months prior to retirement**.\n- Verifies **Qualifying Service**, **Last Pay / 10-Month Average Emoluments**, and **Date of Birth**.\n- Issues **Pension Payment Order (PPO)**, **Gratuity Payment Order (GPO)**, and **Commutation Payment Order (CPO)**; maintains **Register of PPOs** (retained 35 years) and watches recovery of provisional pension/DCRG dues.\n\n---\n\n## 💰 Sub-topic 8: Chapter 16 — General Provident Fund (GPF)\n- Maintains **Individual Subscriber Ledger Cards** (`8009` State Provident Fund) from Treasury/DDO deduction schedules.\n- Credits **annual compound interest** on monthly closing balances; tracks **unposted/missing credits** in the **Missing Credit Register** (`8658-113 PF Suspense`) for clearance with Treasuries.\n- Issues **Annual GPF Account Statements** to every subscriber and authorizes **Final Payment** on retirement/death.\n\n---\n\n## 🏦 Sub-topic 9: Chapter 17 — Loans & Advances\n- Maintains Broadsheets for **Long-Term Interest-Bearing Advances** to Government servants (**HBA**, Motor Car/Computer advances) and **Loans to Local Bodies, PSUs, & Co-operative Societies**.\n- Issues advance repayment notices, watches **principal + interest** recoveries, enforces **penal interest** on defaults, and flags overdue balances > **₹25 lakh** in Finance Accounts.\n\n---\n\n## 📑 Sub-topic 10: Chapters 19 & 20 — Annual Appropriation & Finance Accounts\n1. **Chapter 19 — Appropriation Accounts**:\n   - Grant-wise comparison of **Gross Actual Expenditure** vs **Original + Supplementary + Re-appropriated Grants** (Voted vs Charged; Revenue vs Capital).\n   - Highlights **Excess Expenditure** requiring **Legislature regularization under Article 205** on PAC recommendation, and **Substantial Savings** above PAC-prescribed limits.\n2. **Chapter 20 — Finance Accounts**:\n   - **Two-Part Annual Statement**: Part I (Summarised Statements: Receipts/Disbursements, Debt, Guarantees, Cash Balance `8999`) & Part II (Detailed Statements). Certified by CAG and laid before the State Legislature under **Article 151(2)** alongside Appropriation Accounts and Audit Report!\n\n---\n\n## 🚨 Sub-topic 11: SAS Case-Study Scenarios\n- **Case Study 1 (Missing GPF Credits & Broadsheet Mismatch)**: At year-end, a State's `8009` GPF Broadsheet differed from General Ledger by `₹32 lakh`, and 450 treasury deduction schedules had missing subscriber account numbers parked in `8658-113`.\n- **Audit Answer**: Under **Ch. 6 & Ch. 16**, Broadsheet differences cannot be ignored or force-adjusted—trace against Treasury Lists of Payments (`Ch. 3`) and clear `8658-113` via **Missing Credit Register** before finalizing **Finance Accounts (`Ch. 20`)**.",
+            "content": "",
             "gist": [
               "MSO (A&E) Vol-I governs Treasury compilation (Ch. 3-4), Transfer Entries (Ch. 5), DDR Broadsheets (Ch. 6), and Remittances (Ch. 7).",
               "Monthly Civil Account compiled from 1st/2nd List of Payments & Cash Accounts; sent to State Finance Dept.",
@@ -2657,13 +3135,70 @@ window.SAS_CURRICULUM = [
                 "def": "MSO (A&E) Vol I prescribes procedures for compiling Appropriation Accounts (Ch 4), Finance Accounts (Ch 5), Treasury che"
               }
             ],
-            "sourceDoc": "CAG's Manual of Standing Orders (A&E) Volume-I"
+            "sourceDoc": "CAG's Manual of Standing Orders (A&E) Volume-I",
+            "manualChapters": [
+              {
+                "id": "ch3",
+                "label": "CHAPTER-3",
+                "file": "data/chapters/pc4_s3_c4_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "CHAPTER-4",
+                "file": "data/chapters/pc4_s3_c4_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "CHAPTER-5",
+                "file": "data/chapters/pc4_s3_c4_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "CHAPTER-6",
+                "file": "data/chapters/pc4_s3_c4_ch6.json"
+              },
+              {
+                "id": "ch7",
+                "label": "CHAPTER-7",
+                "file": "data/chapters/pc4_s3_c4_ch7.json"
+              },
+              {
+                "id": "ch10",
+                "label": "CHAPTER-10",
+                "file": "data/chapters/pc4_s3_c4_ch10.json"
+              },
+              {
+                "id": "ch11",
+                "label": "CHAPTER-11",
+                "file": "data/chapters/pc4_s3_c4_ch11.json"
+              },
+              {
+                "id": "ch16",
+                "label": "CHAPTER-16",
+                "file": "data/chapters/pc4_s3_c4_ch16.json"
+              },
+              {
+                "id": "ch17",
+                "label": "CHAPTER-17",
+                "file": "data/chapters/pc4_s3_c4_ch17.json"
+              },
+              {
+                "id": "ch19",
+                "label": "CHAPTER-19",
+                "file": "data/chapters/pc4_s3_c4_ch19.json"
+              },
+              {
+                "id": "ch20",
+                "label": "CHAPTER-20",
+                "file": "data/chapters/pc4_s3_c4_ch20.json"
+              }
+            ]
           },
           {
             "id": "pc4_s3_c5",
             "chapterNum": 5,
             "title": "5. Comptroller and Auditor General’s Manual Standing Orders (A&E) Volume-II (Chapters 1 & 2)",
-            "content": "# 📖 CAG's Manual of Standing Orders (A&E) Volume-II (Chapters 1 & 2)\n> **Syllabus Anchor**: Paper PC-4, Section III: *Civil Accounts & CPWA Code* — Chapter 5.  \n> **Master Codal Authority**: CAG's *Manual of Standing Orders (A&E) Volume-II* (Chapters 1 & 2 — Appropriation Accounts & Finance Accounts Compilation).\n\n---\n\n## 📚 Sub-topic 1: Statutory Mandate & Scope of MSO (A&E) Volume-II\n### The Aspirant's Core Concept\nUnder **Section 10 of the CAG's (DPC) Act, 1971** and **Article 151(2)** of the Constitution, the **Accountant General (A&E)** compiles the **Annual Appropriation Accounts** and **Annual Finance Accounts** for each State Government (except Goa & UT of Puducherry where Directorate of Accounts prepares them). **MSO (A&E) Vol-II (Chapters 1 & 2)** lays down the exact structure, rounding rules, reconciliation statements, audit checks by **AG (Audit) / ITA Wing**, and statutory timelines for both documents.\n\n---\n\n## 📊 Sub-topic 2: Appropriation Accounts — Three-Part Architecture (Chapter 1)\n### What Appropriation Accounts Show\n- **Scope**: Covers **BOTH Voted Grants and Charged Appropriations** (showing **Gross Expenditure**—excluding deductions/recoveries!) compared against Original (`O`), Supplementary (`S`), and Re-appropriation/Surrender (`R`) provisions in the Appropriation Acts. *(Charged expenditure is printed in **italics**).*\n- **Three Mandatory Parts**:\n  1. **Part I — Summary of Appropriation Accounts & CAG's Audit Certificate**: Summarizes total Original + Supplementary funds vs. Actual Expenditure separately for Revenue/Capital and Voted/Charged, concluded with the **Audit Certificate of the CAG** and **Appendix I** (highlighting: (i) unrecouped Contingency Fund advances, (ii) **Reconciliation with Finance Accounts**, and (iii) **Excesses requiring Legislature regularization under Article 205**).\n  2. **Part II — Detailed Appropriation Accounts**: Grant-by-grant comparison with explanatory **Notes & Comments** on major excesses/savings (above limits fixed by State **PAC**; note: AG may still include critical cases regardless of limits!).\n  3. **Part III — Appendices**: Including **Appendix II** (Detailed Statement of Recoveries relating to each grant).\n- **Important Prohibitions**:\n  - **Post-Closure Re-appropriations**: Re-appropriation orders issued *after* closure of annual accounts **must NOT be accepted** in Appropriation Accounts.\n  - **Vote on Account**: Funds under Vote on Account **cannot** be used for a **New Service**.\n\n---\n\n## 📑 Sub-topic 3: Finance Accounts — Two-Part Architecture & Key Disclosures (Chapter 2)\n### What Finance Accounts Show\n- **Scope**: Shows **Net Expenditure** (after deducting recoveries) across all Consolidated Fund, Contingency Fund, and Public Account heads—which is why Appropriation Accounts (Gross) and Finance Accounts (Net) differ and require a **3-element Reconciliation Statement**!\n- **Two Parts**:\n  1. **Part I — Summarised Statements**: Receipts & Disbursements, Capital Outlay (including **financial results of irrigation schemes**), Public Debt (`6001–6005`), **Reserve Funds (`8115–8235` — Interest & Non-Interest bearing)**, **Deposits**, **Guarantees given by State Govt** (Statutory Corporations, Municipal/Local Bodies, Govt Companies, Joint Stock Companies, Co-op Banks/Societies), and **Cash Balances (`8999`)**.\n  2. **Part II — Detailed Statements**: Detailed head-wise receipts/expenditure (in **units of rupees**; summarized statements in lakhs/crores; explanatory notes in **crores**).\n- **Mandatory Thresholds & Closures**:\n  - **Capital Works Detail**: Individual works/schemes included where sanctioned estimate or progressive expenditure exceeds **₹50 lakh** (or HQ-fixed limit).\n  - **Loans & Advances Detail**: Individual loans shown where year-end balance exceeds **₹25 lakh** (or HQ-fixed limit).\n  - **Cash Balance Transfer**: Entire balance under `8782` Cash Remittances in Transit / `8675` Reserve Bank Deposits is transferred to **`8999` Cash Balance**; **`8680` Misc. Govt Account** holds Minor Head *\"Writes-off from heads of account closing to balance\"* (verified against CAG/AG sanctions).\n  - **Proforma Accounts**: Commercial/trading Proforma Accounts are **NOT** included inside Finance Accounts.\n\n---\n\n## ⏰ Sub-topic 4: Strict Annual Submission Timelines & Correction Slips\n| Milestone | Finance Accounts | Appropriation Accounts |\n| :--- | :--- | :--- |\n| **AG (A&E) → AG (Audit) / ITA Wing** | **5th October** *(transmitted first!)* | **16th November** |\n| **AG (Audit) → AG (A&E) Return** | **25th October** | **25th October / within timeline** |\n| **Settlement of Audit Comments by AG (A&E)** | **Within 1 week** of return | **Within 1 week** of return |\n| **Handing Over to Press for Printing** | **5th November** | **25th November** |\n| **Printed Copies to CAG for Signature** | **By 31st January** *(5 bound copies for signature; 19 total copies required by CAG including 1 for PIB)* | **By 31st January** *(simultaneous submission to Legislature)* |\n\n- **Confidentiality & Correction Slips**: Both accounts remain **Confidential** until laid before the Legislature. Errors noticed *before* forwarding to Govt are corrected in manuscript/errata; *after* forwarding to Govt, correction slip is issued in the name of **AG (A&E)** (undated, pasted in CAG-signed copies); *after* laying before Legislature, **no correction slip** can be issued—only reported to CAG with explanation.",
+            "content": "",
             "gist": [
               "MSO (A&E) Vol-II (Ch. 1 & 2) prescribes the Forms, Registers, Abstracts, and Broadsheets used inside AG (A&E).",
               "Core Registers: Register of Accounts Received, TE Register, Detail Book, Classified & Consolidated Abstracts, DDR Broadsheet, Objection Book.",
@@ -2684,13 +3219,60 @@ window.SAS_CURRICULUM = [
                 "def": "MSO (A&E) Vol II governs compilation and scrutiny of Public Works monthly divisional accounts (Ch 1) and Forest division"
               }
             ],
-            "sourceDoc": "CAG's Manual of Standing Orders (A&E) Volume-II (Chapters 1 & 2)"
+            "sourceDoc": "CAG's Manual of Standing Orders (A&E) Volume-II (Chapters 1 & 2)",
+            "manualChapters": [
+              {
+                "id": "ch3",
+                "label": "CHAPTER-1",
+                "file": "data/chapters/pc4_s3_c5_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "CHAPTER-2",
+                "file": "data/chapters/pc4_s3_c5_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "ANNEXURE-I (See Para 1.6)",
+                "file": "data/chapters/pc4_s3_c5_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "ANNEXURE-II(See Para 1.6)",
+                "file": "data/chapters/pc4_s3_c5_ch6.json"
+              },
+              {
+                "id": "ch7",
+                "label": "ANNEXURE-III (See Para 2.6)",
+                "file": "data/chapters/pc4_s3_c5_ch7.json"
+              },
+              {
+                "id": "ch8",
+                "label": "APPENDIX-I",
+                "file": "data/chapters/pc4_s3_c5_ch8.json"
+              },
+              {
+                "id": "ch9",
+                "label": "APPENDIX-II",
+                "file": "data/chapters/pc4_s3_c5_ch9.json"
+              },
+              {
+                "id": "ch10",
+                "label": "APPENDIX-III",
+                "file": "data/chapters/pc4_s3_c5_ch10.json"
+              },
+              {
+                "id": "ch11",
+                "label": "APPENDIX-IV",
+                "file": "data/chapters/pc4_s3_c5_ch11.json"
+              }
+            ]
           },
           {
             "id": "pc4_s3_c6",
             "chapterNum": 6,
             "title": "6. Civil Accounts Manual (Revised second edition 2007) issued by CGA",
-            "content": "# 📖 Civil Accounts Manual (Revised 2nd Edition, 2007) — Complete Guide\n> **Syllabus Anchor**: Paper PC-4, Section III: *Civil Accounts & CPWA Code* — Chapter 6.  \n> **Master Codal Authority**: *Civil Accounts Manual* (Revised 2nd Edition, 2007) issued by the **Controller General of Accounts (CGA)**, Ministry of Finance.\n\n---\n\n## 🏛️ Sub-topic 1: Departmentalized Accounting Hierarchy & Merged DDO Scheme\n### The Aspirant's Core Concept\nUnder the **Departmentalized Accounting System (1976)**, each Central Civil Ministry/Department manages its own payments and accounts:\n- **Chief Accounting Authority (CAA)**: Secretary of the Ministry/Department.\n- **Financial Adviser (FA)**: Exercises overall supervision over Plan/Budget evaluation and the accounting wing.\n- **Pr. CCA / CCA / CA (Principal Accounts Officer — PrAO)**: Head of Accounting Organisation; compiles Ministry-wide accounts using **CONTACT Package**, consolidates annual cheque indents, and submits **SCT** & **Appropriation Accounts** to CGA.\n- **Pay & Accounts Office (PAO)**: Pre-checks bills, issues payments/cheques, accounts for all Ministry receipts, and maintains **DDO-wise Bill Passing cum Expenditure Control Register (`CAM 9`)** and **Appropriation Audit Register (`CAM 62`)**.\n- **Merged DDO Scheme (w.e.f. `01.04.1986`)**: Functional and day-to-day administrative control of the Secretariat Cash Branch/DDO (except MEA) vests in the **Pr. CCA / CCA / CA**.\n- **Cheque-Drawing DDO (CDDO)**: Addition of any new CDDO requires specific approval of **CGA** (for PWD, **CCA**). PAO assigns quarterly **Letter of Credit / Assignment** to CDDO; CDDO renders **List of Payments (`CAM 21`)** in triplicate (weekly on **9th, 16th, 23rd**, and daily from **22nd to month-end**; last day's scroll by **3rd** of next month). Sub-vouchers **up to ₹500** need not be sent by CDDOs.\n\n---\n\n## 💳 Sub-topic 2: Cheque Categories (A, B, C), Security & Stock Verification\n### The Three Categories of Government Cheques (Exam Must-Know!)\n| Category | Negotiability & Purpose |\n| :--- | :--- |\n| **Category A** | **Negotiable** cheque used for **personal claims to Gazetted Officers, contractors, suppliers, PSUs, and corporations** (also used with **Form `SY 288`** to obtain Bank Drafts). |\n| **Category B** | **Non-transferable** cheque payable to a **Government officer** for disbursement of **salaries, establishment, and office contingencies**. |\n| **Category C** | **Non-negotiable and NOT payable in cash**—used exclusively for **inter-departmental or inter-governmental adjustments** (creditable to Govt Account only!). |\n\n### Cheque Book Security, Signatures & Controls\n- **Annual Indent**: PAOs submit cheque requirements to PrAO by **15th January**; consolidated Ministry indent sent to **Central Stamp Store, Nasik Road** (or accredited bank) by **January**.\n- **Counting & Joint Custody**: Jr. Accountant counts 100% of leaves and signs each book; **Cashier test-checks 10%**, **Officer-in-Charge test-checks 5%**. Kept in **joint custody** of Cashier & Officer-in-Charge; daily usage recorded in **`CAM 2`**; **six-monthly stock-taking** in **April & October** (and on change of OIC) by an independent officer.\n- **Dual Signatures**: **All cheques of ₹10 lakh and above** (across all categories A, B, C) **must bear two signatures**!\n- **Lost Cheque**: Stop-payment acknowledgement from bank required if cheque is live; **Indemnity Bond (`GAR-12`)** waived for Govt departments, wholly-owned PSUs, and banks. Unencashed cheque untraced after **1 year** is written back by PAO under intimation to PrAO.\n- **Unavoidableabsence of PAO**: PrAO may authorize **Senior-Most Asst./Jr. Accountant** to sign cheques; on return, PAO verifies bills/cheques and certifies to PrAO.\n\n---\n\n## 🏦 Sub-topic 3: Accredited Banks, Scrolls, DMS & RBI CAS Reconciliation\n1. **Bank Scrolls**:\n   - Dealing branch prepares **Receipt & Payment Scrolls** daily in **quadruplicate (4 copies)**: 1 to CDDO, 2 to **Focal Point Branch (FPB)** with challans/paid cheques, 1 office record.\n   - **FPB** prepares **Main Scroll** in **triplicate** and submits **2 copies to PAO**; PAO verifies and returns duplicate to FPB **within 24 hours**. Errors rectified via **Error Scroll**.\n   - Valuables (DDs/cheques) received in PAO logged in **Register of Valuables (`CAM 16`)** and sent to bank next working day.\n2. **Date-wise Monthly Statement (DMS) & March Residual Transactions**:\n   - **FPB** prepares DMS in **quintuplicate (5 copies)**, sends 4 copies to PAO by **3rd of following month**; PAO verifies and returns 2 copies within **3 days** (to FPB / Link Cell Nagpur / GAD SBI Mumbai by **10th**), and sends 1 verified copy to PrAO by **8th**.\n   - **RBI CAS, Nagpur** sends PAO-wise & Ministry-wise monthly statements to CCA by **15th**.\n   - **March Residual Transactions (`R1, R2 ... R15`)**: Transactions up to **15th April** pertaining to previous FY; March Account statement sent by **30th April**.\n   - **Excess/Double Bank Reimbursement**: Statement in **`CAM 73`** monthly; quarterly reports to PrAO by **15th** of following month in **`CAM 74`** (with penal interest—charged if amount `>= ₹10 lakh`) and **`CAM 75`** (without penal interest).\n\n---\n\n## 🔄 Sub-topic 4: Sanction Review, Objection Book, Monthly Accounts & Record Retention\n- **Pre-Check / Review of Sanctions**: Sanctions (other than inter-govt/departmental) reviewed by **Dy. CA (`₹50 lakh – ₹1 crore`)** and **Pr. CCA / CCA / CA (`Above ₹1 crore`)**. Sanctions concurred by **FA** cannot be questioned by PAO on grounds of financial propriety (**GFR 21**); otherwise PAO reports propriety concerns to FA via PrAO (Post-check observations returned by CCA/CA/Dy.CA within **3 days**).\n- **Special Expenditure Register**: Maintained by PAO in **`CAM 25`**.\n- **PAO Objection Book (`CAM 26`)**: Closed monthly by **20th of following month**; perused by AO **quarterly (Jul, Oct, Jan, Apr)**. Waiver powers for irregular expenditure / insufficient vouchers: **Pr. CCA/CCA**: `₹250` / `₹500`; **CA**: `₹100` / `₹200`; **Dy. CA/PAO/AO**: `₹75` / `₹100`.\n- **Re-Audit Restriction**: PAO shall **not** of own volition re-audit paid bills older than **1 year** (report to Govt for orders).\n- **Monthly & Annual Due Dates**:\n  - Monthly Account: **PAO → PrAO by 7th** | **PrAO → CGA: 15th (Civil) / 17th (Non-Civil)**.\n  - **DDR Ledger Balancing**: Half-yearly (`Apr–Sep`: **5th Nov** to PrAO, **10th Nov** to CCA) and Quarterly (`Oct–Dec`: **5th/10th Feb**; `Jan–Mar Supple`: **5th/10th Jul**). Annual unreconciled Broadsheet-Ledger report: PAO → PrAO by **15th Sep**, PrAO → CGA by **15th Oct**.\n- **Preservation of Records**:\n  - **1 Year**: TA/LTC Bills, TE Register, Appropriation Audit Register. | **2 Years**: Bill Diary, Pension Payment Scrolls, PF Broadsheet.\n  - **3 Years**: Contingent Bills, Pay/Medical Bills, Objection Books, `CAM 2` Cheque Account.\n  - **5 Years**: Paid Cheques & Counterfoils, Bank Scrolls, Register of Valuables, List of Payments, Ledger & Trial Balance.\n  - **10 Years**: PF Final Payment vouchers, DCRG/Commutation, PWD Monthly Accounts.\n  - **15 Years**: Register of Cheques Drawn/Delivered. | **20 Years**: Appropriation Accounts files.\n  - **30 Years**: March Deposit Schedules, SCT. | **35 Years**: **Register of PPOs**, PF Ledgers & Pension Files. | **Permanent**: Land acquisition vouchers, Printed Union Finance & Appropriation Accounts (2 copies).",
+            "content": "",
             "gist": [
               "Departmentalized Accounting System (1976): Secretary is CAA; PrAO/PAO under CGA compile Ministry accounts.",
               "Accredited Bank & Focal Point Branch (FPB) issue Receipt/Payment Scrolls and Put-Through Statements to RBI CAS Nagpur (8675).",
@@ -2712,13 +3294,110 @@ window.SAS_CURRICULUM = [
                 "def": "Civil Accounts Manual regulates Central Civil Accounts: separation of audit and accounts (Ch 1), PAO pre-check procedure"
               }
             ],
-            "sourceDoc": "Civil Accounts Manual (Revised 2nd Ed. 2007), CGA"
+            "sourceDoc": "Civil Accounts Manual (Revised 2nd Ed. 2007), CGA",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "CHAPTER 1",
+                "file": "data/chapters/pc4_s3_c6_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "CHAPTER 2",
+                "file": "data/chapters/pc4_s3_c6_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "CHAPTER 3",
+                "file": "data/chapters/pc4_s3_c6_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "CHAPTER 4",
+                "file": "data/chapters/pc4_s3_c6_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "CHAPTER 5",
+                "file": "data/chapters/pc4_s3_c6_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "CHAPTER 6",
+                "file": "data/chapters/pc4_s3_c6_ch6.json"
+              },
+              {
+                "id": "ch7",
+                "label": "CHAPTER 7",
+                "file": "data/chapters/pc4_s3_c6_ch7.json"
+              },
+              {
+                "id": "ch8",
+                "label": "CHAPTER 8",
+                "file": "data/chapters/pc4_s3_c6_ch8.json"
+              },
+              {
+                "id": "ch9",
+                "label": "CHAPTER 9",
+                "file": "data/chapters/pc4_s3_c6_ch9.json"
+              },
+              {
+                "id": "ch10",
+                "label": "CHAPTER 10",
+                "file": "data/chapters/pc4_s3_c6_ch10.json"
+              },
+              {
+                "id": "ch11",
+                "label": "CHAPTER 11",
+                "file": "data/chapters/pc4_s3_c6_ch11.json"
+              },
+              {
+                "id": "ch12",
+                "label": "CHAPTER 12",
+                "file": "data/chapters/pc4_s3_c6_ch12.json"
+              },
+              {
+                "id": "ch13",
+                "label": "CHAPTER 13",
+                "file": "data/chapters/pc4_s3_c6_ch13.json"
+              },
+              {
+                "id": "ch14",
+                "label": "CHAPTER 14",
+                "file": "data/chapters/pc4_s3_c6_ch14.json"
+              },
+              {
+                "id": "ch15",
+                "label": "CHAPTER 15",
+                "file": "data/chapters/pc4_s3_c6_ch15.json"
+              },
+              {
+                "id": "ch16",
+                "label": "CHAPTER 16",
+                "file": "data/chapters/pc4_s3_c6_ch16.json"
+              },
+              {
+                "id": "ch17",
+                "label": "CHAPTER 17",
+                "file": "data/chapters/pc4_s3_c6_ch17.json"
+              },
+              {
+                "id": "ch18",
+                "label": "CHAPTER 18",
+                "file": "data/chapters/pc4_s3_c6_ch18.json"
+              },
+              {
+                "id": "ch19",
+                "label": "CHAPTER 19",
+                "file": "data/chapters/pc4_s3_c6_ch19.json"
+              }
+            ]
           },
           {
             "id": "pc4_s3_c7",
             "chapterNum": 7,
             "title": "7. Central Public Works Accounts Code with Appendices",
-            "content": "# 📖 Central Public Works Accounts (CPWA) Code — Complete Chapter-Wise Guide\n> **Syllabus Anchor**: Paper PC-4, Section III: *Civil Accounts & CPWA Code* — Chapter 7.  \n> **Master Codal Authority**: *Central Public Works Accounts (CPWA) Code* (with Appendices) issued by CGA / CAG.\n\n---\n\n## 🏗️ Sub-topic 1: Divisional Organization, Direction Office & Divisional Accountant (Ch. 1–4)\n### Core Organizational Definitions (Chapter 1)\n1. **Direction Office**: Office of an administrative officer (**Chief Engineer / Superintending Engineer / Superintendent of Works**) who has one or more Divisional Officers under their orders and is **not himself entrusted with execution of works or receipt/disbursement of public money** (if entrusted with cash, treated as a Divisional Officer!).\n2. **Divisional Officer (`Executive Engineer — EE`)**: Primary executive and **disbursing/accounting unit** responsible for works execution, initial accounts, and rendering the **Divisional Monthly Account (`CPWA Form 80`)**.\n3. **Sub-Divisional Officer (`SDO / Assistant Engineer`)**: Assists EE in field execution, measurement, and muster rolls; holds **Imprest** / **Temporary Advance**.\n4. **Divisional Accountant (`DA` — Chapter 4)**: Posted by **CAG / CGA** to each Division with a **tripartite statutory mandate**:\n   - **Accountant**: Compiles monthly accounts, maintains Contractors' Ledger, Register of Works, and Broadsheets.\n   - **Internal Checker**: Conducts **100% pre-check** of all works bills, muster rolls, and vouchers before payment.\n   - **Financial Adviser**: Advises EE on **CPWA Code, GFR, and contracts**—must record **written dissent** if EE orders a payment contrary to rules!\n\n---\n\n## 💵 Sub-topic 2: Cash, Imprest, Muster Rolls & Measurement Books (Ch. 6 & 10)\n### 1. Cash & Imprest (Chapter 6)\n- **Cash Book (`CPWA Form 1`)**: Records all cash, cheque, and DD transactions daily; balanced monthly; physical cash counted and certified by EE. **Private cash must never be mixed**.\n- **Imprest (`CPWA Form 2`)**: Standing petty cash advance with SDO for urgent site expenses; recouped via Imprest Cash Account.\n- **Temporary Advance**: Specific short-term cash advance to SDO/subordinate to pay Muster Rolls or specific emergent bills; settled promptly.\n\n### 2. Muster Roll (`CPWA Form 21`) & Measurement Book (`CPWA Form 23`) (Chapter 10)\n- **Muster Roll (`Form 21`)**: Used for daily-rated casual labour—**Part I** (Nominal Roll/Attendance), **Part II** (Register of Unpaid Wages → transferred to `8443` Deposits if unpaid after prescribed period), **Part III** (Quantity & Progress of work done).\n- **Measurement Book (`Form 23`)**: The **single most vital primary record** for all works and supplies!\n  - Recorded on-site in ink by JE/AE; **check-measured** by AE/EE as per prescribed percentages.\n  - Pages are machine-numbered; **erasing, overwriting, or tearing out any page is strictly prohibited** (loss of an MB is a grave audit matter requiring immediate report and sanction!).\n  - **Standard Measurement Books (SMBs)** are maintained for annual maintenance/whitewashing of permanent buildings.\n\n---\n\n## 🔄 Sub-topic 3: Stores & The Four Classic CPWA Suspense Heads (Ch. 7 & 13)\n| Suspense Sub-Head (under `2059` / `8658`) | Detailed Accounting Mechanics & Audit Controls |\n| :--- | :--- |\n| **1. Stock** | Tracks value of materials in divisional godowns (**Bin Cards `Form 8A`** at store + **Priced Stores Ledger `Form 12`** in Divisional Office). Debited on purchase/manufacture; credited on issue to works (**Issue Rate** includes storage charges!). Physical verification **at least once a year**. |\n| **2. Purchases / MPWSA** (`Material Purchase Settlement Suspense Account`) | Operated when materials are received and taken to Stock/Work **before paying the supplier**: Stock/Work is **Debited**, **MPWSA** is **Credited**. When supplier is paid, **MPWSA** is **Debited** (cleared). Uncleared credits > 3 years lapse/investigated. |\n| **3. Miscellaneous Works Advances (MWA)** | Tracks **recoverable debits**: (i) sales of materials on credit, (ii) **expenditure in excess of Deposit Works**, (iii) cash/store losses pending recovery/write-off, (iv) amounts recoverable from defaulting contractors (risk-and-cost!). |\n| **4. Workshop Suspense** | Accumulates direct labour, materials, and indirect shop overhead charges on jobs executed in a PWD Workshop until billed out to the indenting work/department. |\n\n---\n\n## 📑 Sub-topic 4: Works Ledgers, Contractor Billing, Deposit Works & Monthly Account\n1. **Contractor Billing (`Forms 24, 26, 27`)**:\n   - **First & Final Bill (`Form 24`)**: Single payment for small completed works/supplies.\n   - **Running Account Bill (`Form 26`)**: Interim progress payments; tracks **Secured Advances** (up to 75%–90% of assessed value of non-perishable materials brought to site against **Indemnity Bond `Form 31`**), **Mobilization Advances**, **Security Deposit (`8443`)**, Income Tax/GST TDS, and **recoveries of departmental materials** (cement/steel).\n2. **Works Abstract (`Form 33`) & Register of Works (`Form 40`)**:\n   - `Form 33` classifies monthly work expenditure into Labour, Material, Contractor, and Suspense.\n   - `Form 40` tracks cumulative progressive cost against **Administrative Approval** and **Technical Sanction**—flags any **excess > 5%** requiring **Revised Estimate**!\n3. **Contractors' Ledger (`Form 43`)**: Personal ledger for every contractor reconciling bills, advances, and recoveries.\n4. **Deposit Works (Chapter 16)**: Works executed for outside/local bodies using **advance cash deposits (`8443 Public Works Deposits`)** plus **Departmental/Establishment Charges**. **Strict Rule**: Expenditure **must never exceed deposit received**—any excess goes to **MWA**!\n5. **Divisional Monthly Account (`Form 80`)**: Rendered by EE to PAO / AG (A&E) by **5th–7th of following month** with **Schedule Dockets (`Form 61`)**, **Schedule of Works Expenditure (`Form 64`)**, **Schedule of Deposit Works (`Form 65`)**, **Treasury Settlement (`Form 51`)**, and **Classified Abstract (`Form 74`)**.",
+            "content": "",
             "gist": [
               "Executive Engineer is Divisional Officer; Divisional Accountant (DA) acts as Accountant, Internal Checker & Financial Adviser.",
               "CPWA-1 Cash Book, CPWA-2 Imprest, CPWA-21 Muster Roll, CPWA-23 Measurement Book (vital primary record).",
@@ -2740,13 +3419,90 @@ window.SAS_CURRICULUM = [
                 "def": "CPWA Code governs divisional accounts: Muster Roll for labour, MB for contractor measurements, and Suspense Heads (Stock"
               }
             ],
-            "sourceDoc": "Central Public Works Accounts (CPWA) Code with Appendices"
+            "sourceDoc": "Central Public Works Accounts (CPWA) Code with Appendices",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "CHAPTER 1 – EXTENT OF APPLICATION",
+                "file": "data/chapters/pc4_s3_c7_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "CHAPTER 2 – DEFINITIONS",
+                "file": "data/chapters/pc4_s3_c7_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "CHAPTER 3 – GENERAL OUTLINES OF SYSTEM OF ACCOUNTS",
+                "file": "data/chapters/pc4_s3_c7_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "CHAPTER 4 - RELATIONS WITH CHIEF CONTROLLER OF ACCOUNTS",
+                "file": "data/chapters/pc4_s3_c7_ch4.json"
+              },
+              {
+                "id": "ch5",
+                "label": "CHAPTER 6 – CASH",
+                "file": "data/chapters/pc4_s3_c7_ch5.json"
+              },
+              {
+                "id": "ch6",
+                "label": "CHAPTER 10 – WORKS ACCOUNTS",
+                "file": "data/chapters/pc4_s3_c7_ch6.json"
+              },
+              {
+                "id": "ch7",
+                "label": "CHAPTER 11 ACCOUTING PROCEDURE FOR LUMP-SUM",
+                "file": "data/chapters/pc4_s3_c7_ch7.json"
+              },
+              {
+                "id": "ch8",
+                "label": "CHAPTER 13 – SUSPENSE ACCOUNTS",
+                "file": "data/chapters/pc4_s3_c7_ch8.json"
+              },
+              {
+                "id": "ch9",
+                "label": "CHAPTER 14 WORKSHOP ACCOUNTS",
+                "file": "data/chapters/pc4_s3_c7_ch9.json"
+              },
+              {
+                "id": "ch10",
+                "label": "CHAPTER 16 NON-GOVERNMENT WORKS",
+                "file": "data/chapters/pc4_s3_c7_ch10.json"
+              },
+              {
+                "id": "ch11",
+                "label": "CHAPTER 18 PAY AND ALLOWANCES",
+                "file": "data/chapters/pc4_s3_c7_ch11.json"
+              },
+              {
+                "id": "ch12",
+                "label": "CHAPTER 19- CONTINGENT CHARGES",
+                "file": "data/chapters/pc4_s3_c7_ch12.json"
+              },
+              {
+                "id": "ch13",
+                "label": "CHAPTER 22 ACCOUNTS OF DIVISIONAL OFFICERS",
+                "file": "data/chapters/pc4_s3_c7_ch13.json"
+              },
+              {
+                "id": "ch14",
+                "label": "CHAPTER 23",
+                "file": "data/chapters/pc4_s3_c7_ch14.json"
+              },
+              {
+                "id": "ch15",
+                "label": "CHAPTER 24 MISCELLANEOUS",
+                "file": "data/chapters/pc4_s3_c7_ch15.json"
+              }
+            ]
           },
           {
             "id": "pc4_s3_c8",
             "chapterNum": 8,
             "title": "8. Comptroller and Auditor General’s Manual of Standing Orders(A&E) Volume-I (Chapter 8-Accounts of Public works & Chapter 9-Accounts of Forests)",
-            "content": "# 📖 MSO (A&E) Volume-I: Public Works (Ch. 8) & Forest Accounts (Ch. 9) — Complete Guide\n> **Syllabus Cross-Reference**: Paper PC-4, Section III (*Civil Accounts & CPWA Code*) — Topic 8: *CAG's Manual of Standing Orders (A&E) Volume-I (Chapter 8 - Accounts of Public Works & Chapter 9 - Accounts of Forests)*.  \n> **Master Codal Authority**: CAG's *Manual of Standing Orders (A&E) Volume-I* — Chapters 8 & 9.\n\n---\n\n## 🏗️ Sub-topic 1: Chapter 8 — Public Works Accounts in AG (A&E)\n### 1. Monthly Divisional Account Scrutiny (`CPWA Form 80`)\n- Every State Public Works Division renders its **Monthly Account (`CPWA Form 80`)** to AG (A&E) by the **5th–10th of the following month**, accompanied by:\n  - **Schedule of Monthly Settlement with Treasuries (`Form 51`)**\n  - **Schedule Dockets (`Form 61`)** + paid vouchers\n  - **Schedule of Works Expenditure (`Form 64`)**\n  - **Schedule of Deposit Works (`Form 65`)**\n  - **Classified Abstract of Expenditure (`Form 74`)**\n- **Opening Cash Verification**: AG checks that Opening Cash Balance in `Form 80` agrees exactly with previous month's Closing Cash Balance.\n\n### 2. Reconciliation of `8782-102` Public Works Remittances\n- **Credit Side (`I — Remittances into Treasuries`)**: Cash/revenue deposited by Division into Treasuries/Banks → verified against **Treasury Consolidated Receipts**.\n- **Debit Side (`II — Public Works Cheques`)**: Cheques drawn by EE on Treasuries/Banks → matched one-to-one against **Lists of Cheques Paid** received from Treasuries!\n- **Other Remittances (`III`)**: Inter-departmental transfers.\n- Any unmatched cheque or remittance is logged in the **PW Remittance Broadsheet** and pursued until cleared.\n\n### 3. Cash Settlement Suspense Account (`CSSA` — `8658-107`) & Deposits (`8443-108`)\n- **CSSA**: Inter-divisional transactions (stores issued or work done by Division A for Division B) are **NOT** adjusted by indefinite book entries—they must be settled **in cash/cheque/DD** through **CSSA (`8658-107`)** within prescribed timelines!\n- **PW Deposits (`8443-108`)**: AG watches Contractor Security Deposits and Deposit Works via Broadsheets; deposits unclaimed for **3 complete account years** lapse to Revenue (`0075`); expenditure on a Deposit Work **exceeding deposit received** (booked to **MWA**) is flagged as a serious irregularity.\n\n---\n\n## 🌲 Sub-topic 2: Chapter 9 — Forest Accounts Compilation & Controls\n### 1. Divisional Forest Office Monthly Compilation\n- **Divisional Forest Officer (DFO)** maintains **Forest Cash Book (`Form FA-1`)** and submits **Monthly Cash Account (`Form FA-2`)**, **Classified Abstract of Revenue & Expenditure**, and **Schedules of Remittances & Advances** to AG (A&E) by the **5th of the following month**.\n- Unlike PW Divisions, Forest Divisions **do not** operate the full CPWA Stock/MPWSA/Contractors' Ledger system—work expenses are booked directly to functional heads (`2406` / `4406` Forestry & Wildlife).\n\n### 2. Forest Remittances (`8782-103`) & Forest Advances (`8550-101`)\n- **Forest Remittances (`8782-103`)**:\n  - *Credits*: Timber/bamboo auction proceeds, royalty, transit fees remitted into Treasuries/Banks (**Treasury Consolidated Receipt**).\n  - *Debits*: Cheques drawn by DFO (**Statement of Cheques Drawn**).\n- **Forest Advances (`8550-101`)**:\n  - Cash advances granted to **Range Officers / Beat Guards** for plantation, nursery, or protection works are debited to **`8550-101 Forest Advances`** and tracked in the **Ledger of Forest Advances** until adjusted by detailed work vouchers.\n- **Timber Depot & Revenue Demand Controls**: AG/Audit verifies **Register of Revenue Demand** against Treasury credits to flag **unrealized auction dues** and **long-outstanding Forest Advances**.\n\n---\n\n## 🚨 Sub-topic 3: SAS Case-Study Scenario\n- **Case Study (Unreconciled PW Cheques & Excess Deposit Work)**: A PW Division's `Form 51` showed `₹18 lakh` of cheques drawn not appearing in Treasury Lists for 4 months, while a Municipal Deposit Work spent `₹62 lakh` against a deposit of `₹50 lakh`.\n- **Audit Answer**: Under **MSO Ch. 8**, reconcile the `₹18 lakh` cheque difference immediately in the **PW Remittance Broadsheet (`8782-102`)**; book the `₹12 lakh` excess expenditure on the Deposit Work to **Miscellaneous Works Advances (MWA)** and recover immediately from the Municipality before further work proceeds.",
+            "content": "",
             "gist": [
               "MSO (A&E) Vol-I Ch. 8 governs AG (A&E) compilation of PW Monthly Accounts (CPWA-80) & Treasury settlement (Form 51).",
               "8782 Public Works Remittances must reconcile cheques drawn by EE with Treasury/Bank payments.",
@@ -2767,13 +3523,25 @@ window.SAS_CURRICULUM = [
                 "def": "MSO (A&E) Vol I Ch 8 & 9 govern compilation of divisional accounts: Form CPWA 80 monthly accounts, contractor ledgers, d"
               }
             ],
-            "sourceDoc": "CAG's MSO (A&E) Volume-I (Chapters 8 & 9)"
+            "sourceDoc": "CAG's MSO (A&E) Volume-I (Chapters 8 & 9)",
+            "manualChapters": [
+              {
+                "id": "ch8",
+                "label": "CHAPTER-8",
+                "file": "data/chapters/pc4_s3_c8_ch8.json"
+              },
+              {
+                "id": "ch9",
+                "label": "CHAPTER-9",
+                "file": "data/chapters/pc4_s3_c8_ch9.json"
+              }
+            ]
           },
           {
             "id": "pc4_s3_c9",
             "chapterNum": 9,
             "title": "9. Book of Forms referred in CPWA Code",
-            "content": "# 📖 Book of Forms Referred to in the CPWA Code (Complete Reference)\n> **Syllabus Anchor**: Paper PC-4, Section III: *Civil Accounts & CPWA Code* — Chapter 9.  \n> **Master Codal Authority**: *Book of Forms referred to in the Central Public Works Accounts Code* (CPWA Forms 1 to 97).\n\n---\n\n## 💵 Sub-topic 1: Cash, Imprest & Treasury Settlement Forms (Forms 1–6, 51)\n| Form No. | Exact Title | Operational Purpose & Audit Verification |\n| :--- | :--- | :--- |\n| **CPWA Form 1** | **Cash Book** | Daily chronological record of cash, cheques, and DDs in a PW Division; balanced & verified monthly by EE. |\n| **CPWA Form 2** | **Imprest Cash Account** | Rendered by SDOs/subordinates holding fixed petty cash imprest for recoupment. |\n| **CPWA Form 3** | **Receipt for Payments to Government** | Official counterfoil money receipt issued for cash/cheque received by Divisional/Sub-Divisional Officer. |\n| **CPWA Form 4** | **Register of Cheque / Receipt Books** | Inventory control register for blank cheque books & receipt books to prevent misuse. |\n| **CPWA Form 51** | **Schedule of Monthly Settlement with Treasuries** | Reconciles cash remitted and cheques drawn by Division with Treasury/Bank figures (`8782-102`). |\n\n---\n\n## 📦 Sub-topic 2: Stores, Stock & Tools/Plant Forms (Forms 7–19)\n| Form No. | Exact Title | Operational Purpose & Audit Verification |\n| :--- | :--- | :--- |\n| **CPWA Form 7** | **Indent for Stores** | Formal requisition authorizing issue of materials from Divisional Stock to a specific work. |\n| **CPWA Form 8 / 8A** | **Goods Received Sheet (GRS) & Bin Card** | `Form 8` records physical receipt & inspection of purchased stores; `Form 8A` tracks bin-level quantities in godown. |\n| **CPWA Form 10** | **Register of Stock Receipts / Issues** | Monthly quantity-cum-value summary feeding **Stock Suspense** balances. |\n| **CPWA Form 12** | **Priced Stores Ledger** | Quantity-cum-value ledger maintained in Divisional Office (by DA) for Stock valuation & issue-rate control. |\n| **CPWA Form 15 / 16** | **Tools & Plant (T&P) Account** | Tracks receipt, issue, and annual physical verification of engineering tools & machinery. |\n| **CPWA Form 18** | **Survey Report of Stores** | Mandatory survey/condemnation report before writing off or auctioning unserviceable, obsolete, or surplus stores. |\n\n---\n\n## 👷 Sub-topic 3: Labour, Measurement & Contractor Billing Forms (Forms 21–43)\n| Form No. | Exact Title | Operational Purpose & Audit Verification |\n| :--- | :--- | :--- |\n| **CPWA Form 21** | **Muster Roll** | Daily attendance (**Part I**), Unpaid Wages (**Part II**), and Work Progress (**Part III**) of casual labour. |\n| **CPWA Form 23** | **Measurement Book (MB)** | **Vital primary record** of actual work dimensions/quantities executed; **basis for all contractor bills**; machine-numbered pages. |\n| **CPWA Form 24** | **First and Final Bill** | Single lump-sum/final payment for small completed works or supplies. |\n| **CPWA Form 26** | **Running Account Bill (RAB)** | Interim progress bill for ongoing contracts (tracks work done, **Secured Advance**, **Mobilization Advance**, SD, IT/GST TDS). |\n| **CPWA Form 27** | **Running Account Bill (Lump-Sum)** | Used for lump-sum contracts where stage-wise payments are specified. |\n| **CPWA Form 28** | **Hand Receipt** | Simple voucher for petty/miscellaneous payments where regular bill forms do not apply. |\n| **CPWA Form 31** | **Indenture for Secured Advances** | Legal bond executed by contractor before drawing Secured Advance on non-perishable materials brought to site. |\n| **CPWA Form 33** | **Works Abstract** | Monthly analytical ledger of expenditure on each work by sub-heads (Labour, Material, Contractor, Suspense). |\n| **CPWA Form 40** | **Register of Works** | Permanent cumulative ledger comparing progressive cost of each work against **Administrative Approval** & **Technical Sanction**. |\n| **CPWA Form 43** | **Contractors' Ledger** | Personal account of every contractor tracking bills passed, advances, recoveries, and net balances. |\n\n---\n\n## 📑 Sub-topic 4: Monthly Account & Compilation Schedules (Forms 61–97)\n| Form No. | Exact Title | Operational Purpose & Audit Verification |\n| :--- | :--- | :--- |\n| **CPWA Form 61** | **Schedule Docket** | Summary cover sheet attaching paid vouchers for each work; links vouchers to Works Abstract (`Form 33`). |\n| **CPWA Form 62** | **Schedule Docket for Percentage Recoveries** | Tracks establishment, T&P, and audit/accounts percentage charges on Deposit/agency works. |\n| **CPWA Form 64** | **Schedule of Works Expenditure** | Lists all works with expenditure during the month & progressive totals against sanctioned estimates. |\n| **CPWA Form 65** | **Schedule of Deposit Works** | Tracks deposits received vs. expenditure incurred for outside-body works (flags excess over deposit!). |\n| **CPWA Form 74** | **Classified Abstract of Expenditure** | Consolidates divisional expenditure by Major/Minor/Sub/Object Heads. |\n| **CPWA Form 80** | **Monthly Account of Division** | Master monthly summary rendered by EE to PAO / AG (A&E) balancing Opening + Receipts = Payments + Closing. |",
+            "content": "",
             "gist": [
               "Cash & Settlement Forms: CPWA-1 Cash Book, CPWA-2 Imprest, CPWA-3 Receipt, CPWA-51 Treasury Settlement.",
               "Stores Forms: CPWA-7 Indent, CPWA-8 GRS, CPWA-10 Stock Register, CPWA-12 Priced Stores Ledger, CPWA-18 Survey Report.",
@@ -2794,7 +3562,29 @@ window.SAS_CURRICULUM = [
                 "def": "Key CPWA Forms: Form 21 (Muster Roll), Form 23 (MB), Form 24 (First & Final Bill), Form 26/27 (Running Account Bills), F"
               }
             ],
-            "sourceDoc": "Book of Forms Referred to in CPWA Code (Forms 1-97)"
+            "sourceDoc": "Book of Forms Referred to in CPWA Code (Forms 1-97)",
+            "manualChapters": [
+              {
+                "id": "ch1",
+                "label": "CPWA Forms 1-14: Cash Book, Imprest, Cheques & Remittance Forms",
+                "file": "data/chapters/pc4_s3_c9_ch1.json"
+              },
+              {
+                "id": "ch2",
+                "label": "CPWA Forms 15-27: Stock, Tools & Plant, Muster Roll & Measurement Books",
+                "file": "data/chapters/pc4_s3_c9_ch2.json"
+              },
+              {
+                "id": "ch3",
+                "label": "CPWA Forms 28-50: Contractor Bills, Works Abstracts & Register of Works",
+                "file": "data/chapters/pc4_s3_c9_ch3.json"
+              },
+              {
+                "id": "ch4",
+                "label": "CPWA Forms 51+: Transfer Entries, Deposits, Schedules & Monthly Accounts",
+                "file": "data/chapters/pc4_s3_c9_ch4.json"
+              }
+            ]
           }
         ]
       }

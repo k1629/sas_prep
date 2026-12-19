@@ -1656,19 +1656,25 @@ function loadCurrentChapter() {
     nextTargetDisabled = true;
   }
 
-  const wordCount = (currentChapter.content || "").split(/\s+/).filter(Boolean).length;
+  const hasManualChapters = Array.isArray(currentChapter.manualChapters) && currentChapter.manualChapters.length > 0;
+  const activeMcMap = (window.__SAS_ACTIVE_MANUAL_CHAPTER = window.__SAS_ACTIVE_MANUAL_CHAPTER || {});
+  let activeManualIdx = hasManualChapters ? (activeMcMap[currentChapter.id] || 0) : 0;
+  if (hasManualChapters && activeManualIdx >= currentChapter.manualChapters.length) activeManualIdx = 0;
+
+  const initialMarkdown = hasManualChapters ? "" : (currentChapter.content || "");
+  const wordCount = initialMarkdown.split(/\s+/).filter(Boolean).length;
   const readMins = Math.max(2, Math.round(wordCount / 180));
   
   // Extract all headings for Table of Contents / Outline Drawer
   const headingMatches = [];
-  (currentChapter.content || "").replace(/^(#{2,4})\s+(.+)$/gm, (_, hashes, title) => {
+  initialMarkdown.replace(/^(#{2,4})\s+(.+)$/gm, (_, hashes, title) => {
     const cleanT = title.replace(/[*_`]/g, "").trim();
     const slug = "sec_hd_" + headingMatches.length;
     headingMatches.push({ level: hashes.length, title: cleanT, slug });
     return _;
   });
 
-  let formattedNotes = formatMarkdown(currentChapter.content || "");
+  let formattedNotes = formatMarkdown(initialMarkdown);
   let hdIdx = 0;
   formattedNotes = formattedNotes.replace(/<(h[2-4])>/g, (m, tag) => `<${tag} id="sec_hd_${hdIdx++}">`);
 
@@ -1683,19 +1689,33 @@ function loadCurrentChapter() {
   populateStickyJumpChips(headingMatches);
   populateListenFromSelect(headingMatches);
 
+  const manualSelectorHtml = hasManualChapters ? `
+    <div class="manual-chapter-bar" id="manualChapterBar">
+      <span class="manual-chapter-label">📚 Select Chapter:</span>
+      <select id="manualChapterSelect" class="manual-chapter-select" onchange="onSelectManualChapter(this.value)" title="Select chapter to read">
+        ${currentChapter.manualChapters.map((mc, idx) => `<option value="${idx}" ${idx === activeManualIdx ? "selected" : ""}>${escapeHtmlSource(mc.label)}</option>`).join("")}
+      </select>
+      <div class="manual-chapter-nav">
+        <button type="button" id="btnPrevManualCh" class="manual-chapter-nav-btn" onclick="stepManualChapter(-1)" ${activeManualIdx === 0 ? "disabled" : ""}>◀ Prev Ch</button>
+        <button type="button" id="btnNextManualCh" class="manual-chapter-nav-btn" onclick="stepManualChapter(1)" ${activeManualIdx >= currentChapter.manualChapters.length - 1 ? "disabled" : ""}>Next Ch ▶</button>
+      </div>
+    </div>
+  ` : "";
+
   wholeContentEl.innerHTML = `
     <div class="chapter-content-box" id="wholeContentTop">
       <div class="chapter-hero-card">
         <div class="chapter-hero-meta">
           <span class="chapter-stepper-tag">${paper.paperCode} • ${section.topicCode || "Topic"}: ${section.title}</span>
-          <span class="chapter-num-pill">Chapter ${currentChapterIndex + 1} of ${chapters.length}</span>
-          <span class="read-time-pill">⏱️ ~${readMins} min comprehensive study</span>
+          <span class="chapter-num-pill">Topic ${currentChapterIndex + 1} of ${chapters.length}</span>
+          <span class="read-time-pill" id="chapterReadTimePill">⏱️ ~${readMins} min comprehensive study</span>
         </div>
         <h3 class="chapter-hero-title">${currentChapter.title}</h3>
         ${currentChapter.sourceDoc ? `<div class="chapter-hero-src">📘 <strong>Official Syllabus Authority:</strong> ${currentChapter.sourceDoc}</div>` : ""}
-        ${headingMatches.length > 0 ? `
-          <div class="toc-jump-bar">
-            <span class="toc-label">🧭 Sub-topics:</span>
+        ${manualSelectorHtml}
+        <div class="toc-jump-bar" id="chapterTocJumpBar" ${headingMatches.length === 0 ? 'style="display:none;"' : ""}>
+          ${headingMatches.length > 0 ? `
+            <span class="toc-label">🧭 Sections:</span>
             ${(headingMatches.filter(h => h.level === 2).length > 0
                 ? headingMatches.filter(h => h.level === 2)
                 : headingMatches.slice(0, 8)
@@ -1704,12 +1724,12 @@ function loadCurrentChapter() {
                 const label = t.length > 26 ? t.slice(0, 26) + "…" : t;
                 return `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')" title="${t.replace(/"/g, '&quot;')}">${label}</button>`;
               }).join("")}
-          </div>
-        ` : ""}
+          ` : ""}
+        </div>
       </div>
 
-      <div class="formatted-study-content">
-        ${formattedNotes}
+      <div class="formatted-study-content" id="wholeStudyBody">
+        ${hasManualChapters ? '<div class="manual-chapter-loading">⏳ Loading full official chapter content...</div>' : formattedNotes}
       </div>
 
       <div class="chapter-bottom-nav">
@@ -1731,23 +1751,11 @@ function loadCurrentChapter() {
     </div>
   `;
 
-  // Attach inline "Listen from here" buttons to headings in Whole Content
-  const studyBodyEl = wholeContentEl.querySelector(".formatted-study-content");
-  if (studyBodyEl) {
-    studyBodyEl.querySelectorAll("h2[id], h3[id], h4[id]").forEach((hd) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "heading-listen-btn";
-      btn.title = "Listen from this section";
-      btn.setAttribute("aria-label", "Listen from this section");
-      btn.setAttribute("data-no-speech", "true");
-      btn.textContent = "🔊";
-      btn.addEventListener("click", (ev) => {
-        ev.stopPropagation();
-        listenFromHeading(hd.id);
-      });
-      hd.appendChild(btn);
-    });
+  if (hasManualChapters) {
+    loadSelectedManualChapter(currentChapter, activeManualIdx);
+  } else {
+    attachHeadingListenButtons();
+    loadSummaryForChapter(currentChapter);
   }
 
   // Content view is now unified and self-contained; no secondary PDF injection needed.
@@ -1761,11 +1769,152 @@ function loadCurrentChapter() {
     }
   }
 
-  loadSummaryForChapter(currentChapter);
   loadCruxForChapter(currentChapter);
   loadTextEditionForChapter(currentChapter);
   loadChapterQuiz();
 }
+
+window.__SAS_CHAPTER_CACHE = window.__SAS_CHAPTER_CACHE || {};
+window.__SAS_ACTIVE_MANUAL_CHAPTER = window.__SAS_ACTIVE_MANUAL_CHAPTER || {};
+
+function attachHeadingListenButtons() {
+  const studyBodyEl = document.getElementById("wholeStudyBody") || wholeContentEl.querySelector(".formatted-study-content");
+  if (!studyBodyEl) return;
+  studyBodyEl.querySelectorAll("h2[id], h3[id], h4[id]").forEach((hd) => {
+    if (hd.querySelector(".heading-listen-btn")) return;
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "heading-listen-btn";
+    btn.title = "Listen from this section";
+    btn.setAttribute("aria-label", "Listen from this section");
+    btn.setAttribute("data-no-speech", "true");
+    btn.textContent = "🔊";
+    btn.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      listenFromHeading(hd.id);
+    });
+    hd.appendChild(btn);
+  });
+}
+
+function renderLoadedManualChapter(topicChapter, manualMeta, payload) {
+  const studyBodyEl = document.getElementById("wholeStudyBody");
+  if (!studyBodyEl) return;
+
+  const md = payload.content || "";
+  const wordCount = md.split(/\s+/).filter(Boolean).length;
+  const readMins = Math.max(2, Math.round(wordCount / 180));
+  const readTimeEl = document.getElementById("chapterReadTimePill");
+  if (readTimeEl) readTimeEl.textContent = `⏱️ ~${readMins} min comprehensive study (${wordCount.toLocaleString()} words)`;
+
+  const headingMatches = [];
+  md.replace(/^(#{2,4})\s+(.+)$/gm, (_, hashes, title) => {
+    const cleanT = title.replace(/[*_`]/g, "").trim();
+    const slug = "sec_hd_" + headingMatches.length;
+    headingMatches.push({ level: hashes.length, title: cleanT, slug });
+    return _;
+  });
+
+  let formattedNotes = formatMarkdown(md);
+  let hdIdx = 0;
+  formattedNotes = formattedNotes.replace(/<(h[2-4])>/g, (m, tag) => `<${tag} id="sec_hd_${hdIdx++}">`);
+
+  studyBodyEl.innerHTML = formattedNotes;
+
+  const tocBar = document.getElementById("chapterTocJumpBar");
+  if (tocBar) {
+    if (headingMatches.length > 0) {
+      const topH = headingMatches.filter(h => h.level === 2);
+      const pills = (topH.length > 0 ? topH : headingMatches).slice(0, 12);
+      tocBar.style.display = "";
+      tocBar.innerHTML = `<span class="toc-label">🧭 Sections:</span>` + pills.map(h => {
+        const t = h.title.replace(/^[^\w\s]+/, '').trim();
+        const label = t.length > 26 ? t.slice(0, 26) + "…" : t;
+        return `<button class="toc-jump-pill" onclick="scrollToStudyAnchor('${h.slug}')" title="${t.replace(/"/g, '&quot;')}">${label}</button>`;
+      }).join("");
+    } else {
+      tocBar.style.display = "none";
+      tocBar.innerHTML = "";
+    }
+  }
+
+  populateChapterOutline(headingMatches);
+  populateStickyJumpChips(headingMatches);
+  populateListenFromSelect(headingMatches);
+  attachHeadingListenButtons();
+
+  loadSummaryForChapter({
+    ...topicChapter,
+    title: `${topicChapter.title} — ${manualMeta.label}`,
+    content: md
+  });
+}
+
+async function loadSelectedManualChapter(topicChapter, idx) {
+  const list = topicChapter.manualChapters || [];
+  if (!list[idx]) return;
+  const meta = list[idx];
+  window.__SAS_ACTIVE_MANUAL_CHAPTER[topicChapter.id] = idx;
+
+  const prevBtn = document.getElementById("btnPrevManualCh");
+  const nextBtn = document.getElementById("btnNextManualCh");
+  const selEl = document.getElementById("manualChapterSelect");
+  if (selEl && selEl.value !== String(idx)) selEl.value = String(idx);
+  if (prevBtn) prevBtn.disabled = idx <= 0;
+  if (nextBtn) nextBtn.disabled = idx >= list.length - 1;
+
+  const studyBodyEl = document.getElementById("wholeStudyBody");
+  if (window.__SAS_CHAPTER_CACHE[meta.file]) {
+    renderLoadedManualChapter(topicChapter, meta, window.__SAS_CHAPTER_CACHE[meta.file]);
+    return;
+  }
+
+  if (studyBodyEl) {
+    studyBodyEl.innerHTML = `<div class="manual-chapter-loading">⏳ Loading <strong>${escapeHtmlSource(meta.label)}</strong>...</div>`;
+  }
+
+  try {
+    const res = await fetch(meta.file);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    window.__SAS_CHAPTER_CACHE[meta.file] = data;
+    // Ensure user is still on the same topic & selected index
+    const paper = SAS_CURRICULUM[currentPaperIndex];
+    const sec = paper?.sections[currentSectionIndex];
+    const curCh = sec?.chapters[currentChapterIndex];
+    if (curCh && curCh.id === topicChapter.id && window.__SAS_ACTIVE_MANUAL_CHAPTER[topicChapter.id] === idx) {
+      renderLoadedManualChapter(topicChapter, meta, data);
+    }
+  } catch (err) {
+    if (studyBodyEl) {
+      studyBodyEl.innerHTML = `<div class="alert-box warning">⚠️ Unable to load <strong>${escapeHtmlSource(meta.label)}</strong> (${escapeHtmlSource(err.message)}).</div>`;
+    }
+  }
+}
+
+window.onSelectManualChapter = function(val) {
+  const idx = parseInt(val, 10) || 0;
+  const paper = SAS_CURRICULUM[currentPaperIndex];
+  const sec = paper?.sections[currentSectionIndex];
+  const curCh = sec?.chapters[currentChapterIndex];
+  if (curCh && Array.isArray(curCh.manualChapters)) {
+    loadSelectedManualChapter(curCh, idx);
+    scrollToReadingTop();
+  }
+};
+
+window.stepManualChapter = function(delta) {
+  const paper = SAS_CURRICULUM[currentPaperIndex];
+  const sec = paper?.sections[currentSectionIndex];
+  const curCh = sec?.chapters[currentChapterIndex];
+  if (!curCh || !Array.isArray(curCh.manualChapters)) return;
+  const curIdx = window.__SAS_ACTIVE_MANUAL_CHAPTER[curCh.id] || 0;
+  const nextIdx = Math.max(0, Math.min(curCh.manualChapters.length - 1, curIdx + delta));
+  if (nextIdx !== curIdx) {
+    loadSelectedManualChapter(curCh, nextIdx);
+    scrollToReadingTop();
+  }
+};
 // ============================================================
 // Full Official Source Material Loader & Renderer per Chapter
 // ============================================================

@@ -13445,6 +13445,69 @@ input:focus-visible {
   vertical-align: middle;
 }
 
+/* Manual Chapter Selector Bar (On-Demand Full Chapters) */
+.manual-chapter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 10px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.manual-chapter-label {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--primary, #10b981);
+  white-space: nowrap;
+}
+
+.manual-chapter-select {
+  flex: 1 1 240px;
+  min-width: 180px;
+  max-width: 100%;
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.manual-chapter-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.manual-chapter-nav-btn {
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  background: var(--bg-card);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.manual-chapter-nav-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.manual-chapter-loading {
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
 
 /* MOBILE LAYOUT AUDIT FIXES (390px & <=850px) */
 @media (max-width: 850px) {
