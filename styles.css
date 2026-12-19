@@ -11993,11 +11993,32 @@ mark.source-highlight {
   .btn-floating-outline,
 
   .mobile-bottom-nav,
-
-  .card-actions {
-
+  .card-actions,
+  .manual-chapter-bar,
+  .toc-jump-bar,
+  .sticky-chapter-bar,
+  .heading-listen-btn,
+  .main-header {
     display: none !important;
+  }
 
+  .study-body .rule-card {
+    background: #ffffff !important;
+    color: #000000 !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  .study-body .rule-card > h3:first-child {
+    color: #0f172a !important;
+    border-bottom-color: #cbd5e1 !important;
+  }
+
+  .study-body blockquote.alert-box {
+    background: #f8fafc !important;
+    color: #0f172a !important;
   }
 
 

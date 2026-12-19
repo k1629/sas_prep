@@ -1694,6 +1694,7 @@ function loadCurrentChapter() {
       <div class="manual-chapter-nav">
         <button type="button" id="btnPrevManualCh" class="manual-chapter-nav-btn" onclick="stepManualChapter(-1)" ${activeManualIdx === 0 ? "disabled" : ""}>◀ Prev Ch</button>
         <button type="button" id="btnNextManualCh" class="manual-chapter-nav-btn" onclick="stepManualChapter(1)" ${activeManualIdx >= currentChapter.manualChapters.length - 1 ? "disabled" : ""}>Next Ch ▶</button>
+        <button type="button" id="btnPrintManualCh" class="manual-chapter-nav-btn manual-chapter-print-btn" onclick="printSelectedChapter()" title="Print the currently selected chapter">🖨️ Print Ch</button>
       </div>
     </div>
   ` : "";
@@ -1908,6 +1909,10 @@ async function loadSelectedManualChapter(topicChapter, idx) {
     }
   }
 }
+
+window.printSelectedChapter = function() {
+  window.print();
+};
 
 window.addEventListener("resize", () => {
   if (window.innerWidth > 850) {
