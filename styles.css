@@ -9208,111 +9208,63 @@ mark.source-highlight {
    ============================================================ */
 
 .sidebar-mode-switcher {
-
   display: grid;
-
   grid-template-columns: 1fr 1fr;
-
-  gap: 6px;
-
-  margin-bottom: 10px;
-
+  gap: 5px;
+  margin-bottom: 6px;
 }
-
-
 
 .mode-switch-btn {
-
-  padding: 8px 6px;
-
-  border-radius: 8px;
-
+  padding: 5px 6px;
+  border-radius: 7px;
   border: 1px solid rgba(255, 255, 255, 0.22);
-
   background: rgba(255, 255, 255, 0.08);
-
   color: #e2e8f0;
-
-  font-size: 0.8rem;
-
+  font-size: 0.75rem;
   font-weight: 700;
-
   cursor: pointer;
-
   transition: all 0.15s ease;
-
   text-align: center;
-
 }
-
-
 
 .mode-switch-btn:hover {
-
   background: rgba(255, 255, 255, 0.16);
-
 }
-
-
 
 .mode-switch-btn.active {
-
   background: #2563eb;
-
   color: #ffffff;
-
   border-color: #60a5fa;
-
   box-shadow: 0 2px 8px rgba(37, 99, 235, 0.45);
-
 }
-
-
 
 .sidebar-subnav {
-
-  display: flex;
-
-  flex-direction: column;
-
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: 4px;
-
-  margin-bottom: 10px;
-
+  margin-bottom: 6px;
 }
 
-
-
 .side-nav-btn {
-
   display: flex;
-
   align-items: center;
-
-  justify-content: space-between;
-
+  justify-content: center;
+  gap: 4px;
   width: 100%;
-
-  padding: 7px 10px;
-
+  padding: 5px 6px;
   border-radius: 6px;
-
   border: 1px solid transparent;
-
   background: rgba(255, 255, 255, 0.05);
-
   color: #cbd5e1;
-
-  font-size: 0.82rem;
-
+  font-size: 0.72rem;
   font-weight: 600;
-
+  line-height: 1.2;
   cursor: pointer;
-
-  text-align: left;
-
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
   transition: all 0.15s ease;
-
 }
 
 
@@ -10460,11 +10412,26 @@ mark.source-highlight {
 
 
 .formatted-study-content,
-
-.source-sec-body {
-
+.source-sec-body,
+.summary-box,
+.crux-box,
+.oneliner-card,
+.quizzer-question-card {
   font-size: calc(0.95rem * var(--study-font-scale, 1));
+}
 
+#mainContentBody .study-card p,
+#mainContentBody .study-card li,
+#mainContentBody .formatted-study-content p,
+#mainContentBody .formatted-study-content li,
+#mainContentBody .formatted-study-content td,
+#mainContentBody .formatted-study-content th,
+#mainContentBody .quizzer-question-text,
+#mainContentBody .quizzer-option-text,
+#mainContentBody .oneliner-text,
+#mainContentBody #textEditionInput {
+  font-size: calc(0.95rem * var(--study-font-scale, 1)) !important;
+  line-height: 1.65;
 }
 
 
