@@ -4018,14 +4018,28 @@ function updateFocusTimerDisplay() {
 }
 
 let __studyFontScale = parseFloat(localStorage.getItem("sas_study_font_scale") || "1");
-window.adjustStudyFontSize = function(delta) {
-  __studyFontScale = Math.min(1.35, Math.max(0.85, __studyFontScale + delta * 0.08));
-  localStorage.setItem("sas_study_font_scale", String(__studyFontScale));
+if (!Number.isFinite(__studyFontScale)) __studyFontScale = 1;
+
+function applyStudyFontScale() {
   document.documentElement.style.setProperty("--study-font-scale", String(__studyFontScale));
-};
-if (__studyFontScale !== 1) {
-  document.documentElement.style.setProperty("--study-font-scale", String(__studyFontScale));
+  const lbl = document.getElementById("fontScaleLabel");
+  if (lbl) lbl.textContent = Math.round(__studyFontScale * 100) + "%";
 }
+
+window.adjustStudyFontSize = function(delta) {
+  __studyFontScale = +(Math.min(1.48, Math.max(0.84, __studyFontScale + delta * 0.08))).toFixed(2);
+  localStorage.setItem("sas_study_font_scale", String(__studyFontScale));
+  applyStudyFontScale();
+};
+
+window.resetStudyFontSize = function() {
+  __studyFontScale = 1;
+  localStorage.setItem("sas_study_font_scale", "1");
+  applyStudyFontScale();
+};
+
+applyStudyFontScale();
+document.addEventListener("DOMContentLoaded", applyStudyFontScale);
 
 window.toggleStudyToolsPopover = function(ev) {
   if (ev) ev.stopPropagation();
