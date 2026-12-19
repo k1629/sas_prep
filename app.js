@@ -454,35 +454,28 @@ function formatMarkdown(text) {
 
 
 
-  return paragraphs.map(p => {
-
-
-
+  const htmlOut = paragraphs.map(p => {
     p = p.trim();
-
-
-
     if (!p) return "";
-
-
-
-    if (p.startsWith("<h") || p.startsWith("<hr") || p.startsWith("<ul") || p.startsWith("<ol") || p.startsWith("<pre") || p.startsWith("<blockquote") || p.startsWith("<table")) {
-
-
-
+    if (
+      p.startsWith("<h") ||
+      p.startsWith("<hr") ||
+      p.startsWith("<ul") ||
+      p.startsWith("<ol") ||
+      p.startsWith("<pre") ||
+      p.startsWith("<blockquote") ||
+      p.startsWith("<table") ||
+      p.startsWith("<details") ||
+      p.startsWith("</details") ||
+      p.startsWith("<summary")
+    ) {
       return p;
-
-
-
     }
-
-
-
     return `<p>${p.replace(/\n/g, "<br>")}</p>`;
-
-
-
   }).join("");
+
+  // Wrap each <h3> rule block into a visual .rule-card without breaking heading IDs
+  return htmlOut.replace(/(<h3>[\s\S]*?)(?=<h[123]>|<hr\b|$)/g, '<section class="rule-card">$1</section>');
 
 
 

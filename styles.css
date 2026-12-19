@@ -13508,6 +13508,91 @@ input:focus-visible {
   font-size: 0.95rem;
 }
 
+/* Readable Rule Cards & Simplification Styling */
+.study-body {
+  line-height: 1.75;
+  font-size: 0.98rem;
+}
+
+.study-body .rule-card {
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.2));
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin: 16px 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.study-body .rule-card > h3:first-child {
+  margin-top: 0;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.18));
+  color: var(--accent, #6366f1);
+  font-size: 1.06rem;
+  line-height: 1.4;
+}
+
+.study-body .rule-card ul {
+  margin: 10px 0;
+  padding-left: 20px;
+}
+
+.study-body .rule-card li {
+  margin-bottom: 8px;
+}
+
+.study-body blockquote.alert-box {
+  margin: 12px 0;
+  padding: 12px 14px;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent, #6366f1);
+  background: rgba(99, 102, 241, 0.08);
+  font-size: 0.93rem;
+}
+
+.study-body blockquote.alert-box.tip {
+  border-left-color: #10b981;
+  background: rgba(16, 185, 129, 0.09);
+}
+
+.study-body blockquote.alert-box.note {
+  border-left-color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+}
+
+.study-body blockquote.alert-box.warning {
+  border-left-color: #f59e0b;
+  background: rgba(245, 158, 11, 0.09);
+}
+
+.study-body details.official-rule-details {
+  margin-top: 12px;
+  border: 1px dashed var(--border, rgba(148, 163, 184, 0.3));
+  border-radius: 8px;
+  padding: 8px 12px;
+  background: rgba(148, 163, 184, 0.05);
+}
+
+.study-body details.official-rule-details > summary {
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted, #94a3b8);
+  user-select: none;
+}
+
+.study-body details.official-rule-details[open] > summary {
+  margin-bottom: 10px;
+  color: var(--text-main, #e2e8f0);
+}
+
+.study-body details.official-rule-details > p,
+.study-body details.official-rule-details > ul {
+  font-size: 0.88rem;
+  opacity: 0.92;
+}
+
 
 /* MOBILE LAYOUT AUDIT FIXES (390px & <=850px) */
 @media (max-width: 850px) {
