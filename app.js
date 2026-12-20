@@ -173,7 +173,9 @@ let userStore = {
   checklist: {},
   aiSummaries: {},
   aiCrux: {},
-  textEditions: {}
+  textEditions: {},
+  readingBookmarks: {},
+  readRules: {}
 };
 window.userStore = userStore;
 
@@ -1651,6 +1653,11 @@ function loadCurrentChapter() {
 
   const hasManualChapters = Array.isArray(currentChapter.manualChapters) && currentChapter.manualChapters.length > 0;
   const activeMcMap = (window.__SAS_ACTIVE_MANUAL_CHAPTER = window.__SAS_ACTIVE_MANUAL_CHAPTER || {});
+  const savedBm = (userStore.readingBookmarks || {})[currentChapter.id];
+  if (hasManualChapters && activeMcMap[currentChapter.id] === undefined && savedBm) {
+    const resumeIdx = typeof savedBm.manualIdx === "number" ? savedBm.manualIdx : (savedBm.lastManualIdx || 0);
+    activeMcMap[currentChapter.id] = resumeIdx;
+  }
   let activeManualIdx = hasManualChapters ? (activeMcMap[currentChapter.id] || 0) : 0;
   if (hasManualChapters && activeManualIdx >= currentChapter.manualChapters.length) activeManualIdx = 0;
 
@@ -1710,6 +1717,7 @@ function loadCurrentChapter() {
         <h3 class="chapter-hero-title">${currentChapter.title}</h3>
         ${currentChapter.sourceDoc ? `<div class="chapter-hero-src">📘 <strong>Official Syllabus Authority:</strong> ${currentChapter.sourceDoc}</div>` : ""}
         ${manualSelectorHtml}
+        <div class="reading-progress-strip" id="chapterReadingProgressBar"></div>
         <div class="toc-jump-bar" id="chapterTocJumpBar" ${headingMatches.length === 0 ? 'style="display:none;"' : ""}>
           ${headingMatches.length > 0 ? `
             <span class="toc-label">🧭 Sections:</span>
@@ -1774,25 +1782,196 @@ function loadCurrentChapter() {
 window.__SAS_CHAPTER_CACHE = window.__SAS_CHAPTER_CACHE || {};
 window.__SAS_ACTIVE_MANUAL_CHAPTER = window.__SAS_ACTIVE_MANUAL_CHAPTER || {};
 
+function getActiveReadingContext() {
+  const paper = SAS_CURRICULUM[currentPaperIndex];
+  const sec = paper?.sections?.[currentSectionIndex];
+  const ch = sec?.chapters?.[currentChapterIndex];
+  if (!ch) return null;
+  const hasMc = Array.isArray(ch.manualChapters) && ch.manualChapters.length > 0;
+  const manualIdx = hasMc ? ((window.__SAS_ACTIVE_MANUAL_CHAPTER || {})[ch.id] || 0) : 0;
+  const mcId = hasMc && ch.manualChapters[manualIdx] ? ch.manualChapters[manualIdx].id : "base";
+  return { topicId: ch.id, chapter: ch, manualIdx, chapterKey: `${ch.id}__${mcId}` };
+}
+
 function attachHeadingListenButtons() {
   const studyBodyEl = document.getElementById("wholeStudyBody") || wholeContentEl.querySelector(".formatted-study-content");
   if (!studyBodyEl) return;
   studyBodyEl.querySelectorAll("h2[id], h3[id], h4[id]").forEach((hd) => {
-    if (hd.querySelector(".heading-listen-btn")) return;
-    const btn = document.createElement("button");
-    btn.type = "button";
-    btn.className = "heading-listen-btn";
-    btn.title = "Listen from this section";
-    btn.setAttribute("aria-label", "Listen from this section");
-    btn.setAttribute("data-no-speech", "true");
-    btn.textContent = "🔊";
-    btn.addEventListener("click", (ev) => {
+    if (hd.querySelector(".rule-action-strip")) return;
+    const rawTitle = (hd.textContent || "").replace(/[🔊✏️✓]/g, "").trim();
+
+    const strip = document.createElement("span");
+    strip.className = "rule-action-strip";
+    strip.setAttribute("data-no-speech", "true");
+
+    const btnRead = document.createElement("button");
+    btnRead.type = "button";
+    btnRead.className = "btn-rule-read";
+    btnRead.title = "Mark this rule/section as Read";
+    btnRead.textContent = "✓ Read";
+    btnRead.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      toggleRuleRead(hd.id);
+    });
+
+    const btnPencil = document.createElement("button");
+    btnPencil.type = "button";
+    btnPencil.className = "btn-pencil-mark";
+    btnPencil.title = "Pencil Bookmark: mark as last-read spot";
+    btnPencil.textContent = "✏️ Mark Here";
+    btnPencil.addEventListener("click", (ev) => {
+      ev.stopPropagation();
+      toggleRuleBookmark(hd.id, rawTitle);
+    });
+
+    const btnListen = document.createElement("button");
+    btnListen.type = "button";
+    btnListen.className = "heading-listen-btn";
+    btnListen.title = "Listen from this section";
+    btnListen.setAttribute("aria-label", "Listen from this section");
+    btnListen.textContent = "🔊";
+    btnListen.addEventListener("click", (ev) => {
       ev.stopPropagation();
       listenFromHeading(hd.id);
     });
-    hd.appendChild(btn);
+
+    strip.appendChild(btnRead);
+    strip.appendChild(btnPencil);
+    strip.appendChild(btnListen);
+    hd.appendChild(strip);
   });
+  applyReadingProgressToDOM();
 }
+
+function applyReadingProgressToDOM() {
+  const ctx = getActiveReadingContext();
+  if (!ctx) return;
+  userStore.readingBookmarks = userStore.readingBookmarks || {};
+  userStore.readRules = userStore.readRules || {};
+
+  const bm = userStore.readingBookmarks[ctx.topicId] || null;
+  const readMap = userStore.readRules[ctx.chapterKey] || {};
+  const studyBodyEl = document.getElementById("wholeStudyBody") || wholeContentEl.querySelector(".formatted-study-content");
+  if (!studyBodyEl) return;
+
+  const trackHeadings = Array.from(studyBodyEl.querySelectorAll("h3[id]"));
+  const fallbackHeadings = trackHeadings.length > 0 ? trackHeadings : Array.from(studyBodyEl.querySelectorAll("h2[id]"));
+
+  studyBodyEl.querySelectorAll(".is-pencil-bookmarked, .is-rule-read").forEach((el) => {
+    el.classList.remove("is-pencil-bookmarked", "is-rule-read");
+  });
+  studyBodyEl.querySelectorAll(".pencil-bookmark-ribbon").forEach((el) => el.remove());
+
+  fallbackHeadings.forEach((hd) => {
+    const card = hd.closest(".rule-card") || hd;
+    const isRead = !!readMap[hd.id];
+    const isBookmarked = !!(bm && bm.slug && bm.manualIdx === ctx.manualIdx && bm.slug === hd.id);
+
+    const readBtn = hd.querySelector(".btn-rule-read");
+    if (readBtn) {
+      readBtn.classList.toggle("active", isRead);
+      readBtn.textContent = isRead ? "✓ Read" : "○ Mark Read";
+    }
+    const pencilBtn = hd.querySelector(".btn-pencil-mark");
+    if (pencilBtn) {
+      pencilBtn.classList.toggle("active", isBookmarked);
+      pencilBtn.textContent = isBookmarked ? "✏️ Bookmarked" : "✏️ Mark Here";
+    }
+
+    if (isRead) card.classList.add("is-rule-read");
+    if (isBookmarked) {
+      card.classList.add("is-pencil-bookmarked");
+      const rib = document.createElement("div");
+      rib.className = "pencil-bookmark-ribbon";
+      rib.setAttribute("data-no-speech", "true");
+      rib.textContent = "✏️ Last Read Here";
+      card.insertBefore(rib, card.firstChild);
+    }
+  });
+
+  // Update Progress Bar & Resume Button
+  const total = fallbackHeadings.length;
+  const doneCount = fallbackHeadings.filter((hd) => !!readMap[hd.id]).length;
+  const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+  const barEl = document.getElementById("chapterReadingProgressBar");
+  if (barEl) {
+    const hasBm = !!(bm && bm.slug);
+    const bmShort = hasBm && bm.label ? (bm.label.length > 32 ? bm.label.slice(0, 32) + "…" : bm.label) : "Bookmark";
+    const resumeHtml = hasBm
+      ? `<button type="button" class="btn-resume-bookmark" onclick="jumpToSavedBookmark()" title="Jump to your saved pencil bookmark">🔖 Resume: ${escapeHtmlSource(bmShort)}</button>`
+      : `<span class="reading-bm-hint">Tip: Click <strong>✏️ Mark Here</strong> on any rule to save your spot</span>`;
+    barEl.innerHTML = `
+      <div class="reading-progress-meta">
+        <span class="reading-progress-label">📖 Reading Progress: <strong>${doneCount} / ${total}</strong> ${trackHeadings.length > 0 ? "Rules" : "Sections"} (${pct}%)</span>
+        ${resumeHtml}
+      </div>
+      <div class="reading-progress-track"><div class="reading-progress-fill" style="width:${pct}%"></div></div>
+    `;
+  }
+
+  // Update dropdown icons (🔖 for bookmarked chapter)
+  const selEl = document.getElementById("manualChapterSelect");
+  if (selEl && Array.isArray(ctx.chapter.manualChapters)) {
+    Array.from(selEl.options).forEach((opt, idx) => {
+      const mc = ctx.chapter.manualChapters[idx];
+      if (!mc) return;
+      const isBmCh = !!(bm && bm.slug && bm.manualIdx === idx);
+      opt.textContent = (isBmCh ? "🔖 " : "") + mc.label;
+    });
+  }
+}
+
+window.toggleRuleRead = function(slug) {
+  const ctx = getActiveReadingContext();
+  if (!ctx) return;
+  userStore.readRules = userStore.readRules || {};
+  userStore.readRules[ctx.chapterKey] = userStore.readRules[ctx.chapterKey] || {};
+  if (userStore.readRules[ctx.chapterKey][slug]) {
+    delete userStore.readRules[ctx.chapterKey][slug];
+  } else {
+    userStore.readRules[ctx.chapterKey][slug] = true;
+  }
+  saveUserProgress();
+  applyReadingProgressToDOM();
+};
+
+window.toggleRuleBookmark = function(slug, label) {
+  const ctx = getActiveReadingContext();
+  if (!ctx) return;
+  userStore.readingBookmarks = userStore.readingBookmarks || {};
+  const existing = userStore.readingBookmarks[ctx.topicId];
+  if (existing && existing.manualIdx === ctx.manualIdx && existing.slug === slug) {
+    userStore.readingBookmarks[ctx.topicId] = { lastManualIdx: ctx.manualIdx };
+  } else {
+    userStore.readingBookmarks[ctx.topicId] = {
+      manualIdx: ctx.manualIdx,
+      lastManualIdx: ctx.manualIdx,
+      slug,
+      label: label || slug,
+      updatedAt: Date.now()
+    };
+  }
+  saveUserProgress();
+  applyReadingProgressToDOM();
+};
+
+window.jumpToSavedBookmark = async function() {
+  const ctx = getActiveReadingContext();
+  if (!ctx) return;
+  const bm = (userStore.readingBookmarks || {})[ctx.topicId];
+  if (!bm || !bm.slug) return;
+  if (typeof bm.manualIdx === "number" && bm.manualIdx !== ctx.manualIdx && Array.isArray(ctx.chapter.manualChapters)) {
+    await loadSelectedManualChapter(ctx.chapter, bm.manualIdx);
+  }
+  const target = document.getElementById(bm.slug);
+  if (target) {
+    const card = target.closest(".rule-card") || target;
+    card.scrollIntoView({ behavior: "smooth", block: "center" });
+    card.classList.add("bookmark-pulse");
+    setTimeout(() => card.classList.remove("bookmark-pulse"), 1800);
+  }
+};
 
 function renderLoadedManualChapter(topicChapter, manualMeta, payload) {
   const studyBodyEl = document.getElementById("wholeStudyBody");
@@ -1862,6 +2041,10 @@ async function loadSelectedManualChapter(topicChapter, idx) {
   if (!list[idx]) return;
   const meta = list[idx];
   window.__SAS_ACTIVE_MANUAL_CHAPTER[topicChapter.id] = idx;
+  userStore.readingBookmarks = userStore.readingBookmarks || {};
+  const prevBm = userStore.readingBookmarks[topicChapter.id] || {};
+  userStore.readingBookmarks[topicChapter.id] = Object.assign({}, prevBm, { lastManualIdx: idx });
+  localStorage.setItem("sas_prep_user_data_v3", JSON.stringify(userStore));
 
   const prevBtn = document.getElementById("btnPrevManualCh");
   const nextBtn = document.getElementById("btnNextManualCh");
