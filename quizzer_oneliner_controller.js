@@ -1665,6 +1665,20 @@
     updateFavoritesBadges();
   }
 
+  window.reloadFavoritesFromStorage = function() {
+    try {
+      const savedFavs = localStorage.getItem("sas_favorite_questions");
+      favoriteQuestionsMap = savedFavs ? (JSON.parse(savedFavs) || {}) : {};
+    } catch (e) {
+      favoriteQuestionsMap = {};
+    }
+    updateFavoritesBadges();
+    const favPanel = document.getElementById("panel_sas_favorites");
+    if (favPanel && favPanel.classList.contains("active")) {
+      renderFavoritesPanel();
+    }
+  };
+
   function getFavKey(q) {
     return (q.q || "").trim().toLowerCase().slice(0, 120);
   }
