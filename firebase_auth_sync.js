@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-app.js";
 import { getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-auth.js";
-import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
+import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.9.0/firebase-firestore.js";
 
 // =========================================================================
 // FIREBASE CONFIGURATION (sas-exam-prep)
@@ -56,6 +56,8 @@ export let serverTimeOffsetMs = 0;
 
 let activeAuthCallback = null;
 let serverClockPromise = null;
+let unsubscribeUserSnapshot = null;
+const PENDING_SYNC_KEY = "sas_pending_cloud_sync";
 const TRIAL_DURATION_DAYS = 7;
 const TRIAL_DURATION_MS = TRIAL_DURATION_DAYS * 24 * 60 * 60 * 1000;
 const DAY_MS = 24 * 60 * 60 * 1000;
@@ -338,6 +340,32 @@ export function initAuthAndSync(onAuthStateReady) {
           userProfile = newProfile;
           localStorage.setItem("sas_local_user_profile", JSON.stringify(userProfile));
         }
+
+        // Flush any queued offline edits from before reconnect
+        await flushPendingCloudSync();
+
+        // Attach real-time Firestore listener so updates on another device sync automatically
+        if (unsubscribeUserSnapshot) {
+          unsubscribeUserSnapshot();
+          unsubscribeUserSnapshot = null;
+        }
+        unsubscribeUserSnapshot = onSnapshot(
+          userRef,
+          (liveSnap) => {
+            if (!liveSnap.exists()) return;
+            // Skip local optimistic echoes; apply only confirmed/remote changes
+            if (liveSnap.metadata && liveSnap.metadata.hasPendingWrites) return;
+            userProfile = liveSnap.data();
+            localStorage.setItem("sas_local_user_profile", JSON.stringify(userProfile));
+            hydrateLocalFromProfile(userProfile, { authoritative: true });
+            const liveStatus = calculateSubscriptionStatus(userProfile);
+            applyStatusGlobals(liveStatus);
+            if (activeAuthCallback) activeAuthCallback(userProfile, liveStatus);
+          },
+          (err) => {
+            console.warn("Live cloud sync listener error:", err?.message || err);
+          }
+        );
       } catch (err) {
         console.warn("Firestore read failed (likely Rules/Network/Placeholder keys). Falling back to local:", err);
       }
@@ -346,6 +374,10 @@ export function initAuthAndSync(onAuthStateReady) {
       applyStatusGlobals(status);
       if (onAuthStateReady) onAuthStateReady(userProfile, status);
     } else {
+      if (unsubscribeUserSnapshot) {
+        unsubscribeUserSnapshot();
+        unsubscribeUserSnapshot = null;
+      }
       try {
         localStorage.removeItem("sas_auth_logged_in");
       } catch (e) {}
@@ -385,7 +417,7 @@ export async function refreshSubscriptionFromCloud() {
   return status;
 }
 
-function hydrateLocalFromProfile(profile) {
+function hydrateLocalFromProfile(profile, { authoritative = false } = {}) {
   if (!profile) return;
   try {
     const existing = JSON.parse(localStorage.getItem("sas_prep_user_data_v3") || "{}");
@@ -403,16 +435,16 @@ function hydrateLocalFromProfile(profile) {
     localStorage.setItem("sas_prep_user_data_v3", JSON.stringify(merged));
   } catch (e) {}
 
-  if (Array.isArray(profile.starredOneLiners) && profile.starredOneLiners.length > 0) {
+  if (Array.isArray(profile.starredOneLiners)) {
     try {
-      const existingFavs = JSON.parse(localStorage.getItem("sas_favorite_questions") || "{}");
+      const targetFavs = authoritative ? {} : JSON.parse(localStorage.getItem("sas_favorite_questions") || "{}");
       for (const item of profile.starredOneLiners) {
         if (item && typeof item === "object" && item.q) {
           const key = String(item.q).trim().toLowerCase().slice(0, 120);
-          if (!existingFavs[key]) existingFavs[key] = item;
+          targetFavs[key] = item;
         }
       }
-      localStorage.setItem("sas_favorite_questions", JSON.stringify(existingFavs));
+      localStorage.setItem("sas_favorite_questions", JSON.stringify(targetFavs));
     } catch (e) {}
   }
 
@@ -433,6 +465,42 @@ function hydrateLocalFromProfile(profile) {
   }
 }
 
+function queuePendingSync(safeUpdate) {
+  try {
+    const existing = JSON.parse(localStorage.getItem(PENDING_SYNC_KEY) || "{}");
+    localStorage.setItem(PENDING_SYNC_KEY, JSON.stringify({ ...existing, ...safeUpdate }));
+  } catch (e) {}
+}
+
+export async function flushPendingCloudSync() {
+  if (!currentUser || String(currentUser.uid).startsWith("guest_") || !db) return false;
+  let queued = null;
+  try {
+    const raw = localStorage.getItem(PENDING_SYNC_KEY);
+    if (!raw) return true;
+    queued = JSON.parse(raw);
+  } catch (e) {
+    return false;
+  }
+  if (!queued || Object.keys(queued).length === 0) return true;
+
+  try {
+    const userRef = doc(db, "users", currentUser.uid);
+    await updateDoc(userRef, queued);
+    localStorage.removeItem(PENDING_SYNC_KEY);
+    return true;
+  } catch (err) {
+    console.warn("Pending cloud sync retry deferred:", err?.message || err);
+    return false;
+  }
+}
+
+if (typeof window !== "undefined") {
+  window.addEventListener("online", () => {
+    flushPendingCloudSync();
+  });
+}
+
 export async function syncProgressToCloud(partialUpdate) {
   if (!userProfile) return;
 
@@ -442,26 +510,29 @@ export async function syncProgressToCloud(partialUpdate) {
   // Never overwrite protected billing fields if client is guest
   localStorage.setItem("sas_local_user_profile", JSON.stringify(userProfile));
 
+  const safeUpdate = { lastActiveAt: userProfile.lastActiveAt };
+  const allowedFields = [
+    "displayName",
+    "photoURL",
+    "progress",
+    "quizStats",
+    "starredOneLiners",
+    "customNotes",
+  ];
+  for (const field of allowedFields) {
+    if (partialUpdate[field] !== undefined) {
+      safeUpdate[field] = partialUpdate[field];
+    }
+  }
+
   if (currentUser && !String(currentUser.uid).startsWith("guest_") && db) {
     try {
-      const safeUpdate = { lastActiveAt: userProfile.lastActiveAt };
-      const allowedFields = [
-        "displayName",
-        "photoURL",
-        "progress",
-        "quizStats",
-        "starredOneLiners",
-        "customNotes",
-      ];
-      for (const field of allowedFields) {
-        if (partialUpdate[field] !== undefined) {
-          safeUpdate[field] = partialUpdate[field];
-        }
-      }
       const userRef = doc(db, "users", currentUser.uid);
       await updateDoc(userRef, safeUpdate);
+      localStorage.removeItem(PENDING_SYNC_KEY);
     } catch (err) {
-      console.warn("Cloud sync skipped/queued:", err.message);
+      console.warn("Cloud sync queued for retry:", err.message);
+      queuePendingSync(safeUpdate);
     }
   }
 }
@@ -486,7 +557,18 @@ export async function signInWithGoogle() {
 }
 
 export async function signOutUser() {
-  try { localStorage.removeItem("sas_auth_logged_in"); } catch (e) {}
+  if (unsubscribeUserSnapshot) {
+    unsubscribeUserSnapshot();
+    unsubscribeUserSnapshot = null;
+  }
+  try {
+    localStorage.removeItem("sas_auth_logged_in");
+    localStorage.removeItem("sas_local_user_profile");
+    localStorage.removeItem("sas_prep_user_data_v3");
+    localStorage.removeItem("sas_exam_history");
+    localStorage.removeItem("sas_favorite_questions");
+    localStorage.removeItem(PENDING_SYNC_KEY);
+  } catch (e) {}
   if (!auth) return;
   try {
     await signOut(auth);
@@ -632,6 +714,7 @@ window.SasAuth = {
   isWorkerConfigured,
   refreshSubscriptionFromCloud,
   syncProgressToCloud,
+  flushPendingCloudSync,
   signInWithGoogle,
   signOutUser,
   startRazorpayCheckout,
