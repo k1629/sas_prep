@@ -1425,8 +1425,8 @@
   <script src="embeddings_index.js?v=1.9.6"></script>
   <script src="semantic_rag.js?v=1.9.6"></script>
 
-  <script src="app.js?v=1.9.6"></script>
-  <script src="quizzer_oneliner_controller.js?v=1.9.6"></script>
+  <script src="app.js?v=1.9.7"></script>
+  <script src="quizzer_oneliner_controller.js?v=1.9.7"></script>
   <script>
     // Immediate execution fallback to guarantee syllabus appears on first load
     if (typeof initApp === "function") {
@@ -1754,7 +1754,7 @@
   </div>
 
   <script type="module">
-    import * as SasAuth from './firebase_auth_sync.js?v=1.8.0';
+    import * as SasAuth from './firebase_auth_sync.js?v=1.9.7';
     window.SasAuth = SasAuth;
 
     // Connect UI callbacks
@@ -2204,6 +2204,7 @@
       if (typeof window.loadUserProgress === "function") window.loadUserProgress();
       if (typeof window.updateProgressUI === "function") window.updateProgressUI();
       if (typeof window.renderPapersNav === "function") window.renderPapersNav();
+      if (typeof window.reloadFavoritesFromStorage === "function") window.reloadFavoritesFromStorage();
       renderProfileModalData();
       renderPaywallModalData();
       if (typeof window.updateQuizzerSidebarStats === "function") {
