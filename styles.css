@@ -13749,6 +13749,73 @@ input:focus-visible {
   animation: bookmarkPulseGlow 1.5s ease-out;
 }
 
+/* Pre-Generated Chapter Summary Badges & Cards */
+.summary-pregen-body {
+  line-height: 1.68;
+  font-size: 0.94rem;
+}
+
+.summary-pregen-body .rule-card {
+  background: var(--bg-card, rgba(255, 255, 255, 0.03));
+  border: 1px solid var(--border, rgba(148, 163, 184, 0.22));
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.summary-pregen-body .rule-card > h3:first-child {
+  margin-top: 0;
+  margin-bottom: 10px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border, rgba(148, 163, 184, 0.16));
+  font-size: 1rem;
+  color: var(--accent, #6366f1);
+}
+
+.summary-pregen-body ul {
+  margin: 6px 0;
+  padding-left: 18px;
+}
+
+.summary-pregen-body li {
+  margin-bottom: 6px;
+}
+
+.summary-badge {
+  display: inline-block;
+  padding: 1px 6px;
+  margin-right: 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+
+.summary-badge.core {
+  background: rgba(16, 185, 129, 0.16);
+  color: #10b981;
+  border: 1px solid rgba(16, 185, 129, 0.4);
+}
+
+.summary-badge.exception {
+  background: rgba(245, 158, 11, 0.16);
+  color: #f59e0b;
+  border: 1px solid rgba(245, 158, 11, 0.45);
+}
+
+.summary-badge.note {
+  background: rgba(59, 130, 246, 0.16);
+  color: #60a5fa;
+  border: 1px solid rgba(59, 130, 246, 0.4);
+}
+
+.summary-badge.limit {
+  background: rgba(168, 85, 247, 0.16);
+  color: #c084fc;
+  border: 1px solid rgba(168, 85, 247, 0.4);
+}
+
 
 /* MOBILE LAYOUT AUDIT FIXES (390px & <=850px) */
 @media (max-width: 850px) {

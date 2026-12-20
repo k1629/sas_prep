@@ -2032,7 +2032,8 @@ function renderLoadedManualChapter(topicChapter, manualMeta, payload) {
   loadSummaryForChapter({
     ...topicChapter,
     title: `${topicChapter.title} — ${manualMeta.label}`,
-    content: md
+    content: md,
+    summaryMd: payload.summaryMd || ""
   });
 }
 
@@ -2833,10 +2834,54 @@ function buildStructuredChapterSummaryHtml(chapter, section) {
   return html;
 }
 
+function formatPreGeneratedSummary(summaryMd) {
+  let html = formatMarkdown(summaryMd || "");
+  // Highlight semantic summary tags
+  html = html.replace(/<strong>CORE:<\/strong>/g, '<span class="summary-badge core">CORE</span>');
+  html = html.replace(/<strong>(EXCEPTION(?:\s*\/\s*PROVISO|\s*\/\s*CONDITION)?):<\/strong>/g, '<span class="summary-badge exception">$1</span>');
+  html = html.replace(/<strong>NOTE:<\/strong>/g, '<span class="summary-badge note">NOTE</span>');
+  html = html.replace(/<strong>KEY LIMITS \/ FIGURES:<\/strong>/g, '<span class="summary-badge limit">KEY LIMITS</span>');
+  return `<div class="summary-pregen-body">${html}</div>`;
+}
+
+window.onSelectSummaryChapter = function(val) {
+  const idx = parseInt(val, 10) || 0;
+  const paper = SAS_CURRICULUM[currentPaperIndex];
+  const sec = paper?.sections[currentSectionIndex];
+  const curCh = sec?.chapters[currentChapterIndex];
+  if (curCh && Array.isArray(curCh.manualChapters)) {
+    loadSelectedManualChapter(curCh, idx);
+  }
+};
+
 function loadSummaryForChapter(chapter) {
   const paper = SAS_CURRICULUM[currentPaperIndex];
   const section = paper?.sections[currentSectionIndex];
-  summaryContentEl.innerHTML = buildStructuredChapterSummaryHtml(chapter, section);
+  const hasMc = Array.isArray(chapter?.manualChapters) && chapter.manualChapters.length > 0;
+  const activeIdx = hasMc ? ((window.__SAS_ACTIVE_MANUAL_CHAPTER || {})[chapter.id] || 0) : 0;
+  const activeMeta = hasMc ? chapter.manualChapters[activeIdx] : null;
+  const cachedPayload = activeMeta ? (window.__SAS_CHAPTER_CACHE || {})[activeMeta.file] : null;
+  const pregenMd = chapter?.summaryMd || cachedPayload?.summaryMd || "";
+
+  const selectorHtml = hasMc ? `
+    <div class="manual-chapter-bar summary-chapter-bar" id="summaryChapterBar">
+      <span class="manual-chapter-label">📌 Chapter Summary:</span>
+      <select id="summaryChapterSelect" class="manual-chapter-select" onchange="onSelectSummaryChapter(this.value)" title="Select chapter summary">
+        ${chapter.manualChapters.map((mc, idx) => `<option value="${idx}" ${idx === activeIdx ? "selected" : ""}>${escapeHtmlSource(mc.label)}</option>`).join("")}
+      </select>
+      <div class="manual-chapter-nav">
+        <button type="button" class="manual-chapter-nav-btn" onclick="stepManualChapter(-1)" ${activeIdx === 0 ? "disabled" : ""}>◀ Prev Ch</button>
+        <button type="button" class="manual-chapter-nav-btn" onclick="stepManualChapter(1)" ${activeIdx >= chapter.manualChapters.length - 1 ? "disabled" : ""}>Next Ch ▶</button>
+        <button type="button" class="manual-chapter-nav-btn manual-chapter-print-btn" onclick="printSelectedChapter()">🖨️ Print</button>
+      </div>
+    </div>
+  ` : "";
+
+  if (pregenMd) {
+    summaryContentEl.innerHTML = selectorHtml + formatPreGeneratedSummary(pregenMd);
+  } else {
+    summaryContentEl.innerHTML = selectorHtml + buildStructuredChapterSummaryHtml(chapter, section);
+  }
 }
 
 
