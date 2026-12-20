@@ -2837,7 +2837,7 @@ function buildStructuredChapterSummaryHtml(chapter, section) {
 function formatPreGeneratedSummary(summaryMd) {
   let html = formatMarkdown(summaryMd || "");
   // Highlight semantic summary tags
-  html = html.replace(/<strong>CORE:<\/strong>/g, '<span class="summary-badge core">CORE</span>');
+  html = html.replace(/<strong>(?:CORE|TAKEAWAY):<\/strong>/g, '<span class="summary-badge core">TAKEAWAY</span>');
   html = html.replace(/<strong>(EXCEPTION(?:\s*\/\s*PROVISO|\s*\/\s*CONDITION)?):<\/strong>/g, '<span class="summary-badge exception">$1</span>');
   html = html.replace(/<strong>NOTE:<\/strong>/g, '<span class="summary-badge note">NOTE</span>');
   html = html.replace(/<strong>KEY LIMITS \/ FIGURES:<\/strong>/g, '<span class="summary-badge limit">KEY LIMITS</span>');
