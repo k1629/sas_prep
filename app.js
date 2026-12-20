@@ -5400,6 +5400,43 @@ function loadUserProgress() {
 window.loadUserProgress = loadUserProgress;
 
 let __cloudSyncTimer = null;
+function buildCloudProgressPayload() {
+  let totalTopics = 0;
+  if (typeof SAS_CURRICULUM !== "undefined") {
+    SAS_CURRICULUM.forEach((p) => { totalTopics += (p.sections || []).length; });
+  }
+  const completedCount = Object.values(userStore.status || {}).filter((s) => s === "completed").length;
+  const pct = totalTopics > 0 ? Math.round((completedCount / totalTopics) * 100) : 0;
+  return {
+    progress: {
+      topicStatuses: userStore.status || {},
+      chapterStatuses: userStore.chapterStatus || {},
+      checklist: userStore.checklist || {},
+      completedTopicsCount: completedCount,
+      totalTopics,
+      overallPercentage: pct,
+    },
+    customNotes: {
+      notes: userStore.notes || {},
+      textEditions: userStore.textEditions || {},
+    },
+  };
+}
+
+function flushCloudProgressSync() {
+  if (!__cloudSyncTimer) return;
+  clearTimeout(__cloudSyncTimer);
+  __cloudSyncTimer = null;
+  if (window.SasAuth && typeof window.SasAuth.syncProgressToCloud === "function") {
+    window.SasAuth.syncProgressToCloud(buildCloudProgressPayload());
+  }
+}
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "hidden") flushCloudProgressSync();
+});
+window.addEventListener("pagehide", flushCloudProgressSync);
+
 function saveUserProgress() {
   localStorage.setItem("sas_prep_user_data_v3", JSON.stringify(userStore));
   window.userStore = userStore;
@@ -5409,27 +5446,9 @@ function saveUserProgress() {
   if (window.SasAuth && typeof window.SasAuth.syncProgressToCloud === "function") {
     clearTimeout(__cloudSyncTimer);
     __cloudSyncTimer = setTimeout(() => {
-      let totalTopics = 0;
-      if (typeof SAS_CURRICULUM !== "undefined") {
-        SAS_CURRICULUM.forEach((p) => { totalTopics += (p.sections || []).length; });
-      }
-      const completedCount = Object.values(userStore.status || {}).filter((s) => s === "completed").length;
-      const pct = totalTopics > 0 ? Math.round((completedCount / totalTopics) * 100) : 0;
-      window.SasAuth.syncProgressToCloud({
-        progress: {
-          topicStatuses: userStore.status || {},
-          chapterStatuses: userStore.chapterStatus || {},
-          checklist: userStore.checklist || {},
-          completedTopicsCount: completedCount,
-          totalTopics,
-          overallPercentage: pct,
-        },
-        customNotes: {
-          notes: userStore.notes || {},
-          textEditions: userStore.textEditions || {},
-        },
-      });
-    }, 800);
+      __cloudSyncTimer = null;
+      window.SasAuth.syncProgressToCloud(buildCloudProgressPayload());
+    }, 300);
   }
 }
 
